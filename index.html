@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Ricky Mangini — Thumbnails, Photoshop & Web Design</title>
+<title>Ricky Mangini — Design, Video & Web</title>
 <meta name="description" content="Ricky Mangini — YouTube thumbnails, Photoshop, web design & development. Fred Caldeira, Manchester City, Vinícius Jr. & 433."/>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap');
@@ -10565,6 +10565,61 @@ button, a[href], .main-action, .window button {cursor:pointer}
   .action-dock .mobile-action-desc{min-height:2.76em}
   .mobile-stage-art .mobile-orbit-code,.mobile-stage-art .mobile-orbit-ps{top:8%!important}
 }
+
+/* Real work samples inside the desktop cards */
+.action-dock .main-action{justify-content:flex-start;gap:0}
+.action-dock .main-action .action-copy{margin-top:0!important}
+.sample-stack{display:flex;align-items:center;margin:14px 0 19px 3px;height:clamp(54px,8.5vh,80px);isolation:isolate}
+.sample-stack img{height:94%;width:auto;aspect-ratio:16/9;object-fit:cover;border:2px solid #fffaf3;border-radius:8px;box-shadow:0 4px 11px #24151026;transform:rotate(-6deg);transition:transform .35s ease}
+.sample-stack img+img{transform:rotate(5deg);margin-left:-17%}
+.sample-stack img:nth-child(3){transform:rotate(-3deg);margin-left:-17%}
+.sample-stack img:only-child{aspect-ratio:1;border-radius:50%;background:#c9e6f4;object-fit:contain;transform:rotate(0)}
+@media(hover:hover){
+  .main-action:hover .sample-stack img:first-child{transform:translateY(-4px) rotate(-9deg)}
+  .main-action:hover .sample-stack img:nth-child(2){transform:translate(6px,-3px) rotate(3deg)}
+  .main-action:hover .sample-stack img:nth-child(3){transform:translate(13px,-5px) rotate(7deg)}
+}
+@media(min-width:761px){
+  .action-dock .main-action{padding:clamp(14px,1.5vw,24px)}
+  .sample-stack img{max-width:43%;object-fit:cover}
+  .sample-stack img:only-child{object-fit:contain}
+  .main-action .action-desc{max-width:100%;font-size:12px}
+  .main-action .action-number{font-size:10px}
+  #decorFred,#decorFfh,#decorBrowser,#decorCode{display:none!important}
+  #decorCursor{right:11%;top:12%}
+}
+@media(max-width:760px){
+  .sample-stack{height:clamp(35px,10.6vw,52px);margin:7px 0 12px 2px}
+  .sample-stack img{border-radius:5px;border-width:1px;max-width:54%}
+  .sample-stack img:first-child:not(:only-child){display:none}
+  .sample-stack img:nth-child(2){margin-left:0;transform:rotate(-5deg)}
+  .sample-stack img:nth-child(3){transform:rotate(6deg)}
+  .action-dock .main-action:last-child{min-height:84px!important;display:grid;grid-template-columns:52px 1fr;column-gap:9px;align-items:center}
+  .action-dock .main-action:last-child .action-top{grid-column:1/-1}
+  .action-dock .main-action:last-child .action-copy{margin-top:6px!important}
+  .action-dock .main-action:last-child .sample-stack{margin:4px 0}
+  .action-dock .main-action .mobile-action-desc{font-size:10px!important}
+}
+.design-gallery .fred-intro{align-items:center;gap:22px}
+.fred-info{max-width:495px}
+.design-gallery .fred-info p{max-width:none;line-height:1.55}
+.fred-info a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#f4eee3;font-weight:600;font-size:14px;margin-top:12px;border-bottom:1px solid #ffffff44;padding-bottom:4px}
+.fred-info a:before{content:"";width:7px;height:7px;background:#a5ddb4;border-radius:50%;box-shadow:0 0 0 4px #a5ddb415}
+.fred-info a:hover{color:#a6cde7}
+.fred-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.3vw,22px)}
+.fred-grid figure{grid-column:span 2}
+.fred-grid figure:nth-child(-n+2){grid-column:span 3}
+.gallery-grid .view-art{position:relative;box-shadow:0 0 0 1px #ffffff18}
+.gallery-grid .view-art:focus-visible{outline:3px solid #a6cde7;outline-offset:3px}
+.gallery-grid .view-art:after{content:"↗";position:absolute;right:13px;top:13px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#141414c9;color:white;font-size:18px;opacity:0;transition:opacity .2s}
+.gallery-grid .view-art:hover:after,.gallery-grid .view-art:focus-visible:after{opacity:1}
+@media(max-width:760px){
+  .fred-grid{grid-template-columns:1fr;gap:14px}
+  .fred-grid figure:nth-child(n){grid-column:auto}
+  .design-gallery .fred-info p{font-size:14px}
+  .fred-info a{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.sample-stack img,.gallery-grid img{transition:none}}
 </style>
 </head>
 <body>
@@ -10597,7 +10652,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 
 <div class="dark-wipe" id="darkWipe"></div>
 <div class="about-wipe" id="aboutWipe"><span class="about-wipe-mark">ABOUT / RM</span></div>
-<header class="menu"><div class="menu-left"><div class="logo">RICKY MANGINI</div><button class="menu-link hide-mobile" data-target="works" data-view="design">Thumbnails</button><button class="menu-link hide-mobile" data-target="works" data-i18n="navWork">Sites</button><button class="menu-link hide-mobile" data-target="about" data-i18n="navAbout">Sobre</button></div><div class="menu-right"><a class="menu-link hide-mobile whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" data-i18n="navProject">Falar comigo</a><div class="lang"><button class="active" data-lang="pt">PT</button><button data-lang="en">EN</button></div></div></header>
+<header class="menu"><div class="menu-left"><div class="logo">RICKY MANGINI</div><button class="menu-link hide-mobile" data-target="works" data-view="design"><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button class="menu-link hide-mobile" data-target="works" data-i18n="navWork">Sites</button><button class="menu-link hide-mobile" data-target="about" data-i18n="navAbout">Sobre</button></div><div class="menu-right"><a class="menu-link hide-mobile whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" data-i18n="navProject">Falar comigo</a><div class="lang"><button class="active" data-lang="pt">PT</button><button data-lang="en">EN</button></div></div></header>
 <main class="desktop">
 <div class="mobile-stage-art" aria-hidden="true">
   <span class="mobile-orbit mobile-orbit-ps">Ps</span>
@@ -10634,9 +10689,9 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 
 <div class="action-dock" aria-label="Navegação principal">
-<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>Ps</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</div><div class="mobile-action-desc dual" data-pt="YouTube e montagens no Photoshop." data-en="YouTube thumbnails and Photoshop work.">YouTube e montagens no Photoshop.</div><div class="action-title dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</div><div class="action-desc dual" data-pt="YouTube e montagens no Photoshop." data-en="YouTube thumbnails and Photoshop work.">YouTube e montagens no Photoshop.</div></div></button>
-<button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>&lt;/&gt;</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
-<button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>RM</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
+<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/19.jpeg"><img alt="" src="portfolio-media/15.jpeg"><img alt="" src="portfolio-media/kane.jpg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</div><div class="mobile-action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div><div class="action-title dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</div><div class="action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div></div></button>
+<button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/8.jpeg"><img alt="" src="portfolio-media/5.jpeg"><img alt="" src="portfolio-media/2.jpeg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
+<button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/1.png"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
 </div>
 
 <!-- elementos visuais: propositalmente NÃO clicáveis -->
@@ -10680,7 +10735,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </main>
 
 <nav class="mobile-nav" aria-label="Navegação mobile">
-<button data-target="works" data-view="design"><span class="mobile-nav-index">01</span>Design</button><button data-target="works"><span class="mobile-nav-index">02</span><span class="dual" data-pt="Sites" data-en="Web">Sites</span></button><button data-target="about"><span class="mobile-nav-index">03</span><span class="dual" data-pt="Sobre" data-en="About">Sobre</span></button>
+<button data-target="works" data-view="design"><span class="mobile-nav-index">01</span><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button data-target="works"><span class="mobile-nav-index">02</span><span class="dual" data-pt="Sites" data-en="Web">Sites</span></button><button data-target="about"><span class="mobile-nav-index">03</span><span class="dual" data-pt="Sobre" data-en="About">Sobre</span></button>
   <a class="mobile-nav-primary whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
     <span class="mobile-nav-index">04</span>
     <span class="dual" data-pt="Contato" data-en="Contact">Contato</span>
@@ -10689,13 +10744,13 @@ button, a[href], .main-action, .window button {cursor:pointer}
 
 <section class="window" id="works">
   <div class="window-bar">
-<div class="portfolio-tabs"><button data-switch="design">Thumbnails</button><button data-switch="web"><span class="dual" data-pt="Sites" data-en="Websites">Sites</span></button></div>
+<div class="portfolio-tabs"><button data-switch="design"><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button data-switch="web"><span class="dual" data-pt="Sites" data-en="Websites">Sites</span></button></div>
     <button class="close" aria-label="Fechar">×</button>
   </div>
   <div class="window-content" id="worksScroller">
-<div class="design-gallery"><section><header><div><small>01 / YOUTUBE · FRED CALDEIRA</small><h2 class="dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</h2></div><p class="dual" data-pt="Desde 2022, crio as capas dos vídeos do Fred Caldeira sobre futebol inglês." data-en="I’ve been designing thumbnails for Fred Caldeira’s YouTube videos on English football since 2022.">Desde 2022, crio as capas dos vídeos do Fred Caldeira sobre futebol inglês.</p></header><div class="gallery-grid"><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/15.jpeg" alt="Fred Caldeira · YouTube / 01" width="980" height="551"></button></figure>
+<div class="design-gallery"><section><header class="fred-intro"><div><small>01 / YOUTUBE · FRED CALDEIRA</small><h2 class="dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</h2></div><div class="fred-info"><p><span class="dual" data-pt="Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um." data-en="I’ve been designing thumbnails for Fred Caldeira since 2022. His is the only channel I currently work with, and I now have room for one more.">Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um.</span></p><a id="channel-contact" href="https://wa.me/5511945199153" target="_blank" rel="noopener noreferrer"><span class="dual" data-pt="Me conta sobre o seu canal ↗" data-en="Tell me about your channel ↗">Me conta sobre o seu canal ↗</span></a></div></header><div class="gallery-grid fred-grid"><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/kane.jpg" alt="Fred Caldeira · Harry Kane — Sempre de terno"></button></figure><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/endrick.jpg" alt="Fred Caldeira · Endrick — Hora de dar tchau"></button></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/15.jpeg" alt="Fred Caldeira · YouTube / 01" width="980" height="551"></button></figure>
 <figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/16.jpeg" alt="Fred Caldeira · YouTube / 02" width="980" height="551"></button></figure>
-<figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/17.jpeg" alt="Fred Caldeira · YouTube / 03" width="980" height="551"></button></figure></div></section><section><header><div><small>02 / ADOBE PHOTOSHOP</small><h2 class="dual" data-pt="Manipulação fotográfica" data-en="Photo compositing">Manipulação fotográfica</h2></div><p class="dual" data-pt="Crio artes de futebol combinando fotos, luz e textura. Fiz estas três composições à mão no Photoshop." data-en="I combine photos, lighting and textures to create football artwork. I made all three pieces by hand in Photoshop.">Crio artes de futebol combinando fotos, luz e textura. Fiz estas três composições à mão no Photoshop.</p></header><div class="gallery-grid"><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/18.jpeg" alt="Vinícius Jr." width="980" height="1225"></button><figcaption>Vinícius Jr.<span class="dual" data-pt="Primeira convocação para a Copa do Mundo, em 2022." data-en="His first World Cup call-up in 2022.">Primeira convocação para a Copa do Mundo, em 2022.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/19.jpeg" alt="Manchester City" width="980" height="1225"></button><figcaption>Manchester City<span class="dual" data-pt="Título da Champions League 2022/23." data-en="2022/23 Champions League winners.">Título da Champions League 2022/23.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/20.jpeg" alt="433" width="647" height="815"></button><figcaption>433<span class="dual" data-pt="Robert Lewandowski no Instagram da 433." data-en="Robert Lewandowski for 433’s Instagram.">Robert Lewandowski no Instagram da 433.</span></figcaption></figure></div></section><section><header><div><small>03 / AFTER EFFECTS</small><h2 class="dual" data-pt="Motion design" data-en="Motion design">Motion design</h2></div><p class="dual" data-pt="Animações em After Effects." data-en="Animations made in After Effects.">Animações em After Effects.</p></header><div class="gallery-grid"><video controls muted loop playsinline preload="none" poster="portfolio-media/21.jpeg" src="portfolio-media/22.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/23.jpeg" src="portfolio-media/24.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/25.jpeg" src="portfolio-media/26.mp4"></video></div></section></div>
+<figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/17.jpeg" alt="Fred Caldeira · YouTube / 03" width="980" height="551"></button></figure></div></section><section><header><div><small>02 / ADOBE PHOTOSHOP</small><h2 class="dual" data-pt="Manipulação fotográfica" data-en="Photo compositing">Manipulação fotográfica</h2></div><p class="dual" data-pt="Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433." data-en="I created these Photoshop composites for the official accounts of Vinícius Jr., Manchester City and 433.">Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433.</p></header><div class="gallery-grid"><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/18.jpeg" alt="Vinícius Jr." width="980" height="1225"></button><figcaption>Vinícius Jr.<span class="dual" data-pt="Primeira convocação para a Copa do Mundo, em 2022." data-en="His first World Cup call-up in 2022.">Primeira convocação para a Copa do Mundo, em 2022.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/19.jpeg" alt="Manchester City" width="980" height="1225"></button><figcaption>Manchester City<span class="dual" data-pt="Título da Champions League 2022/23." data-en="2022/23 Champions League winners.">Título da Champions League 2022/23.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/20.jpeg" alt="433" width="647" height="815"></button><figcaption>433<span class="dual" data-pt="Robert Lewandowski no Instagram da 433." data-en="Robert Lewandowski for 433’s Instagram.">Robert Lewandowski no Instagram da 433.</span></figcaption></figure></div></section><section><header><div><small>03 / AFTER EFFECTS</small><h2 class="dual" data-pt="Motion design" data-en="Motion design">Motion design</h2></div><p class="dual" data-pt="Edição e animação no After Effects." data-en="Video editing and animation in After Effects.">Edição e animação no After Effects.</p></header><div class="gallery-grid"><video controls muted loop playsinline preload="none" poster="portfolio-media/21.jpeg" src="portfolio-media/22.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/23.jpeg" src="portfolio-media/24.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/25.jpeg" src="portfolio-media/26.mp4"></video></div></section></div>
 <div class="design-gallery web-heading"><header><div><small>WEB / 04</small><h2 class="dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</h2></div><p class="dual" data-pt="Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada." data-en="I design the interface and build the site. Preview my work below or visit the live websites.">Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada.</p></header></div>
 
 <div class="project-selection-v58">
@@ -10938,7 +10993,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 
 
 
-<footer class="portfolio-end"><button data-switch="design"><span class="dual" data-pt="Ver thumbnails e artes ↗" data-en="View thumbnails & artwork ↗">Ver thumbnails e artes ↗</span></button><button data-switch="web"><span class="dual" data-pt="Ver sites e sistemas ↗" data-en="View websites & apps ↗">Ver sites e sistemas ↗</span></button><a class="portfolio-contact whatsapp-project-link" href="https://wa.me/5511945199153" target="_blank" rel="noopener"><span class="dual" data-pt="Falar comigo ↗" data-en="Contact me ↗">Falar comigo ↗</span></a></footer>
+<footer class="portfolio-end"><button data-switch="design"><span class="dual" data-pt="Ver design e vídeo ↗" data-en="View design & video ↗">Ver design e vídeo ↗</span></button><button data-switch="web"><span class="dual" data-pt="Ver sites e sistemas ↗" data-en="View websites & apps ↗">Ver sites e sistemas ↗</span></button><a class="portfolio-contact whatsapp-project-link" href="https://wa.me/5511945199153" target="_blank" rel="noopener"><span class="dual" data-pt="Falar comigo ↗" data-en="Contact me ↗">Falar comigo ↗</span></a></footer>
 
       </div>
 </section>
@@ -10984,7 +11039,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
         </h1>
 
         <p class="hero-statement dual"
-data-pt="Crio thumbnails, faço montagens no Photoshop e desenvolvo sites." data-en="I design YouTube thumbnails, create photo composites and build websites.">Crio thumbnails, faço montagens no Photoshop e desenvolvo sites.
+data-pt="Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites." data-en="I design thumbnails and artwork in Photoshop, edit videos in After Effects and build websites.">Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites.
         </p>
 
         <p class="hero-description dual"
@@ -11490,6 +11545,7 @@ function setLang(lang){
     if(v!==undefined)el.innerHTML=v;
   });
   document.querySelectorAll('[data-pt][data-en]').forEach(el=>el.textContent=el.dataset[lang]);
+  document.getElementById('channel-contact').href='https://wa.me/5511945199153?text='+encodeURIComponent(lang==='pt'?'Oi, Ricky! Vi as thumbnails que você faz para o Fred e queria conversar sobre o meu canal.':'Hi Ricky! I saw your thumbnails for Fred Caldeira and would love to talk about my channel.');
   document.querySelectorAll('.whatsapp-project-link').forEach(el=>{
     const message=lang==='pt'?'Oi, Ricky! Vi seu portfólio e queria conversar sobre um projeto.':'Hi Ricky! I saw your portfolio and would like to discuss a project.';
     el.href='https://wa.me/5511945199153?text='+encodeURIComponent(message);
@@ -12484,7 +12540,7 @@ if(introIsMobile && introBoot && introPointer){
     if(targetBtn){
       const target=targetBtn.dataset.target||"";
       const names={
-works:targetBtn.dataset.view==="design"?"Thumbnails":"Sites",
+works:targetBtn.dataset.view==="design"?"Design e vídeo":"Sites",
         about:"Sobre mim",
         request:"Contato"
       };
