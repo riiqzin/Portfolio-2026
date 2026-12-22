@@ -10548,6 +10548,23 @@ button, a[href], .main-action, .window button {cursor:pointer}
   .gallery-grid{grid-template-columns:1fr;gap:24px}
   .portfolio-end{font-size:13px}
 }
+
+@media(min-width:761px){
+  .action-dock{grid-template-columns:repeat(3,minmax(0,1fr))!important;top:68%!important}
+  .action-dock .action-desc{min-height:2.9em}
+  #decorCursor{right:12%;top:5%}
+  #decorPhotoshop{left:10%;top:10%}
+  .title-wrap .year{display:none!important}
+  .title-wrap .script{font-size:min(6vw,9vh)!important}
+}
+@media(max-width:760px){
+  .desktop .action-dock{left:auto!important;right:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .action-dock .main-action:nth-child(-n+2){grid-column:auto!important;min-height:128px!important;background:linear-gradient(145deg,#faf7f2ce,#dbeaf055)!important}
+  .action-dock .main-action:last-child{grid-column:1/-1!important;min-height:104px!important}
+  .action-dock .mobile-action-title{font-size:clamp(14px,4vw,17px)!important}
+  .action-dock .mobile-action-desc{min-height:2.76em}
+  .mobile-stage-art .mobile-orbit-code,.mobile-stage-art .mobile-orbit-ps{top:8%!important}
+}
 </style>
 </head>
 <body>
@@ -10617,7 +10634,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 
 <div class="action-dock" aria-label="Navegação principal">
-<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>Ps</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Thumbnails e artes" data-en="Thumbnails & art">Thumbnails e artes</div><div class="mobile-action-desc dual" data-pt="YouTube e manipulação fotográfica no Photoshop." data-en="YouTube covers and Photoshop composites.">YouTube e manipulação fotográfica no Photoshop.</div><div class="action-title dual" data-pt="Thumbnails e artes" data-en="Thumbnails & art">Thumbnails e artes</div><div class="action-desc dual" data-pt="YouTube e manipulação fotográfica no Photoshop." data-en="YouTube covers and Photoshop composites.">YouTube e manipulação fotográfica no Photoshop.</div></div></button>
+<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>Ps</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</div><div class="mobile-action-desc dual" data-pt="YouTube e montagens no Photoshop." data-en="YouTube thumbnails and Photoshop work.">YouTube e montagens no Photoshop.</div><div class="action-title dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</div><div class="action-desc dual" data-pt="YouTube e montagens no Photoshop." data-en="YouTube thumbnails and Photoshop work.">YouTube e montagens no Photoshop.</div></div></button>
 <button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>&lt;/&gt;</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
 <button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="action-folder" aria-hidden="true"><i>RM</i></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
 </div>
@@ -11690,6 +11707,9 @@ function observeMedia(){
 function selectWork(view){
   pauseProjectVideos();
   activeWork=view;
+  if(location.hash!=='#'+(view==='design'?'thumbnails':'websites')){
+    history.replaceState(null,'',view==='design'?'#thumbnails':'#websites');
+  }
   workRoot.classList.toggle('design-view',view==='design');
   workRoot.scrollTop=0;
   document.querySelectorAll('.portfolio-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.switch===view)));
@@ -11754,6 +11774,7 @@ function closeWindow(win){
   document.body.classList.remove('window-open');
 
   if(win.id==='works'){
+    history.replaceState(null,'',location.pathname+location.search);
     pauseProjectVideos();
     win.classList.remove('open');
     setTimeout(()=>{
