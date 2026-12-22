@@ -10620,6 +10620,13 @@ button, a[href], .main-action, .window button {cursor:pointer}
   .fred-info a{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.sample-stack img,.gallery-grid img{transition:none}}
+
+/* Seletor de idioma com bandeiras */
+.menu .lang{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(37,23,21,.10);border-radius:999px;background:rgba(255,255,255,.35)}
+.menu .lang button{display:grid;place-items:center;width:28px;height:28px;min-width:28px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;opacity:.55;transition:opacity .2s,transform .2s,box-shadow .2s}
+.menu .lang button:hover{opacity:1;transform:translateY(-1px)}
+.menu .lang button.active{opacity:1;background:transparent;box-shadow:0 0 0 1.5px #281b19}
+.menu .lang svg{width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -10652,7 +10659,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 
 <div class="dark-wipe" id="darkWipe"></div>
 <div class="about-wipe" id="aboutWipe"><span class="about-wipe-mark">ABOUT / RM</span></div>
-<header class="menu"><div class="menu-left"><div class="logo">RICKY MANGINI</div><button class="menu-link hide-mobile" data-target="works" data-view="design"><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button class="menu-link hide-mobile" data-target="works" data-i18n="navWork">Sites</button><button class="menu-link hide-mobile" data-target="about" data-i18n="navAbout">Sobre</button></div><div class="menu-right"><a class="menu-link hide-mobile whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" data-i18n="navProject">Falar comigo</a><div class="lang"><button class="active" data-lang="pt">PT</button><button data-lang="en">EN</button></div></div></header>
+<header class="menu"><div class="menu-left"><div class="logo">RICKY MANGINI</div><button class="menu-link hide-mobile" data-target="works" data-view="design"><span class="dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</span></button><button class="menu-link hide-mobile" data-target="works" data-i18n="navWork">Sites</button><button class="menu-link hide-mobile" data-target="about" data-i18n="navAbout">Sobre</button></div><div class="menu-right"><a class="menu-link hide-mobile whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" data-i18n="navProject">Falar comigo</a><div class="lang"><button type="button" class="active" data-lang="pt" aria-label="Português" title="Português"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#229e45"/><path d="M12 4.5 22 12 12 19.5 2 12Z" fill="#f8d21c"/><circle cx="12" cy="12" r="4" fill="#2b3f87"/></svg></button><button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#21468b"/><path d="M0 0 24 24M24 0 0 24" stroke="#fff" stroke-width="4.5"/><path d="M0 0 24 24M24 0 0 24" stroke="#c8102e" stroke-width="1.8"/><path d="M12 0V24M0 12H24" stroke="#fff" stroke-width="7"/><path d="M12 0V24M0 12H24" stroke="#c8102e" stroke-width="4"/></svg></button><button type="button" data-lang="it" aria-label="Italiano" title="Italiano"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#009246"/><rect x="16" width="8" height="24" fill="#ce2b37"/></svg></button></div></div></header>
 <main class="desktop">
 <div class="mobile-stage-art" aria-hidden="true">
   <span class="mobile-orbit mobile-orbit-ps">Ps</span>
@@ -10689,9 +10696,9 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 
 <div class="action-dock" aria-label="Navegação principal">
-<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/19.jpeg"><img alt="" src="portfolio-media/15.jpeg"><img alt="" src="portfolio-media/kane.jpg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</div><div class="mobile-action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div><div class="action-title dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</div><div class="action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div></div></button>
-<button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/8.jpeg"><img alt="" src="portfolio-media/5.jpeg"><img alt="" src="portfolio-media/2.jpeg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
-<button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/1.png"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
+<button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/19.jpeg"><img alt="" src="portfolio-media/15.jpeg"><img alt="" src="portfolio-media/kane.jpg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</div><div class="mobile-action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-it="Thumbnail, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div><div class="action-title dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</div><div class="action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-it="Thumbnail, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div></div></button>
+<button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/8.jpeg"><img alt="" src="portfolio-media/5.jpeg"><img alt="" src="portfolio-media/2.jpeg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-it="Siti e sistemi" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-it="Siti web, negozi online e dashboard." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-it="Siti e sistemi" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-it="Siti web, negozi online e dashboard." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
+<button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/1.png"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-it="Chi sono" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-it="Il mio percorso e le persone con cui lavoro." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-it="Chi sono" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-it="Il mio percorso e le persone con cui lavoro." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
 </div>
 
 <!-- elementos visuais: propositalmente NÃO clicáveis -->
@@ -10735,23 +10742,23 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </main>
 
 <nav class="mobile-nav" aria-label="Navegação mobile">
-<button data-target="works" data-view="design"><span class="mobile-nav-index">01</span><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button data-target="works"><span class="mobile-nav-index">02</span><span class="dual" data-pt="Sites" data-en="Web">Sites</span></button><button data-target="about"><span class="mobile-nav-index">03</span><span class="dual" data-pt="Sobre" data-en="About">Sobre</span></button>
+<button data-target="works" data-view="design"><span class="mobile-nav-index">01</span><span class="dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</span></button><button data-target="works"><span class="mobile-nav-index">02</span><span class="dual" data-pt="Sites" data-it="Web" data-en="Web">Sites</span></button><button data-target="about"><span class="mobile-nav-index">03</span><span class="dual" data-pt="Sobre" data-it="Chi sono" data-en="About">Sobre</span></button>
   <a class="mobile-nav-primary whatsapp-project-link" href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer">
     <span class="mobile-nav-index">04</span>
-    <span class="dual" data-pt="Contato" data-en="Contact">Contato</span>
+    <span class="dual" data-pt="Contato" data-it="Contatti" data-en="Contact">Contato</span>
   </a>
 </nav>
 
 <section class="window" id="works">
   <div class="window-bar">
-<div class="portfolio-tabs"><button data-switch="design"><span class="dual" data-pt="Design e vídeo" data-en="Design & video">Design e vídeo</span></button><button data-switch="web"><span class="dual" data-pt="Sites" data-en="Websites">Sites</span></button></div>
+<div class="portfolio-tabs"><button data-switch="design"><span class="dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</span></button><button data-switch="web"><span class="dual" data-pt="Sites" data-it="Siti web" data-en="Websites">Sites</span></button></div>
     <button class="close" aria-label="Fechar">×</button>
   </div>
   <div class="window-content" id="worksScroller">
-<div class="design-gallery"><section><header class="fred-intro"><div><small>01 / YOUTUBE · FRED CALDEIRA</small><h2 class="dual" data-pt="Thumbnails" data-en="Thumbnails">Thumbnails</h2></div><div class="fred-info"><p><span class="dual" data-pt="Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um." data-en="I’ve been designing thumbnails for Fred Caldeira since 2022. His is the only channel I currently work with, and I now have room for one more.">Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um.</span></p><a id="channel-contact" href="https://wa.me/5511945199153" target="_blank" rel="noopener noreferrer"><span class="dual" data-pt="Me conta sobre o seu canal ↗" data-en="Tell me about your channel ↗">Me conta sobre o seu canal ↗</span></a></div></header><div class="gallery-grid fred-grid"><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/kane.jpg" alt="Fred Caldeira · Harry Kane — Sempre de terno"></button></figure><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/endrick.jpg" alt="Fred Caldeira · Endrick — Hora de dar tchau"></button></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/15.jpeg" alt="Fred Caldeira · YouTube / 01" width="980" height="551"></button></figure>
+<div class="design-gallery"><section><header class="fred-intro"><div><small>01 / YOUTUBE · FRED CALDEIRA</small><h2 class="dual" data-pt="Thumbnails" data-it="Thumbnail" data-en="Thumbnails">Thumbnails</h2></div><div class="fred-info"><p><span class="dual" data-pt="Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um." data-it="Realizzo le thumbnail di Fred Caldeira dal 2022. Al momento è l’unico canale con cui lavoro e ora ho posto per un altro." data-en="I’ve been designing thumbnails for Fred Caldeira since 2022. His is the only channel I currently work with, and I now have room for one more.">Desde 2022, faço as thumbnails do Fred Caldeira. Hoje, o canal dele é o único que atendo nessa área e agora tenho espaço para acompanhar mais um.</span></p><a id="channel-contact" href="https://wa.me/5511945199153" target="_blank" rel="noopener noreferrer"><span class="dual" data-pt="Me conta sobre o seu canal ↗" data-it="Parlami del tuo canale ↗" data-en="Tell me about your channel ↗">Me conta sobre o seu canal ↗</span></a></div></header><div class="gallery-grid fred-grid"><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/kane.jpg" alt="Fred Caldeira · Harry Kane — Sempre de terno"></button></figure><figure><button type="button" class="view-art"><img width="1280" height="720" src="portfolio-media/endrick.jpg" alt="Fred Caldeira · Endrick — Hora de dar tchau"></button></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/15.jpeg" alt="Fred Caldeira · YouTube / 01" width="980" height="551"></button></figure>
 <figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/16.jpeg" alt="Fred Caldeira · YouTube / 02" width="980" height="551"></button></figure>
-<figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/17.jpeg" alt="Fred Caldeira · YouTube / 03" width="980" height="551"></button></figure></div></section><section><header><div><small>02 / ADOBE PHOTOSHOP</small><h2 class="dual" data-pt="Manipulação fotográfica" data-en="Photo compositing">Manipulação fotográfica</h2></div><p class="dual" data-pt="Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433." data-en="I created these Photoshop composites for the official accounts of Vinícius Jr., Manchester City and 433.">Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433.</p></header><div class="gallery-grid"><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/18.jpeg" alt="Vinícius Jr." width="980" height="1225"></button><figcaption>Vinícius Jr.<span class="dual" data-pt="Primeira convocação para a Copa do Mundo, em 2022." data-en="His first World Cup call-up in 2022.">Primeira convocação para a Copa do Mundo, em 2022.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/19.jpeg" alt="Manchester City" width="980" height="1225"></button><figcaption>Manchester City<span class="dual" data-pt="Título da Champions League 2022/23." data-en="2022/23 Champions League winners.">Título da Champions League 2022/23.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/20.jpeg" alt="433" width="647" height="815"></button><figcaption>433<span class="dual" data-pt="Robert Lewandowski no Instagram da 433." data-en="Robert Lewandowski for 433’s Instagram.">Robert Lewandowski no Instagram da 433.</span></figcaption></figure></div></section><section><header><div><small>03 / AFTER EFFECTS</small><h2 class="dual" data-pt="Motion design" data-en="Motion design">Motion design</h2></div><p class="dual" data-pt="Edição e animação no After Effects." data-en="Video editing and animation in After Effects.">Edição e animação no After Effects.</p></header><div class="gallery-grid"><video controls muted loop playsinline preload="none" poster="portfolio-media/21.jpeg" src="portfolio-media/22.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/23.jpeg" src="portfolio-media/24.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/25.jpeg" src="portfolio-media/26.mp4"></video></div></section></div>
-<div class="design-gallery web-heading"><header><div><small>WEB / 04</small><h2 class="dual" data-pt="Sites e sistemas" data-en="Websites & apps">Sites e sistemas</h2></div><p class="dual" data-pt="Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada." data-en="I design the interface and build the site. Preview my work below or visit the live websites.">Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada.</p></header></div>
+<figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/17.jpeg" alt="Fred Caldeira · YouTube / 03" width="980" height="551"></button></figure></div></section><section><header><div><small>02 / ADOBE PHOTOSHOP</small><h2 class="dual" data-pt="Manipulação fotográfica" data-it="Fotomontaggi" data-en="Photo compositing">Manipulação fotográfica</h2></div><p class="dual" data-pt="Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433." data-it="Ho creato questi fotomontaggi in Photoshop per gli account ufficiali di Vinícius Jr., Manchester City e 433." data-en="I created these Photoshop composites for the official accounts of Vinícius Jr., Manchester City and 433.">Fiz estas artes no Photoshop para os perfis oficiais de Vinícius Jr., Manchester City e 433.</p></header><div class="gallery-grid"><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/18.jpeg" alt="Vinícius Jr." width="980" height="1225"></button><figcaption>Vinícius Jr.<span class="dual" data-pt="Primeira convocação para a Copa do Mundo, em 2022." data-it="La sua prima convocazione ai Mondiali, nel 2022." data-en="His first World Cup call-up in 2022.">Primeira convocação para a Copa do Mundo, em 2022.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/19.jpeg" alt="Manchester City" width="980" height="1225"></button><figcaption>Manchester City<span class="dual" data-pt="Título da Champions League 2022/23." data-it="Vincitori della Champions League 2022/23." data-en="2022/23 Champions League winners.">Título da Champions League 2022/23.</span></figcaption></figure><figure><button type="button" class="view-art"><img loading="lazy" src="portfolio-media/20.jpeg" alt="433" width="647" height="815"></button><figcaption>433<span class="dual" data-pt="Robert Lewandowski no Instagram da 433." data-it="Robert Lewandowski per l’Instagram di 433." data-en="Robert Lewandowski for 433’s Instagram.">Robert Lewandowski no Instagram da 433.</span></figcaption></figure></div></section><section><header><div><small>03 / AFTER EFFECTS</small><h2 class="dual" data-pt="Motion design" data-it="Motion design" data-en="Motion design">Motion design</h2></div><p class="dual" data-pt="Edição e animação no After Effects." data-it="Montaggio video e animazione in After Effects." data-en="Video editing and animation in After Effects.">Edição e animação no After Effects.</p></header><div class="gallery-grid"><video controls muted loop playsinline preload="none" poster="portfolio-media/21.jpeg" src="portfolio-media/22.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/23.jpeg" src="portfolio-media/24.mp4"></video><video controls muted loop playsinline preload="none" poster="portfolio-media/25.jpeg" src="portfolio-media/26.mp4"></video></div></section></div>
+<div class="design-gallery web-heading"><header><div><small>WEB / 04</small><h2 class="dual" data-pt="Sites e sistemas" data-it="Siti e sistemi" data-en="Websites & apps">Sites e sistemas</h2></div><p class="dual" data-pt="Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada." data-it="Disegno l’interfaccia e sviluppo il sito. Guarda le anteprime qui sotto o visita i siti online." data-en="I design the interface and build the site. Preview my work below or visit the live websites.">Desenho as telas e desenvolvo o site. Aqui você pode ver uma prévia de cada projeto ou visitar a versão publicada.</p></header></div>
 
 <div class="project-selection-v58">
   
@@ -10765,29 +10772,29 @@ button, a[href], .main-action, .window button {cursor:pointer}
 <source src="portfolio-media/3.mp4" type="video/mp4"/>
 </video>
 <div class="video-glass"></div>
-<div class="video-status"><i></i><span class="dual" data-en="website preview" data-pt="prévia do site">prévia do site</span></div>
+<div class="video-status"><i></i><span class="dual" data-it="anteprima del sito" data-en="website preview" data-pt="prévia do site">prévia do site</span></div>
 </div>
 <div class="project-meta"><div class="project-identity fred-identity">
-<span class="project-identity-label dual" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
+<span class="project-identity-label dual" data-it="CLIENTE" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
 <div class="project-identity-person">
 <div class="project-identity-avatar"><img alt="Fred Caldeira" src="portfolio-media/4.jpeg"/></div>
 <div class="project-identity-copy">
 <strong>Fred Caldeira</strong>
-<span class="dual" data-en="Sports journalist · CazéTV · England" data-pt="Jornalista esportivo · CazéTV · Inglaterra">Jornalista esportivo · CazéTV · Inglaterra</span>
+<span class="dual" data-it="Giornalista sportivo · CazéTV · Inghilterra" data-en="Sports journalist · CazéTV · England" data-pt="Jornalista esportivo · CazéTV · Inglaterra">Jornalista esportivo · CazéTV · Inglaterra</span>
 </div>
 </div>
-<span class="project-kind dual" data-en="OFFICIAL WEBSITE" data-pt="SITE OFICIAL">SITE OFICIAL</span></div>
+<span class="project-kind dual" data-it="SITO UFFICIALE" data-en="OFFICIAL WEBSITE" data-pt="SITE OFICIAL">SITE OFICIAL</span></div>
 <div class="project-meta-top">
 <div>
-<h3 class="dual" data-pt="Hub digital de conteúdo" data-en="Digital content hub">Hub digital de conteúdo</h3>
-<p class="dual" data-en="A website created to bring together videos, coverage, partners and different parts of Fred's work in a dedicated experience." data-pt="Site criado para reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em uma experiência própria.">Site criado para reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em uma experiência própria.</p>
+<h3 class="dual" data-pt="Hub digital de conteúdo" data-it="Hub digitale di contenuti" data-en="Digital content hub">Hub digital de conteúdo</h3>
+<p class="dual" data-it="Un sito creato per riunire video, servizi, partner e i diversi aspetti del lavoro di Fred in un’esperienza dedicata." data-en="A website created to bring together videos, coverage, partners and different parts of Fred's work in a dedicated experience." data-pt="Site criado para reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em uma experiência própria.">Site criado para reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em uma experiência própria.</p>
 <div class="project-domain">fredcaldeira.com.br</div>
 </div>
-<a class="visit-project dual" data-en="Visit website ↗" data-pt="Visitar site ↗" href="https://fredcaldeira.com.br" rel="noopener" target="_blank">Visitar site ↗</a>
+<a class="visit-project dual" data-it="Visita il sito ↗" data-en="Visit website ↗" data-pt="Visitar site ↗" href="https://fredcaldeira.com.br" rel="noopener" target="_blank">Visitar site ↗</a>
 </div>
 <div class="tags"><span>Web Design</span><span>Development</span><span>Creator</span></div>
 <button aria-expanded="false" class="more-info-toggle" type="button">
-<span class="more-label dual" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
+<span class="more-label dual" data-it="Vedi dettagli" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
 <span aria-hidden="true" class="more-icon">＋</span>
 </button>
 <div class="case-details">
@@ -10799,14 +10806,14 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 <div class="case-detail-copy">
 <div class="story-section">
-<span class="story-label dual" data-en="ABOUT THE CLIENT" data-pt="SOBRE O CLIENTE">SOBRE O CLIENTE</span>
-<h4 class="dual" data-en="Fred Caldeira is a sports journalist and CazéTV correspondent, focused mainly on English football." data-pt="Fred Caldeira é jornalista esportivo e correspondente da CazéTV, com foco principalmente em futebol inglês.">
+<span class="story-label dual" data-it="IL CLIENTE" data-en="ABOUT THE CLIENT" data-pt="SOBRE O CLIENTE">SOBRE O CLIENTE</span>
+<h4 class="dual" data-it="Fred Caldeira è un giornalista sportivo e corrispondente di CazéTV, specializzato soprattutto nel calcio inglese." data-en="Fred Caldeira is a sports journalist and CazéTV correspondent, focused mainly on English football." data-pt="Fred Caldeira é jornalista esportivo e correspondente da CazéTV, com foco principalmente em futebol inglês.">
                         Fred Caldeira é jornalista esportivo e correspondente da CazéTV, com foco principalmente em futebol inglês.
                     </h4>
 </div>
 <div class="story-section">
-<span class="story-label dual" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
-<p class="dual" data-en="Instead of delivering a simple website with links to social media, we built a dedicated digital hub. The goal was to bring videos, coverage, partners and different parts of Fred's work together in one place — with its own identity and room to grow." data-pt="Em vez de entregar um site simples com links para redes sociais, criamos um hub digital próprio. O objetivo foi reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em um único lugar — com identidade própria e espaço para crescer.">Em vez de entregar um site simples com links para redes sociais, criamos um hub digital próprio. O objetivo foi reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em um único lugar — com identidade própria e espaço para crescer.</p>
+<span class="story-label dual" data-it="COSA ABBIAMO REALIZZATO" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
+<p class="dual" data-it="Invece di un semplice sito con i link ai social, abbiamo creato un hub digitale dedicato. L’obiettivo era riunire in un unico posto video, servizi, partner e le diverse attività di Fred, con un’identità propria e spazio per crescere." data-en="Instead of delivering a simple website with links to social media, we built a dedicated digital hub. The goal was to bring videos, coverage, partners and different parts of Fred's work together in one place — with its own identity and room to grow." data-pt="Em vez de entregar um site simples com links para redes sociais, criamos um hub digital próprio. O objetivo foi reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em um único lugar — com identidade própria e espaço para crescer.">Em vez de entregar um site simples com links para redes sociais, criamos um hub digital próprio. O objetivo foi reunir vídeos, coberturas, parceiros e diferentes frentes do trabalho do Fred em um único lugar — com identidade própria e espaço para crescer.</p>
 </div>
 </div>
 </div>
@@ -10821,29 +10828,29 @@ button, a[href], .main-action, .window button {cursor:pointer}
 <source src="portfolio-media/6.mp4" type="video/mp4"/>
 </video>
 <div class="video-glass"></div>
-<div class="video-status"><i></i><span class="dual" data-en="website preview" data-pt="prévia do site">prévia do site</span></div>
+<div class="video-status"><i></i><span class="dual" data-it="anteprima del sito" data-en="website preview" data-pt="prévia do site">prévia do site</span></div>
 </div>
 <div class="project-meta"><div class="project-identity ffh-identity">
-<span class="project-identity-label dual" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
+<span class="project-identity-label dual" data-it="CLIENTE" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
 <div class="project-identity-person">
 <div class="project-identity-avatar"><img alt="Fandom Fashion House" src="portfolio-media/7.jpeg"/></div>
 <div class="project-identity-copy">
 <strong>Fandom Fashion House</strong>
-<span class="dual" data-en="Streetwear · Pop culture" data-pt="Streetwear · Cultura pop">Streetwear · Cultura pop</span>
+<span class="dual" data-it="Streetwear · Cultura pop" data-en="Streetwear · Pop culture" data-pt="Streetwear · Cultura pop">Streetwear · Cultura pop</span>
 </div>
 </div>
-<span class="project-kind dual" data-en="E-COMMERCE" data-pt="E-COMMERCE">E-COMMERCE</span></div>
+<span class="project-kind dual" data-it="E-COMMERCE" data-en="E-COMMERCE" data-pt="E-COMMERCE">E-COMMERCE</span></div>
 <div class="project-meta-top">
 <div>
-<h3 class="dual" data-pt="E-commerce personalizado" data-en="Custom online store">E-commerce personalizado</h3>
-<p class="dual" data-en="An online store built to take the brand experience beyond the platform's default look, with customized navigation, pages and shopping journey." data-pt="Loja virtual desenvolvida para levar a experiência da marca além do padrão da plataforma, com navegação, páginas e jornada de compra personalizadas.">Loja virtual desenvolvida para levar a experiência da marca além do padrão da plataforma, com navegação, páginas e jornada de compra personalizadas.</p>
+<h3 class="dual" data-pt="E-commerce personalizado" data-it="Negozio online personalizzato" data-en="Custom online store">E-commerce personalizado</h3>
+<p class="dual" data-it="Un negozio online pensato per portare l’esperienza del brand oltre l’aspetto standard della piattaforma, con navigazione, pagine e percorso d’acquisto personalizzati." data-en="An online store built to take the brand experience beyond the platform's default look, with customized navigation, pages and shopping journey." data-pt="Loja virtual desenvolvida para levar a experiência da marca além do padrão da plataforma, com navegação, páginas e jornada de compra personalizadas.">Loja virtual desenvolvida para levar a experiência da marca além do padrão da plataforma, com navegação, páginas e jornada de compra personalizadas.</p>
 <div class="project-domain">fandomfashionhouse.com.br</div>
 </div>
-<a class="visit-project dual" data-en="Visit website ↗" data-pt="Visitar site ↗" href="https://fandomfashionhouse.com.br" rel="noopener" target="_blank">Visitar site ↗</a>
+<a class="visit-project dual" data-it="Visita il sito ↗" data-en="Visit website ↗" data-pt="Visitar site ↗" href="https://fandomfashionhouse.com.br" rel="noopener" target="_blank">Visitar site ↗</a>
 </div>
 <div class="tags"><span>E-commerce</span><span>UX</span><span>Product</span></div>
 <button aria-expanded="false" class="more-info-toggle" type="button">
-<span class="more-label dual" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
+<span class="more-label dual" data-it="Vedi dettagli" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
 <span aria-hidden="true" class="more-icon">＋</span>
 </button>
 <div class="case-details">
@@ -10855,14 +10862,14 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 <div class="case-detail-copy">
 <div class="story-section">
-<span class="story-label dual" data-en="ABOUT THE BRAND" data-pt="SOBRE A MARCA">SOBRE A MARCA</span>
-<h4 class="dual" data-en="Fandom Fashion House is a Brazilian streetwear brand inspired by pop culture and entertainment." data-pt="Fandom Fashion House é uma marca brasileira de streetwear inspirada em cultura pop e entretenimento.">
+<span class="story-label dual" data-it="IL BRAND" data-en="ABOUT THE BRAND" data-pt="SOBRE A MARCA">SOBRE A MARCA</span>
+<h4 class="dual" data-it="Fandom Fashion House è un brand brasiliano di streetwear ispirato alla cultura pop e all’intrattenimento." data-en="Fandom Fashion House is a Brazilian streetwear brand inspired by pop culture and entertainment." data-pt="Fandom Fashion House é uma marca brasileira de streetwear inspirada em cultura pop e entretenimento.">
                         Fandom Fashion House é uma marca brasileira de streetwear inspirada em cultura pop e entretenimento.
                     </h4>
 </div>
 <div class="story-section">
-<span class="story-label dual" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
-<p class="dual" data-en="The store uses Nuvemshop's infrastructure, but the experience was pushed beyond the platform's standard visual language. We customized navigation, collections, product pages, communication and different points of the journey so the e-commerce could have an identity of its own." data-pt="A loja utiliza a infraestrutura da Nuvemshop, mas a experiência foi levada para fora do padrão visual da plataforma. Personalizamos navegação, coleções, páginas de produto, comunicação e diferentes pontos da jornada para que o e-commerce tivesse identidade própria.">A loja utiliza a infraestrutura da Nuvemshop, mas a experiência foi levada para fora do padrão visual da plataforma. Personalizamos navegação, coleções, páginas de produto, comunicação e diferentes pontos da jornada para que o e-commerce tivesse identidade própria.</p>
+<span class="story-label dual" data-it="COSA ABBIAMO REALIZZATO" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
+<p class="dual" data-it="Il negozio usa l’infrastruttura di Nuvemshop, ma l’esperienza va oltre il linguaggio visivo standard della piattaforma. Abbiamo personalizzato navigazione, collezioni, pagine prodotto, comunicazione e diversi passaggi del percorso, per dare all’e-commerce un’identità propria." data-en="The store uses Nuvemshop's infrastructure, but the experience was pushed beyond the platform's standard visual language. We customized navigation, collections, product pages, communication and different points of the journey so the e-commerce could have an identity of its own." data-pt="A loja utiliza a infraestrutura da Nuvemshop, mas a experiência foi levada para fora do padrão visual da plataforma. Personalizamos navegação, coleções, páginas de produto, comunicação e diferentes pontos da jornada para que o e-commerce tivesse identidade própria.">A loja utiliza a infraestrutura da Nuvemshop, mas a experiência foi levada para fora do padrão visual da plataforma. Personalizamos navegação, coleções, páginas de produto, comunicação e diferentes pontos da jornada para que o e-commerce tivesse identidade própria.</p>
 </div>
 </div>
 </div>
@@ -10877,30 +10884,30 @@ button, a[href], .main-action, .window button {cursor:pointer}
 <source src="portfolio-media/9.mp4" type="video/mp4"/>
 </video>
 <div class="video-glass"></div>
-<div class="video-status"><i></i><span class="dual" data-en="system preview" data-pt="prévia do sistema">prévia do sistema</span></div>
+<div class="video-status"><i></i><span class="dual" data-it="anteprima del sistema" data-en="system preview" data-pt="prévia do sistema">prévia do sistema</span></div>
 </div>
 <div class="project-meta">
 <div class="project-identity planner-identity">
-<span class="project-identity-label dual" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
+<span class="project-identity-label dual" data-it="CLIENTE" data-en="CLIENT" data-pt="CLIENTE">CLIENTE</span>
 <div class="project-identity-person">
 <div class="project-identity-avatar"><img alt="Fandom Fashion House" src="portfolio-media/7.jpeg"/></div>
 <div class="project-identity-copy">
 <strong>Fandom Fashion House</strong>
-<span class="dual" data-en="Streetwear · Pop culture" data-pt="Streetwear · Cultura pop">Streetwear · Cultura pop</span>
+<span class="dual" data-it="Streetwear · Cultura pop" data-en="Streetwear · Pop culture" data-pt="Streetwear · Cultura pop">Streetwear · Cultura pop</span>
 </div>
 </div>
-<span class="project-kind project-kind-system dual" data-en="INTERNAL SYSTEM" data-pt="SISTEMA INTERNO">SISTEMA INTERNO</span></div>
+<span class="project-kind project-kind-system dual" data-it="SISTEMA INTERNO" data-en="INTERNAL SYSTEM" data-pt="SISTEMA INTERNO">SISTEMA INTERNO</span></div>
 <div class="project-meta-top">
 <div>
-<h3 class="dual" data-pt="Sistema de conteúdo &amp; analytics" data-en="Content and analytics dashboard">Sistema de conteúdo &amp; analytics</h3>
-<p class="dual" data-en="An internal tool created to organize the brand's publishing workflow and track important e-commerce data in one place." data-pt="Ferramenta interna criada para organizar a rotina de publicações da marca e acompanhar dados importantes do e-commerce em um só lugar.">Ferramenta interna criada para organizar a rotina de publicações da marca e acompanhar dados importantes do e-commerce em um só lugar.</p>
+<h3 class="dual" data-pt="Sistema de conteúdo &amp; analytics" data-it="Dashboard di contenuti e analytics" data-en="Content and analytics dashboard">Sistema de conteúdo &amp; analytics</h3>
+<p class="dual" data-it="Uno strumento interno creato per organizzare le pubblicazioni del brand e seguire i dati importanti dell’e-commerce in un unico posto." data-en="An internal tool created to organize the brand's publishing workflow and track important e-commerce data in one place." data-pt="Ferramenta interna criada para organizar a rotina de publicações da marca e acompanhar dados importantes do e-commerce em um só lugar.">Ferramenta interna criada para organizar a rotina de publicações da marca e acompanhar dados importantes do e-commerce em um só lugar.</p>
 <div class="project-domain">internal / ffh</div>
 </div>
-<span class="project-access dual" data-en="Internal use" data-pt="Uso interno">Uso interno</span>
+<span class="project-access dual" data-it="Uso interno" data-en="Internal use" data-pt="Uso interno">Uso interno</span>
 </div>
 <div class="tags"><span>Product</span><span>Dashboard</span><span>Analytics</span></div>
 <button aria-expanded="false" class="more-info-toggle" type="button">
-<span class="more-label dual" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
+<span class="more-label dual" data-it="Vedi dettagli" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
 <span aria-hidden="true" class="more-icon">＋</span>
 </button>
 <div class="case-details">
@@ -10912,14 +10919,14 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 <div class="case-detail-copy">
 <div class="story-section">
-<span class="story-label dual" data-en="ABOUT THE SYSTEM" data-pt="SOBRE O SISTEMA">SOBRE O SISTEMA</span>
-<h4 class="dual" data-en="An internal tool created to make Fandom Fashion House's content and monitoring workflow simpler, more organized and more motivating." data-pt="Uma ferramenta interna criada para tornar a rotina de conteúdo e acompanhamento da Fandom Fashion House mais simples, organizada e motivacional.">
+<span class="story-label dual" data-it="IL SISTEMA" data-en="ABOUT THE SYSTEM" data-pt="SOBRE O SISTEMA">SOBRE O SISTEMA</span>
+<h4 class="dual" data-it="Uno strumento interno creato per rendere il lavoro sui contenuti e il monitoraggio di Fandom Fashion House più semplice, ordinato e motivante." data-en="An internal tool created to make Fandom Fashion House's content and monitoring workflow simpler, more organized and more motivating." data-pt="Uma ferramenta interna criada para tornar a rotina de conteúdo e acompanhamento da Fandom Fashion House mais simples, organizada e motivacional.">
                 Uma ferramenta interna criada para tornar a rotina de conteúdo e acompanhamento da Fandom Fashion House mais simples, organizada e motivacional.
               </h4>
 </div>
 <div class="story-section">
-<span class="story-label dual" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
-<p class="dual" data-en="To organize Fandom Fashion House's content workflow, we built an internal planner that centralizes the publishing process. Images can be uploaded, completed posts can be checked off and pending work can be followed in an interface designed to make the operation clearer and more motivating. The system also brings together e-commerce access data, metrics and useful traffic information to support day-to-day decisions." data-pt="Para organizar a rotina de conteúdo da Fandom Fashion House, desenvolvemos um planner interno que centraliza o fluxo de publicação. É possível enviar imagens, marcar posts concluídos e acompanhar o que ainda precisa ser feito em uma interface pensada para deixar a operação mais clara e motivacional. O sistema também reúne dados de acesso do e-commerce, com métricas e informações úteis sobre o tráfego para apoiar decisões do dia a dia.">
+<span class="story-label dual" data-it="COSA ABBIAMO REALIZZATO" data-en="WHAT WE BUILT" data-pt="O QUE DESENVOLVEMOS">O QUE DESENVOLVEMOS</span>
+<p class="dual" data-it="Per organizzare i contenuti di Fandom Fashion House abbiamo creato un planner interno che centralizza le pubblicazioni. Si possono caricare immagini, segnare i post completati e seguire il lavoro in sospeso in un’interfaccia pensata per rendere tutto più chiaro e motivante. Il sistema riunisce anche dati di accesso dell’e-commerce, metriche e informazioni sul traffico utili per le decisioni quotidiane." data-en="To organize Fandom Fashion House's content workflow, we built an internal planner that centralizes the publishing process. Images can be uploaded, completed posts can be checked off and pending work can be followed in an interface designed to make the operation clearer and more motivating. The system also brings together e-commerce access data, metrics and useful traffic information to support day-to-day decisions." data-pt="Para organizar a rotina de conteúdo da Fandom Fashion House, desenvolvemos um planner interno que centraliza o fluxo de publicação. É possível enviar imagens, marcar posts concluídos e acompanhar o que ainda precisa ser feito em uma interface pensada para deixar a operação mais clara e motivacional. O sistema também reúne dados de acesso do e-commerce, com métricas e informações úteis sobre o tráfego para apoiar decisões do dia a dia.">
                 Para organizar a rotina de conteúdo da Fandom Fashion House, desenvolvemos um planner interno que centraliza o fluxo de publicação. É possível enviar imagens, marcar posts concluídos e acompanhar o que ainda precisa ser feito em uma interface pensada para deixar a operação mais clara e motivacional. O sistema também reúne dados de acesso do e-commerce, com métricas e informações úteis sobre o tráfego para apoiar decisões do dia a dia.
               </p>
 </div>
@@ -10936,30 +10943,30 @@ button, a[href], .main-action, .window button {cursor:pointer}
 <source src="portfolio-media/11.mp4" type="video/mp4"/>
 </video>
 <div class="video-glass"></div>
-<div class="video-status"><i></i><span class="dual" data-en="portfolio preview" data-pt="prévia do portfolio">prévia do portfolio</span></div>
+<div class="video-status"><i></i><span class="dual" data-it="anteprima del portfolio" data-en="portfolio preview" data-pt="prévia do portfolio">prévia do portfolio</span></div>
 </div>
 <div class="project-meta">
 <div class="project-identity portfolio-identity">
-<span class="project-identity-label dual" data-en="PERSONAL PROJECT" data-pt="PROJETO PESSOAL">PROJETO PESSOAL</span>
+<span class="project-identity-label dual" data-it="PROGETTO PERSONALE" data-en="PERSONAL PROJECT" data-pt="PROJETO PESSOAL">PROJETO PESSOAL</span>
 <div class="project-identity-person">
 <div class="project-identity-avatar avatar-project"><img alt="Ricky Mangini" src="portfolio-media/1.png"/></div>
 <div class="project-identity-copy">
 <strong>Ricky Mangini</strong>
-<span data-en="Designer + Web Developer" data-pt="Designer + Web Developer">Designer + Web Developer</span>
+<span data-it="Designer + Web Developer" data-en="Designer + Web Developer" data-pt="Designer + Web Developer">Designer + Web Developer</span>
 </div>
 </div>
-<span class="project-kind project-kind-personal dual" data-en="PORTFOLIO" data-pt="PORTFÓLIO">PORTFÓLIO</span></div>
+<span class="project-kind project-kind-personal dual" data-it="PORTFOLIO" data-en="PORTFOLIO" data-pt="PORTFÓLIO">PORTFÓLIO</span></div>
 <div class="project-meta-top">
 <div>
 <h3>Portfolio 2026</h3>
-<p class="dual" data-en="A personal digital experience created to present my projects, career and visual background through the design and development of the site itself." data-pt="Experiência autoral criada para apresentar meus projetos, trajetória e repertório visual através do próprio design e desenvolvimento do site.">Experiência autoral criada para apresentar meus projetos, trajetória e repertório visual através do próprio design e desenvolvimento do site.</p>
+<p class="dual" data-it="Un’esperienza digitale personale creata per presentare i miei progetti, il mio percorso e il mio stile attraverso il design e lo sviluppo del sito stesso." data-en="A personal digital experience created to present my projects, career and visual background through the design and development of the site itself." data-pt="Experiência autoral criada para apresentar meus projetos, trajetória e repertório visual através do próprio design e desenvolvimento do site.">Experiência autoral criada para apresentar meus projetos, trajetória e repertório visual através do próprio design e desenvolvimento do site.</p>
 <div class="project-domain">ricky mangini / portfolio</div>
 </div>
-<span class="project-access current dual" data-en="You're here" data-pt="Você está aqui">Você está aqui</span>
+<span class="project-access current dual" data-it="Sei qui" data-en="You're here" data-pt="Você está aqui">Você está aqui</span>
 </div>
 <div class="tags"><span>Web Design</span><span>Development</span><span>Motion</span></div>
 <button aria-expanded="false" class="more-info-toggle" type="button">
-<span class="more-label dual" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
+<span class="more-label dual" data-it="Vedi dettagli" data-en="View details" data-pt="Ver detalhes">Ver detalhes</span>
 <span aria-hidden="true" class="more-icon">＋</span>
 </button>
 <div class="case-details">
@@ -10971,14 +10978,14 @@ button, a[href], .main-action, .window button {cursor:pointer}
 </div>
 <div class="case-detail-copy">
 <div class="story-section">
-<span class="story-label dual" data-en="ABOUT THE PROJECT" data-pt="SOBRE O PROJETO">SOBRE O PROJETO</span>
-<h4 class="dual" data-en="A portfolio designed so the browsing experience itself also works as a demonstration of my work." data-pt="Um portfolio pensado para que a própria experiência de navegação também funcione como demonstração do meu trabalho.">
+<span class="story-label dual" data-it="IL PROGETTO" data-en="ABOUT THE PROJECT" data-pt="SOBRE O PROJETO">SOBRE O PROJETO</span>
+<h4 class="dual" data-it="Un portfolio pensato perché la navigazione stessa sia una dimostrazione del mio lavoro." data-en="A portfolio designed so the browsing experience itself also works as a demonstration of my work." data-pt="Um portfolio pensado para que a própria experiência de navegação também funcione como demonstração do meu trabalho.">
                 Um portfolio pensado para que a própria experiência de navegação também funcione como demonstração do meu trabalho.
               </h4>
 </div>
 <div class="story-section">
-<span class="story-label dual" data-en="WHAT I BUILT" data-pt="O QUE DESENVOLVI">O QUE DESENVOLVI</span>
-<p class="dual" data-en="The portfolio was built from scratch as a custom digital experience rather than from a traditional template. It brings together projects, career history and visual work in a desktop-inspired navigation system, with animations, transitions and layouts designed separately for desktop and mobile. More than presenting my work, the site itself works as a practical example of how I think about and build web experiences." data-pt="O portfolio foi desenvolvido do zero como uma experiência digital própria, sem partir de um template tradicional. A estrutura reúne projetos, trajetória e trabalhos visuais em uma navegação inspirada em desktop, com animações, transições e versões pensadas separadamente para desktop e mobile. Mais do que apresentar meu trabalho, o próprio site funciona como um exemplo prático de como penso e desenvolvo experiências web.">
+<span class="story-label dual" data-it="COSA HO REALIZZATO" data-en="WHAT I BUILT" data-pt="O QUE DESENVOLVI">O QUE DESENVOLVI</span>
+<p class="dual" data-it="Il portfolio è stato costruito da zero come esperienza digitale su misura, senza partire da un template. Riunisce progetti, percorso professionale e lavori grafici in una navigazione ispirata a un desktop, con animazioni, transizioni e layout pensati separatamente per computer e smartphone. Più che presentare il mio lavoro, il sito è un esempio pratico di come penso e realizzo esperienze web." data-en="The portfolio was built from scratch as a custom digital experience rather than from a traditional template. It brings together projects, career history and visual work in a desktop-inspired navigation system, with animations, transitions and layouts designed separately for desktop and mobile. More than presenting my work, the site itself works as a practical example of how I think about and build web experiences." data-pt="O portfolio foi desenvolvido do zero como uma experiência digital própria, sem partir de um template tradicional. A estrutura reúne projetos, trajetória e trabalhos visuais em uma navegação inspirada em desktop, com animações, transições e versões pensadas separadamente para desktop e mobile. Mais do que apresentar meu trabalho, o próprio site funciona como um exemplo prático de como penso e desenvolvo experiências web.">
                 O portfolio foi desenvolvido do zero como uma experiência digital própria, sem partir de um template tradicional. A estrutura reúne projetos, trajetória e trabalhos visuais em uma navegação inspirada em desktop, com animações, transições e versões pensadas separadamente para desktop e mobile. Mais do que apresentar meu trabalho, o próprio site funciona como um exemplo prático de como penso e desenvolvo experiências web.
               </p>
 </div>
@@ -10993,7 +11000,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 
 
 
-<footer class="portfolio-end"><button data-switch="design"><span class="dual" data-pt="Ver design e vídeo ↗" data-en="View design & video ↗">Ver design e vídeo ↗</span></button><button data-switch="web"><span class="dual" data-pt="Ver sites e sistemas ↗" data-en="View websites & apps ↗">Ver sites e sistemas ↗</span></button><a class="portfolio-contact whatsapp-project-link" href="https://wa.me/5511945199153" target="_blank" rel="noopener"><span class="dual" data-pt="Falar comigo ↗" data-en="Contact me ↗">Falar comigo ↗</span></a></footer>
+<footer class="portfolio-end"><button data-switch="design"><span class="dual" data-pt="Ver design e vídeo ↗" data-it="Vedi design e video ↗" data-en="View design & video ↗">Ver design e vídeo ↗</span></button><button data-switch="web"><span class="dual" data-pt="Ver sites e sistemas ↗" data-it="Vedi siti e sistemi ↗" data-en="View websites & apps ↗">Ver sites e sistemas ↗</span></button><a class="portfolio-contact whatsapp-project-link" href="https://wa.me/5511945199153" target="_blank" rel="noopener"><span class="dual" data-pt="Falar comigo ↗" data-it="Contattami ↗" data-en="Contact me ↗">Falar comigo ↗</span></a></footer>
 
       </div>
 </section>
@@ -11003,17 +11010,17 @@ button, a[href], .main-action, .window button {cursor:pointer}
   <div class="window-bar about-bar">
     <div class="window-title">
       <span class="mini-folder"></span>
-      <span class="dual" data-pt="Sobre mim" data-en="About me">Sobre mim</span>
+      <span class="dual" data-pt="Sobre mim" data-it="Chi sono" data-en="About me">Sobre mim</span>
     </div>
 
     <div class="about-scene-nav" aria-label="About sections">
       <button class="scene-dot active" data-scene-target="aboutScene1">
         <span class="scene-dot-number">01</span>
-        <span class="scene-dot-label dual" data-pt="Início" data-en="Intro">Início</span>
+        <span class="scene-dot-label dual" data-pt="Início" data-it="Inizio" data-en="Intro">Início</span>
       </button>
       <button class="scene-dot" data-scene-target="aboutScene2">
         <span class="scene-dot-number">02</span>
-        <span class="scene-dot-label dual" data-pt="Experiência" data-en="Experience">Experiência</span>
+        <span class="scene-dot-label dual" data-pt="Experiência" data-it="Esperienza" data-en="Experience">Experiência</span>
       </button>
 
     </div>
@@ -11034,24 +11041,24 @@ button, a[href], .main-action, .window button {cursor:pointer}
         <div class="reveal-mask"><span class="about-eyebrow">RICKY MANGINI / 23 / BR</span></div>
 
         <h1>
-          <span class="reveal-mask"><span class="dual" data-pt="Sou designer e" data-en="I'm a designer and">Sou designer e</span></span>
-          <span class="reveal-mask accent-line"><span class="dual" data-pt="desenvolvedor web." data-en="web developer.">desenvolvedor web.</span></span>
+          <span class="reveal-mask"><span class="dual" data-pt="Sou designer e" data-it="Sono un designer e" data-en="I'm a designer and">Sou designer e</span></span>
+          <span class="reveal-mask accent-line"><span class="dual" data-pt="desenvolvedor web." data-it="sviluppatore web." data-en="web developer.">desenvolvedor web.</span></span>
         </h1>
 
         <p class="hero-statement dual"
-data-pt="Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites." data-en="I design thumbnails and artwork in Photoshop, edit videos in After Effects and build websites.">Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites.
+data-pt="Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites." data-it="Creo thumbnail e grafiche in Photoshop, monto video in After Effects e sviluppo siti web." data-en="I design thumbnails and artwork in Photoshop, edit videos in After Effects and build websites.">Crio thumbnails e artes no Photoshop, edito vídeos no After Effects e desenvolvo sites.
         </p>
 
         <p class="hero-description dual"
-data-pt="Comecei no Photoshop aos 15 anos. Desde 2019, trabalho com design para o futebol. Para o Fred Caldeira, por exemplo, crio as thumbnails do canal e também desenvolvi o site." data-en="I started using Photoshop at 15 and began working in football design in 2019. For Fred Caldeira, I design YouTube thumbnails and also built his website.">Comecei no Photoshop aos 15 anos. Desde 2019, trabalho com design para o futebol. Para o Fred Caldeira, por exemplo, crio as thumbnails do canal e também desenvolvi o site.
+data-pt="Comecei no Photoshop aos 15 anos. Desde 2019, trabalho com design para o futebol. Para o Fred Caldeira, por exemplo, crio as thumbnails do canal e também desenvolvi o site." data-it="Ho iniziato a usare Photoshop a 15 anni e dal 2019 lavoro nel design per il calcio. Per Fred Caldeira, per esempio, creo le thumbnail del canale e ho sviluppato anche il sito." data-en="I started using Photoshop at 15 and began working in football design in 2019. For Fred Caldeira, I design YouTube thumbnails and also built his website.">Comecei no Photoshop aos 15 anos. Desde 2019, trabalho com design para o futebol. Para o Fred Caldeira, por exemplo, crio as thumbnails do canal e também desenvolvi o site.
         </p>
 
         <div class="hero-actions">
           <button class="about-scroll-btn dual" data-scene-target="aboutScene2"
-                  data-pt="Ver minha experiência ↓" data-en="See my experience ↓">Ver minha experiência ↓</button>
+                  data-pt="Ver minha experiência ↓" data-it="Guarda la mia esperienza ↓" data-en="See my experience ↓">Ver minha experiência ↓</button>
           <a class="about-inline-project dual whatsapp-project-link"
        href="https://wa.me/5511945199153?text=Ol%C3%A1%20Ricky%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"
-       data-pt="Falar comigo no WhatsApp ↗" data-en="Message me on WhatsApp ↗">Falar comigo no WhatsApp ↗</a>
+       data-pt="Falar comigo no WhatsApp ↗" data-it="Scrivimi su WhatsApp ↗" data-en="Message me on WhatsApp ↗">Falar comigo no WhatsApp ↗</a>
         </div>
       </div>
 
@@ -11064,20 +11071,20 @@ data-pt="Comecei no Photoshop aos 15 anos. Desde 2019, trabalho com design para 
           <div class="avatar-float-tag tag-ai">AI</div>
           <img class="about-avatar-v16" src="portfolio-media/12.png" alt="Avatar de Ricky Mangini">
           <div class="avatar-glass-card">
-            <span class="dual" data-pt="HOJE EU TRABALHO COM" data-en="WHAT I DO TODAY">HOJE EU TRABALHO COM</span>
+            <span class="dual" data-pt="HOJE EU TRABALHO COM" data-it="DI COSA MI OCCUPO OGGI" data-en="WHAT I DO TODAY">HOJE EU TRABALHO COM</span>
 <strong>Photoshop + Web</strong>
           </div>
         </div>
       </div>
 
       <div class="hero-bottom-line">
-        <div><strong>2019</strong><span class="dual" data-pt="primeiro trabalho" data-en="first professional job">primeiro trabalho</span></div>
-        <div><strong>08+</strong><span class="dual" data-pt="anos criando" data-en="years creating">anos criando</span></div>
-        <div><strong>04</strong><span class="dual" data-pt="idiomas" data-en="languages">idiomas</span></div>
+        <div><strong>2019</strong><span class="dual" data-pt="primeiro trabalho" data-it="primo lavoro" data-en="first professional job">primeiro trabalho</span></div>
+        <div><strong>08+</strong><span class="dual" data-pt="anos criando" data-it="anni di creazione" data-en="years creating">anos criando</span></div>
+        <div><strong>04</strong><span class="dual" data-pt="idiomas" data-it="lingue" data-en="languages">idiomas</span></div>
         <div class="hero-philosophy about-highlight-card about-highlight-light">
-          <span class="dual" data-pt="COMO EU TRABALHO" data-en="HOW I WORK">COMO EU TRABALHO</span>
+          <span class="dual" data-pt="COMO EU TRABALHO" data-it="COME LAVORO" data-en="HOW I WORK">COMO EU TRABALHO</span>
           <p class="dual"
-data-pt="Gosto de começar com referências. A partir delas, a gente define o estilo do projeto e ajusta os detalhes juntos." data-en="I like to start with visual references. We use them to agree on a direction and refine the details together.">Gosto de começar com referências. A partir delas, a gente define o estilo do projeto e ajusta os detalhes juntos.
+data-pt="Gosto de começar com referências. A partir delas, a gente define o estilo do projeto e ajusta os detalhes juntos." data-it="Mi piace partire da riferimenti visivi. Da lì definiamo insieme lo stile del progetto e curiamo i dettagli." data-en="I like to start with visual references. We use them to agree on a direction and refine the details together.">Gosto de começar com referências. A partir delas, a gente define o estilo do projeto e ajusta os detalhes juntos.
           </p>
         </div>
       </div>
@@ -11086,27 +11093,27 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
     <!-- SCENE 02 -->
 <section class="about-scene career-refined" id="aboutScene2" data-scene="2">
   <header class="career-refined-head">
-    <div class="scene-number">02 / EXPERIÊNCIA</div>
-    <h2 class="dual" data-pt="Minha experiência." data-en="My experience.">Minha experiência.</h2>
+    <div class="scene-number"><span class="dual" data-pt="02 / EXPERIÊNCIA" data-en="02 / EXPERIENCE" data-it="02 / ESPERIENZA">02 / EXPERIÊNCIA</span></div>
+    <h2 class="dual" data-pt="Minha experiência." data-it="La mia esperienza." data-en="My experience.">Minha experiência.</h2>
     <p class="dual"
        data-pt="Alguns dos principais clientes, marcas e projetos que fizeram parte da minha trajetória profissional até aqui."
-       data-en="Some of the main clients, brands and projects that have shaped my professional journey so far.">
+       data-it="Alcuni dei principali clienti, brand e progetti che hanno fatto parte del mio percorso professionale." data-en="Some of the main clients, brands and projects that have shaped my professional journey so far.">
       Alguns dos principais clientes, marcas e projetos que fizeram parte da minha trajetória profissional até aqui.
     </p>
   </header>
 
   <div class="career-refined-layout">
     <aside class="career-refined-nav" aria-label="Navegação da experiência">
-      <div class="career-refined-nav-title dual" data-pt="TRAJETÓRIA" data-en="CAREER">TRAJETÓRIA</div>
+      <div class="career-refined-nav-title dual" data-pt="TRAJETÓRIA" data-it="PERCORSO" data-en="CAREER">TRAJETÓRIA</div>
       <div class="career-refined-nav-list">
         <button class="career-refined-link active" data-career-refined-target="careerRefined01"><b>2019</b><span>FTBL</span></button>
         <button class="career-refined-link" data-career-refined-target="careerRefined02"><b>2020—2023</b><span>433</span></button>
         <button class="career-refined-link" data-career-refined-target="careerRefined03"><b>2022</b><span>Vinícius Jr.</span></button>
         <button class="career-refined-link" data-career-refined-target="careerRefined04"><b>2023</b><span>Manchester City</span></button>
         <button class="career-refined-link" data-career-refined-target="careerRefined05"><b>2023</b><span>MLS</span></button>
-        <button class="career-refined-link" data-career-refined-target="careerRefined06"><b><span class="dual" data-pt="2022—Atual" data-en="2022—Present">2022—Atual</span></b><span>Fred Caldeira</span></button>
-        <button class="career-refined-link" data-career-refined-target="careerRefined07"><b><span class="dual" data-pt="2024—Atual" data-en="2024—Present">2024—Atual</span></b><span>Web</span></button>
-        <button class="career-refined-link" data-career-refined-target="careerRefined08"><b><span class="dual" data-pt="2025—Atual" data-en="2025—Present">2025—Atual</span></b><span>Fandom Fashion House</span></button>
+        <button class="career-refined-link" data-career-refined-target="careerRefined06"><b><span class="dual" data-pt="2022—Atual" data-it="2022—Oggi" data-en="2022—Present">2022—Atual</span></b><span>Fred Caldeira</span></button>
+        <button class="career-refined-link" data-career-refined-target="careerRefined07"><b><span class="dual" data-pt="2024—Atual" data-it="2024—Oggi" data-en="2024—Present">2024—Atual</span></b><span>Web</span></button>
+        <button class="career-refined-link" data-career-refined-target="careerRefined08"><b><span class="dual" data-pt="2025—Atual" data-it="2025—Oggi" data-en="2025—Present">2025—Atual</span></b><span>Fandom Fashion House</span></button>
       </div>
       <div class="career-refined-progress"><span></span></div>
     </aside>
@@ -11116,7 +11123,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
       <article class="career-refined-card is-current" id="careerRefined01" data-career-refined="0">
         <div class="career-refined-date">
           <span class="career-refined-date-year">2019</span>
-          <small class="dual" data-pt="Primeiro trabalho profissional" data-en="First professional job">Primeiro trabalho profissional</small>
+          <small class="dual" data-pt="Primeiro trabalho profissional" data-it="Primo lavoro professionale" data-en="First professional job">Primeiro trabalho profissional</small>
         </div>
         <div class="career-refined-visual career-media-logo">
           <img src="https://pbs.twimg.com/profile_images/1271877309792792576/4vlSALgZ_400x400.jpg" alt="FTBL">
@@ -11127,24 +11134,24 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
               <span class="career-refined-kicker">FTBL</span>
               <h3>Football for the Fans</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Comunidade global de futebol" data-en="Global football community">Comunidade global de futebol</div>
+            <div class="career-refined-pill dual" data-pt="Comunidade global de futebol" data-it="Community calcistica globale" data-en="Global football community">Comunidade global de futebol</div>
           </div>
 
           <div class="career-refined-copygrid">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
+              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-it="PERCHÉ CONTA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
               <p class="dual"
                  data-pt="Uma grande comunidade internacional de futebol. Hoje, a FTBL soma mais de 12 milhões de seguidores considerando Instagram e TikTok."
-                 data-en="A major international football community. Today, FTBL has more than 12 million followers across Instagram and TikTok.">
+                 data-it="Una grande community internazionale di calcio. Oggi FTBL conta più di 12 milioni di follower tra Instagram e TikTok." data-en="A major international football community. Today, FTBL has more than 12 million followers across Instagram and TikTok.">
                 Uma grande comunidade internacional de futebol. Hoje, a FTBL soma mais de 12 milhões de seguidores considerando Instagram e TikTok.
               </p>
             </div>
 
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Foi meu primeiro trabalho profissional, criando peças visuais para redes sociais e aprendendo a trabalhar com consistência, velocidade e uma audiência de milhões."
-                 data-en="It was my first professional job, creating visual work for social media and learning to work with consistency, speed and an audience of millions.">
+                 data-it="È stato il mio primo lavoro professionale: creavo contenuti grafici per i social e ho imparato a lavorare con costanza, velocità e un pubblico di milioni di persone." data-en="It was my first professional job, creating visual work for social media and learning to work with consistency, speed and an audience of millions.">
                 Foi meu primeiro trabalho profissional, criando peças visuais para redes sociais e aprendendo a trabalhar com consistência, velocidade e uma audiência de milhões.
               </p>
             </div>
@@ -11153,7 +11160,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
           <div class="career-refined-stats">
             <div><strong class="career-count" data-count="7" data-decimals="0" data-suffix="M">0M</strong><span>Instagram</span></div>
             <div><strong class="career-count" data-count="5.4" data-decimals="1" data-suffix="M">0M</strong><span>TikTok</span></div>
-            <div class="main"><strong class="career-count" data-count="12" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="somando as duas redes" data-en="across both platforms">somando as duas redes</span></div>
+            <div class="main"><strong class="career-count" data-count="12" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="somando as duas redes" data-it="su entrambe le piattaforme" data-en="across both platforms">somando as duas redes</span></div>
           </div>
         </div>
       </article>
@@ -11161,7 +11168,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
       <article class="career-refined-card" id="careerRefined02" data-career-refined="1">
         <div class="career-refined-date">
           <span class="career-refined-date-year">2020—2023</span>
-          <small class="dual" data-pt="Meu primeiro grande passo" data-en="My first major step">Meu primeiro grande passo</small>
+          <small class="dual" data-pt="Meu primeiro grande passo" data-it="Il mio primo grande passo" data-en="My first major step">Meu primeiro grande passo</small>
         </div>
         <div class="career-refined-visual career-media-logo dark">
           <img src="https://framerusercontent.com/images/NnqsFqKl6wK8k4dA1iMhd1FZpwY.svg" alt="433">
@@ -11172,33 +11179,33 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
               <span class="career-refined-kicker">433</span>
               <h3>The Home of Football</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Uma das maiores páginas de futebol do mundo" data-en="One of the largest football pages in the world">Uma das maiores páginas de futebol do mundo</div>
+            <div class="career-refined-pill dual" data-pt="Uma das maiores páginas de futebol do mundo" data-it="Una delle più grandi pagine di calcio al mondo" data-en="One of the largest football pages in the world">Uma das maiores páginas de futebol do mundo</div>
           </div>
 
           <div class="career-refined-copygrid">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
+              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-it="PERCHÉ CONTA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
               <p class="dual"
                  data-pt="A 433 é uma das maiores comunidades de futebol do mundo, com mais de 120 milhões de seguidores somando suas plataformas."
-                 data-en="433 is one of the world's largest football communities, with more than 120 million followers across its platforms.">
+                 data-it="433 è una delle più grandi community di calcio al mondo, con oltre 120 milioni di follower sulle sue piattaforme." data-en="433 is one of the world's largest football communities, with more than 120 million followers across its platforms.">
                 A 433 é uma das maiores comunidades de futebol do mundo, com mais de 120 milhões de seguidores somando suas plataformas.
               </p>
             </div>
 
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Foi meu primeiro grande passo na carreira. Trabalhar na 433 elevou o nível do meu design e abriu portas para projetos com atletas, clubes e organizações da elite do futebol."
-                 data-en="It was my first major career step. Working at 433 raised the standard of my design and opened doors to projects with athletes, clubs and organizations at the top level of football.">
+                 data-it="È stato il mio primo grande passo di carriera. Lavorare in 433 ha alzato il livello del mio design e mi ha aperto le porte a progetti con atleti, club e organizzazioni del calcio d’élite." data-en="It was my first major career step. Working at 433 raised the standard of my design and opened doors to projects with athletes, clubs and organizations at the top level of football.">
                 Foi meu primeiro grande passo na carreira. Trabalhar na 433 elevou o nível do meu design e abriu portas para projetos com atletas, clubes e organizações da elite do futebol.
               </p>
             </div>
           </div>
 
           <div class="career-refined-stats">
-            <div class="main"><strong class="career-count" data-count="120" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="seguidores" data-en="followers">seguidores</span></div>
+            <div class="main"><strong class="career-count" data-count="120" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="seguidores" data-it="follower" data-en="followers">seguidores</span></div>
             <div><strong class="career-count" data-count="77" data-decimals="0" data-suffix="M+">0M+</strong><span>Instagram</span></div>
-            <div><strong class="career-count" data-count="9" data-decimals="0" data-suffix="B+">0B+</strong><span class="dual" data-pt="views / mês" data-en="views / month">views / mês</span></div>
+            <div><strong class="career-count" data-count="9" data-decimals="0" data-suffix="B+">0B+</strong><span class="dual" data-pt="views / mês" data-it="visualizzazioni / mese" data-en="views / month">views / mês</span></div>
           </div>
         </div>
       </article>
@@ -11206,7 +11213,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
       <article class="career-refined-card" id="careerRefined03" data-career-refined="2">
         <div class="career-refined-date">
           <span class="career-refined-date-year">2022</span>
-          <small class="dual" data-pt="Projeto especial" data-en="Special project">Projeto especial</small>
+          <small class="dual" data-pt="Projeto especial" data-it="Progetto speciale" data-en="Special project">Projeto especial</small>
         </div>
         <div class="career-refined-visual career-media-photo">
           <img src="https://assets.realmadrid.com/is/image/realmadrid/VINI_POSE_1500X2000?%24Desktop%24=&fit=wrap&wid=700" alt="Vinícius Jr.">
@@ -11215,17 +11222,17 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
           <div class="career-refined-top">
             <div>
               <span class="career-refined-kicker">VINÍCIUS JR.</span>
-<h3 class="dual" data-pt="Atleta profissional" data-en="Professional footballer">Atleta profissional</h3>
+<h3 class="dual" data-pt="Atleta profissional" data-it="Calciatore professionista" data-en="Professional footballer">Atleta profissional</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Um dos principais jogadores brasileiros da atualidade" data-en="One of the top Brazilian players of today">Um dos principais jogadores brasileiros da atualidade</div>
+            <div class="career-refined-pill dual" data-pt="Um dos principais jogadores brasileiros da atualidade" data-it="Uno dei principali calciatori brasiliani di oggi" data-en="One of the top Brazilian players of today">Um dos principais jogadores brasileiros da atualidade</div>
           </div>
 
           <div class="career-refined-copygrid single">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Realizei trabalhos visuais celebrando sua primeira convocação para uma Copa do Mundo, em 2022. Foi um projeto ligado a um momento importante da sua carreira."
-                 data-en="I created visual work celebrating his first World Cup call-up in 2022. It was a project connected to an important moment in his career.">
+                 data-it="Ho realizzato grafiche per celebrare la sua prima convocazione ai Mondiali, nel 2022: un progetto legato a un momento importante della sua carriera." data-en="I created visual work celebrating his first World Cup call-up in 2022. It was a project connected to an important moment in his career.">
                 Realizei trabalhos visuais celebrando sua primeira convocação para uma Copa do Mundo, em 2022. Foi um projeto ligado a um momento importante da sua carreira.
               </p>
             </div>
@@ -11236,7 +11243,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
       <article class="career-refined-card" id="careerRefined04" data-career-refined="3">
         <div class="career-refined-date">
           <span class="career-refined-date-year">2023</span>
-          <small class="dual" data-pt="Projeto especial" data-en="Special project">Projeto especial</small>
+          <small class="dual" data-pt="Projeto especial" data-it="Progetto speciale" data-en="Special project">Projeto especial</small>
         </div>
         <div class="career-refined-visual career-media-logo logo">
           <img src="https://www.mancity.com/dist/images/logos/crest.svg" alt="Manchester City">
@@ -11245,17 +11252,17 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
           <div class="career-refined-top">
             <div>
               <span class="career-refined-kicker">MANCHESTER CITY</span>
-<h3 class="dual" data-pt="Clube profissional inglês" data-en="English football club">Clube profissional inglês</h3>
+<h3 class="dual" data-pt="Clube profissional inglês" data-it="Squadra di calcio inglese" data-en="English football club">Clube profissional inglês</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Uma das maiores marcas do futebol mundial" data-en="One of the biggest brands in world football">Uma das maiores marcas do futebol mundial</div>
+            <div class="career-refined-pill dual" data-pt="Uma das maiores marcas do futebol mundial" data-it="Uno dei marchi più grandi del calcio mondiale" data-en="One of the biggest brands in world football">Uma das maiores marcas do futebol mundial</div>
           </div>
 
           <div class="career-refined-copygrid single">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Realizei artes para o Instagram do clube relacionadas à conquista da UEFA Champions League 2022/23."
-                 data-en="I created artwork for the club's Instagram related to their 2022/23 UEFA Champions League title.">
+                 data-it="Ho realizzato grafiche per l’Instagram del club legate alla vittoria della UEFA Champions League 2022/23." data-en="I created artwork for the club's Instagram related to their 2022/23 UEFA Champions League title.">
                 Realizei artes para o Instagram do clube relacionadas à conquista da UEFA Champions League 2022/23.
               </p>
             </div>
@@ -11266,7 +11273,7 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
       <article class="career-refined-card" id="careerRefined05" data-career-refined="4">
         <div class="career-refined-date">
           <span class="career-refined-date-year">2023</span>
-          <small class="dual" data-pt="Projeto especial" data-en="Special project">Projeto especial</small>
+          <small class="dual" data-pt="Projeto especial" data-it="Progetto speciale" data-en="Special project">Projeto especial</small>
         </div>
         <div class="career-refined-visual career-media-logo light-logo">
           <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgNDYwIj4KPHJlY3Qgd2lkdGg9IjQ0MCIgaGVpZ2h0PSI0NjAiIHJ4PSIzNiIgZmlsbD0iI2Y3ZjRlZiIvPgo8cGF0aCBkPSJNNjYgNTRoMzA4djIzMmMwIDYzLTQ5IDEwNy0xNTQgMTQyQzExNSAzOTMgNjYgMzQ5IDY2IDI4NlY1NFoiCiAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE2MmE0NSIgc3Ryb2tlLXdpZHRoPSIyMCIvPgo8cGF0aCBkPSJNODIgMjkwIDMzNyA3NyIgc3Ryb2tlPSIjZTQ0OTQyIiBzdHJva2Utd2lkdGg9IjE4Ii8+CjxjaXJjbGUgY3g9IjEzOCIgY3k9IjEyOCIgcj0iMTMiIGZpbGw9IiMxNjJhNDUiLz4KPGNpcmNsZSBjeD0iMTg5IiBjeT0iMTAyIiByPSIxMyIgZmlsbD0iIzE2MmE0NSIvPgo8Y2lyY2xlIGN4PSIyNDIiIGN5PSI3OCIgcj0iMTMiIGZpbGw9IiMxNjJhNDUiLz4KPHRleHQgeD0iMTExIiB5PSIyNTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSI5OCIKICAgICAgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE2MmE0NSIgbGV0dGVyLXNwYWNpbmc9Ii04Ij5NTFM8L3RleHQ+Cjx0ZXh0IHg9IjIyMCIgeT0iMzUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiCiAgICAgIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNjJhNDUiIGxldHRlci1zcGFjaW5nPSI1Ij5NQUpPUiBMRUFHVUUgU09DQ0VSPC90ZXh0Pgo8L3N2Zz4=" alt="MLS">
@@ -11277,15 +11284,15 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
               <span class="career-refined-kicker">MLS</span>
               <h3>Major League Soccer</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Principal liga profissional dos EUA e Canadá" data-en="Top professional league in the US and Canada">Principal liga profissional dos EUA e Canadá</div>
+            <div class="career-refined-pill dual" data-pt="Principal liga profissional dos EUA e Canadá" data-it="Il principale campionato professionistico di USA e Canada" data-en="Top professional league in the US and Canada">Principal liga profissional dos EUA e Canadá</div>
           </div>
 
           <div class="career-refined-copygrid single">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Realizei uma arte de boas-vindas para Lionel Messi quando ele chegou à liga, em 2023."
-                 data-en="I created a welcome artwork for Lionel Messi when he joined the league in 2023.">
+                 data-it="Ho creato una grafica di benvenuto per Lionel Messi al suo arrivo nel campionato, nel 2023." data-en="I created a welcome artwork for Lionel Messi when he joined the league in 2023.">
                 Realizei uma arte de boas-vindas para Lionel Messi quando ele chegou à liga, em 2023.
               </p>
             </div>
@@ -11295,8 +11302,8 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
 
       <article class="career-refined-card" id="careerRefined06" data-career-refined="5">
         <div class="career-refined-date">
-          <span class="career-refined-date-year"><span class="dual" data-pt="2022—Atual" data-en="2022—Present">2022—Atual</span></span>
-          <small class="dual" data-pt="Parceria de longo prazo" data-en="Long-term partnership">Parceria de longo prazo</small>
+          <span class="career-refined-date-year"><span class="dual" data-pt="2022—Atual" data-it="2022—Oggi" data-en="2022—Present">2022—Atual</span></span>
+          <small class="dual" data-pt="Parceria de longo prazo" data-it="Collaborazione di lungo periodo" data-en="Long-term partnership">Parceria de longo prazo</small>
         </div>
         <div class="career-refined-visual career-media-photo">
           <img src="portfolio-media/13.jpeg" alt="Fred Caldeira">
@@ -11305,42 +11312,42 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
           <div class="career-refined-top">
             <div>
               <span class="career-refined-kicker">FRED CALDEIRA</span>
-<h3 class="dual" data-pt="Jornalista esportivo" data-en="Sports journalist">Jornalista esportivo</h3>
+<h3 class="dual" data-pt="Jornalista esportivo" data-it="Giornalista sportivo" data-en="Sports journalist">Jornalista esportivo</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Um dos nomes mais conhecidos da cobertura do futebol inglês" data-en="One of the best-known names covering English football">Um dos nomes mais conhecidos da cobertura do futebol inglês</div>
+            <div class="career-refined-pill dual" data-pt="Um dos nomes mais conhecidos da cobertura do futebol inglês" data-it="Uno dei nomi più noti nel racconto del calcio inglese" data-en="One of the best-known names covering English football">Um dos nomes mais conhecidos da cobertura do futebol inglês</div>
           </div>
 
           <div class="career-refined-copygrid">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
+              <span class="career-refined-label dual" data-pt="RELEVÂNCIA" data-it="PERCHÉ CONTA" data-en="WHY IT MATTERS">RELEVÂNCIA</span>
               <p class="dual"
                  data-pt="Fred é um dos maiores jornalistas esportivos do Brasil na cobertura do futebol inglês e correspondente da CazéTV na Inglaterra."
-                 data-en="Fred is one of the leading Brazilian sports journalists covering English football and a CazéTV correspondent in England.">
+                 data-it="Fred è uno dei principali giornalisti sportivi brasiliani che seguono il calcio inglese ed è corrispondente di CazéTV in Inghilterra." data-en="Fred is one of the leading Brazilian sports journalists covering English football and a CazéTV correspondent in England.">
                 Fred é um dos maiores jornalistas esportivos do Brasil na cobertura do futebol inglês e correspondente da CazéTV na Inglaterra.
               </p>
             </div>
 
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Trabalho com o Fred desde 2022, cuidando de parte da identidade visual, thumbnails e também do desenvolvimento do seu site."
-                 data-en="I've worked with Fred since 2022, handling part of his visual identity, thumbnails and the development of his website.">
+                 data-it="Lavoro con Fred dal 2022: curo parte della sua identità visiva, le thumbnail e anche lo sviluppo del suo sito." data-en="I've worked with Fred since 2022, handling part of his visual identity, thumbnails and the development of his website.">
                 Trabalho com o Fred desde 2022, cuidando de parte da identidade visual, thumbnails e também do desenvolvimento do seu site.
               </p>
             </div>
           </div>
 
           <div class="career-refined-stats">
-            <div class="main"><strong class="career-count" data-count="300" data-decimals="0" data-suffix="K+">0K+</strong><span class="dual" data-pt="inscritos" data-en="subscribers">inscritos</span></div>
-            <div><strong class="career-count" data-count="45" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="views no YouTube" data-en="YouTube views">views no YouTube</span></div>
+            <div class="main"><strong class="career-count" data-count="300" data-decimals="0" data-suffix="K+">0K+</strong><span class="dual" data-pt="inscritos" data-it="iscritti" data-en="subscribers">inscritos</span></div>
+            <div><strong class="career-count" data-count="45" data-decimals="0" data-suffix="M+">0M+</strong><span class="dual" data-pt="views no YouTube" data-it="visualizzazioni su YouTube" data-en="YouTube views">views no YouTube</span></div>
           </div>
         </div>
       </article>
 
       <article class="career-refined-card" id="careerRefined07" data-career-refined="6">
         <div class="career-refined-date">
-          <span class="career-refined-date-year"><span class="dual" data-pt="2024—Atual" data-en="2024—Present">2024—Atual</span></span>
-          <small class="dual" data-pt="Desenvolvimento web" data-en="Web development">Desenvolvimento web</small>
+          <span class="career-refined-date-year"><span class="dual" data-pt="2024—Atual" data-it="2024—Oggi" data-en="2024—Present">2024—Atual</span></span>
+          <small class="dual" data-pt="Desenvolvimento web" data-it="Sviluppo web" data-en="Web development">Desenvolvimento web</small>
         </div>
         <div class="career-refined-visual career-media-custom webbox">
           <div class="career-webbox">
@@ -11357,21 +11364,21 @@ data-pt="Gosto de começar com referências. A partir delas, a gente define o es
               <span class="career-refined-kicker">WEB</span>
               <h3>Design + Development</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Sites e lojas virtuais" data-en="Websites and online stores">Sites e lojas virtuais</div>
+            <div class="career-refined-pill dual" data-pt="Sites e lojas virtuais" data-it="Siti web e negozi online" data-en="Websites and online stores">Sites e lojas virtuais</div>
           </div>
 
           <div class="career-refined-copygrid">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="DESIGN" data-en="DESIGN">DESIGN</span>
+              <span class="career-refined-label dual" data-pt="DESIGN" data-it="DESIGN" data-en="DESIGN">DESIGN</span>
               <p class="dual"
-data-pt="Em 2024, comecei a desenhar interfaces para sites e lojas virtuais." data-en="In 2024, I started designing interfaces for websites and online stores.">Em 2024, comecei a desenhar interfaces para sites e lojas virtuais.
+data-pt="Em 2024, comecei a desenhar interfaces para sites e lojas virtuais." data-it="Nel 2024 ho iniziato a disegnare interfacce per siti e negozi online." data-en="In 2024, I started designing interfaces for websites and online stores.">Em 2024, comecei a desenhar interfaces para sites e lojas virtuais.
               </p>
             </div>
 
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="DESENVOLVIMENTO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
+              <span class="career-refined-label dual" data-pt="DESENVOLVIMENTO" data-it="SVILUPPO" data-en="DEVELOPMENT">DESENVOLVIMENTO</span>
               <p class="dual"
-data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúdo e acompanhar resultados." data-en="I also write the code and build dashboards for managing content and tracking results.">Também escrevo o código e desenvolvo painéis para gerenciar conteúdo e acompanhar resultados.
+data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúdo e acompanhar resultados." data-it="Scrivo anche il codice e sviluppo dashboard per gestire i contenuti e seguire i risultati." data-en="I also write the code and build dashboards for managing content and tracking results.">Também escrevo o código e desenvolvo painéis para gerenciar conteúdo e acompanhar resultados.
               </p>
             </div>
           </div>
@@ -11384,8 +11391,8 @@ data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúd
 
       <article class="career-refined-card" id="careerRefined08" data-career-refined="7">
         <div class="career-refined-date">
-          <span class="career-refined-date-year"><span class="dual" data-pt="2025—Atual" data-en="2025—Present">2025—Atual</span></span>
-          <small class="dual" data-pt="Construção de marca" data-en="Brand building">Construção de marca</small>
+          <span class="career-refined-date-year"><span class="dual" data-pt="2025—Atual" data-it="2025—Oggi" data-en="2025—Present">2025—Atual</span></span>
+          <small class="dual" data-pt="Construção de marca" data-it="Costruzione del brand" data-en="Brand building">Construção de marca</small>
         </div>
         <div class="career-refined-visual career-media-logo brand">
           <img src="portfolio-media/14.jpeg" alt="Fandom Fashion House">
@@ -11396,32 +11403,32 @@ data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúd
               <span class="career-refined-kicker">FANDOM FASHION HOUSE</span>
               <h3>Streetwear · Pop Culture</h3>
             </div>
-            <div class="career-refined-pill dual" data-pt="Marca nova e promissora focada no mundo pop e geek" data-en="A promising new brand focused on pop and geek culture">Marca nova e promissora focada no mundo pop e geek</div>
+            <div class="career-refined-pill dual" data-pt="Marca nova e promissora focada no mundo pop e geek" data-it="Un brand nuovo e promettente dedicato al mondo pop e geek" data-en="A promising new brand focused on pop and geek culture">Marca nova e promissora focada no mundo pop e geek</div>
           </div>
 
           <div class="career-refined-copygrid">
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="SOBRE A MARCA" data-en="ABOUT THE BRAND">SOBRE A MARCA</span>
+              <span class="career-refined-label dual" data-pt="SOBRE A MARCA" data-it="IL BRAND" data-en="ABOUT THE BRAND">SOBRE A MARCA</span>
               <p class="dual"
                  data-pt="Uma marca nova de streetwear focada em cultura pop e universo geek."
-                 data-en="A new streetwear brand focused on pop culture and geek entertainment.">
+                 data-it="Un nuovo brand di streetwear dedicato alla cultura pop e all’universo geek." data-en="A new streetwear brand focused on pop culture and geek entertainment.">
                 Uma marca nova de streetwear focada em cultura pop e universo geek.
               </p>
             </div>
 
             <div class="career-refined-textblock">
-              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
+              <span class="career-refined-label dual" data-pt="MINHA EXPERIÊNCIA" data-it="LA MIA ESPERIENZA" data-en="MY EXPERIENCE">MINHA EXPERIÊNCIA</span>
               <p class="dual"
                  data-pt="Fiquei responsável pelos designs das camisetas e pela identidade visual do e-commerce, trabalhando também na navegação, páginas de produto e experiência do site."
-                 data-en="I became responsible for the T-shirt designs and the visual identity of the e-commerce, also working on navigation, product pages and the overall website experience.">
+                 data-it="Mi sono occupato del design delle magliette e dell’identità visiva dell’e-commerce, lavorando anche su navigazione, pagine prodotto ed esperienza del sito." data-en="I became responsible for the T-shirt designs and the visual identity of the e-commerce, also working on navigation, product pages and the overall website experience.">
                 Fiquei responsável pelos designs das camisetas e pela identidade visual do e-commerce, trabalhando também na navegação, páginas de produto e experiência do site.
               </p>
             </div>
           </div>
 
           <div class="career-refined-tags">
-            <span class="dual" data-pt="Design das camisetas" data-en="T-shirt design">Design das camisetas</span>
-            <span class="dual" data-pt="Identidade visual" data-en="Visual identity">Identidade visual</span>
+            <span class="dual" data-pt="Design das camisetas" data-it="Design delle magliette" data-en="T-shirt design">Design das camisetas</span>
+            <span class="dual" data-pt="Identidade visual" data-it="Identità visiva" data-en="Visual identity">Identidade visual</span>
             <span>E-commerce</span><span>UX / UI</span>
           </div>
         </div>
@@ -11432,10 +11439,10 @@ data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúd
 
   <footer class="career-refined-footer">
     <div class="career-refined-footer-copy">
-      <span class="dual" data-pt="HOJE" data-en="TODAY">HOJE</span>
-      <h3 class="dual" data-pt="Design e desenvolvimento" data-en="Design and development">Design e desenvolvimento</h3>
+      <span class="dual" data-pt="HOJE" data-it="OGGI" data-en="TODAY">HOJE</span>
+      <h3 class="dual" data-pt="Design e desenvolvimento" data-it="Design e sviluppo" data-en="Design and development">Design e desenvolvimento</h3>
       <p class="dual"
-data-pt="Você pode me chamar para criar as thumbnails do seu canal, fazer uma arte no Photoshop ou desenvolver seu site." data-en="Get in touch if you need thumbnails for your channel, a custom Photoshop piece or a website.">Você pode me chamar para criar as thumbnails do seu canal, fazer uma arte no Photoshop ou desenvolver seu site.
+data-pt="Você pode me chamar para criar as thumbnails do seu canal, fazer uma arte no Photoshop ou desenvolver seu site." data-it="Contattami se ti servono thumbnail per il tuo canale, una grafica in Photoshop o un sito web." data-en="Get in touch if you need thumbnails for your channel, a custom Photoshop piece or a website.">Você pode me chamar para criar as thumbnails do seu canal, fazer uma arte no Photoshop ou desenvolver seu site.
       </p>
     </div>
 
@@ -11444,21 +11451,21 @@ data-pt="Você pode me chamar para criar as thumbnails do seu canal, fazer uma a
         <b>AI</b>
         <p class="dual"
            data-pt="Tenho domínio avançado de ferramentas de IA como GPT e Claude, além de prompts, automações e fluxos de trabalho. Sei aplicar essas ferramentas quando realmente fazem sentido para o projeto."
-           data-en="I have advanced knowledge of AI tools such as GPT and Claude, as well as prompting, automations and workflows. I know how to apply them when they genuinely make sense for the project.">
+           data-it="Ho una conoscenza avanzata di strumenti di IA come GPT e Claude, oltre a prompting, automazioni e workflow. So applicarli quando hanno davvero senso per il progetto." data-en="I have advanced knowledge of AI tools such as GPT and Claude, as well as prompting, automations and workflows. I know how to apply them when they genuinely make sense for the project.">
           Tenho domínio avançado de ferramentas de IA como GPT e Claude, além de prompts, automações e fluxos de trabalho. Sei aplicar essas ferramentas quando realmente fazem sentido para o projeto.
         </p>
       </div>
 
       <div class="language-block career-refined-language">
         <div class="language-block-head">
-          <span class="dual" data-pt="IDIOMAS" data-en="LANGUAGES">IDIOMAS</span>
-          <small class="dual" data-pt="Comunicação" data-en="Communication">Comunicação</small>
+          <span class="dual" data-pt="IDIOMAS" data-it="LINGUE" data-en="LANGUAGES">IDIOMAS</span>
+          <small class="dual" data-pt="Comunicação" data-it="Comunicazione" data-en="Communication">Comunicação</small>
         </div>
         <div class="language-list">
-          <div class="language-item"><b>Português</b><span class="dual" data-pt="Fluente" data-en="Fluent">Fluente</span></div>
+          <div class="language-item"><b>Português</b><span class="dual" data-pt="Fluente" data-it="Fluente" data-en="Fluent">Fluente</span></div>
           <div class="language-item"><b>English</b><span>Fluent</span></div>
-          <div class="language-item"><b>Italiano</b><span class="dual" data-pt="Fluente" data-en="Fluent">Fluente</span></div>
-          <div class="language-item"><b>Español</b><span class="dual" data-pt="Intermediário · 60%" data-en="Intermediate · 60%">Intermediário · 60%</span></div>
+          <div class="language-item"><b>Italiano</b><span class="dual" data-pt="Fluente" data-it="Fluente" data-en="Fluent">Fluente</span></div>
+          <div class="language-item"><b>Español</b><span class="dual" data-pt="Intermediário · 60%" data-it="Intermedio · 60%" data-en="Intermediate · 60%">Intermediário · 60%</span></div>
         </div>
       </div>
     </div>
@@ -11503,6 +11510,35 @@ tell:"Sobre o projeto",
 submit:"Enviar",
 formNote:"Para falar comigo agora, use o WhatsApp."
 },
+it:{
+boot:"APERTURA DEL PORTFOLIO",
+navWork:"Siti",
+navAbout:"Chi sono",
+navProject:"Contattami",
+workFolder:"progetti",
+aboutFolder:"chi sono",
+projectFolder:"contatti",
+projectSmall:"scrivimi su WhatsApp",
+pastClients:"lavori precedenti",
+workWindow:"Siti che ho creato",
+workTitle:"Siti che<br>ho creato.",
+workDesc:"Ecco alcuni siti che ho sviluppato. Puoi guardare l’anteprima o aprire il progetto completo.",
+fredDesc:"Il sito del giornalista Fred Caldeira, che riunisce video, servizi, partner e altri contenuti in un unico posto.",
+ffhDesc:"Il negozio online di Fandom Fashion House, con pagine e funzioni personalizzate per migliorare l’esperienza d’acquisto.",
+preview:"Guarda l’anteprima",
+aboutWindow:"Chi sono",
+nextStep:"contatti",
+buildTogether:"parliamone.",
+requestWindow:"Parla di un progetto",
+requestBig:"Vuoi un<br>sito web?",
+requestText:"Raccontami cosa ti serve e qualcosa sul progetto.",
+name:"Nome",
+contactLabel:"Contatto",
+projectType:"Tipo di sito",
+tell:"Il progetto",
+submit:"Invia",
+formNote:"Per parlarmi subito, usa WhatsApp."
+},
 en:{
 boot:"OPENING PORTFOLIO",
 navWork:"Websites",
@@ -11535,7 +11571,7 @@ formNote:"To talk to me now, use WhatsApp."
 let preferredLanguage;
 try { preferredLanguage=localStorage.getItem('rm_language_choice') } catch {}
 function setLang(lang){
-  document.documentElement.lang=lang==='pt'?'pt-BR':'en';
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
   document.querySelectorAll('[data-lang]').forEach(b=>{
     b.classList.toggle('active',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
@@ -11544,13 +11580,13 @@ function setLang(lang){
     const v=tr[lang][el.dataset.i18n];
     if(v!==undefined)el.innerHTML=v;
   });
-  document.querySelectorAll('[data-pt][data-en]').forEach(el=>el.textContent=el.dataset[lang]);
-  document.getElementById('channel-contact').href='https://wa.me/5511945199153?text='+encodeURIComponent(lang==='pt'?'Oi, Ricky! Vi as thumbnails que você faz para o Fred e queria conversar sobre o meu canal.':'Hi Ricky! I saw your thumbnails for Fred Caldeira and would love to talk about my channel.');
+  document.querySelectorAll('[data-pt][data-en][data-it]').forEach(el=>el.textContent=el.dataset[lang]);
+  document.getElementById('channel-contact').href='https://wa.me/5511945199153?text='+encodeURIComponent({pt:'Oi, Ricky! Vi as thumbnails que você faz para o Fred e queria conversar sobre o meu canal.',it:'Ciao Ricky! Ho visto le thumbnail che fai per Fred Caldeira e vorrei parlarti del mio canale.',en:'Hi Ricky! I saw your thumbnails for Fred Caldeira and would love to talk about my channel.'}[lang]);
   document.querySelectorAll('.whatsapp-project-link').forEach(el=>{
-    const message=lang==='pt'?'Oi, Ricky! Vi seu portfólio e queria conversar sobre um projeto.':'Hi Ricky! I saw your portfolio and would like to discuss a project.';
+    const message={pt:'Oi, Ricky! Vi seu portfólio e queria conversar sobre um projeto.',it:'Ciao Ricky! Ho visto il tuo portfolio e vorrei parlarti di un progetto.',en:'Hi Ricky! I saw your portfolio and would like to discuss a project.'}[lang];
     el.href='https://wa.me/5511945199153?text='+encodeURIComponent(message);
   });
-  document.querySelectorAll('.close').forEach(el=>el.setAttribute('aria-label',lang==='pt'?'Fechar':'Close'));
+  document.querySelectorAll('.close').forEach(el=>el.setAttribute('aria-label',{pt:'Fechar',it:'Chiudi',en:'Close'}[lang]));
   refreshMoreInfoLabels();
 }
 document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -11558,12 +11594,12 @@ document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('clic
   setLang(preferredLanguage);
   try{localStorage.setItem('rm_language_choice',preferredLanguage)}catch{}
 }));
-if(['pt','en'].includes(preferredLanguage)) setLang(preferredLanguage);
+if(['pt','en','it'].includes(preferredLanguage)) setLang(preferredLanguage);
 else {
   preferredLanguage=null;
-  setLang(/^pt/i.test(navigator.language)?'pt':'en');
+  setLang(/^pt/i.test(navigator.language)?'pt':/^it/i.test(navigator.language)?'it':'en');
   fetch('/api/portfolio-language',{cache:'no-store'}).then(res=>res.json()).then(({language})=>{
-    if(!preferredLanguage && ['en','pt'].includes(language))setLang(language);
+    if(!preferredLanguage && ['en','pt','it'].includes(language))setLang(language);
   }).catch(()=>{});
 }
 const introBoot=document.getElementById('boot');
@@ -11893,7 +11929,8 @@ if(e.key==='Escape' && !document.body.classList.contains('about-lightbox-open'))
 });
 
 function currentPortfolioLang(){
-  return document.documentElement.lang.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+  const code=document.documentElement.lang.slice(0,2).toLowerCase();
+  return ['pt','it'].includes(code) ? code : 'en';
 }
 function refreshMoreInfoLabels(){
   const lang=currentPortfolioLang();
@@ -11902,8 +11939,8 @@ function refreshMoreInfoLabels(){
     const isOpen=btn.getAttribute('aria-expanded')==='true';
     if(!label)return;
     label.textContent=isOpen
-      ? (lang==='pt' ? 'Mostrar menos' : 'Show less')
-      : (lang==='pt' ? 'Ver detalhes' : 'More information');
+      ? {pt:'Mostrar menos',it:'Mostra meno',en:'Show less'}[lang]
+      : {pt:'Ver detalhes',it:'Vedi dettagli',en:'More information'}[lang];
   });
 }
 document.querySelectorAll('.more-info-toggle').forEach(btn=>{
