@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const API='https://crjnawbtlwtruwwzbkzk.supabase.co/rest/v1/rpc/',CHAVE='sb_publishable_jI_JTaDvip_9t9qCTNqzqQ_eGH03OiR';
-const SENHA='ricky_crm_dashboard_key',MEU='ricky_meu_aparelho',VISTO='ricky_crm_visto_ate';
+const SENHA='ricky_crm_dashboard_key',MEU='ricky_meu_aparelho',VISTO='ricky_crm_vistos';
 const SITE='https://portfolio-ricky-mangini.vercel.app/';
 const ETAPAS=[['conversa','Conversando'],['pronto','Pra mandar'],['enviado','Esperando resposta'],['fechado','Fechou'],['nao','Não rolou']];
 const CORES=['#f0b7a4','#a9cfe4','#e6cb7b','#b9cfa4','#d6b8d8','#eba98a'];
@@ -11,7 +11,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const guarda={ler(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch{return ''}},por(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch{}},tirar(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
 const OLHO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-let senha=guarda.ler(SENHA),lista=[],tipo='',aberto=null,editando=false,vistoAte=Number(guarda.ler(VISTO))||0;
+let senha=guarda.ler(SENHA),lista=[],tipo='',aberto=null,editando=false,vistos=(()=>{try{return JSON.parse(guarda.ler(VISTO))||{}}catch{return {}}})();
 
 async function rpc(nome,dados={}){
  let r;
@@ -23,7 +23,7 @@ async function rpc(nome,dados={}){
 }
 const ERROS={senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.'};
 const erro=e=>ERROS[e.message]||'Algo deu errado. Atualize a página.';
-let relogio;const avisa=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(relogio);relogio=setTimeout(()=>a.classList.remove('on'),3500)};
+let relogio;const avisa=t=>{const a=$('#aviso');a.textContent=t;try{if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}catch{}a.classList.add('on');clearTimeout(relogio);relogio=setTimeout(()=>a.classList.remove('on'),3500)};
 
 const dia=d=>{d=new Date(d);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 function quando(v,hora=true){
@@ -33,18 +33,67 @@ function quando(v,hora=true){
 const dataCurta=v=>{const [a,m,d]=v.split('-');return new Date(a,m-1,d).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})};
 const tempo=s=>s<60?s+' s':Math.round(s/60)+' min';
 const dele=c=>c.visitas.filter(v=>!v.minha);
-const nova=c=>dele(c).some(v=>Date.parse(v.criado_em)>vistoAte);
+/* continua como novidade ate ele abrir a ficha, por no maximo 7 dias */
+const nova=c=>dele(c).some(v=>Date.parse(v.criado_em)>Math.max(vistos[c.id]||0,Date.now()-7*864e5));
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const hoje=()=>iso(new Date());
+const plural=(n,um,varios)=>n+' '+(n===1?um:varios);
+const nomes=l=>l.length<=2?l.map(c=>c.nome).join(' e '):l[0].nome+' e mais '+(l.length-1);
+const diaSemana=v=>{const [a,m,d]=v.split('-');return new Date(a,m-1,d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})};
 const url=u=>/^https?:\/\//i.test(u)?u:'';
 const foto=u=>/^(https:\/\/|\/[a-z])/i.test(u)?u:'';
 const cor=c=>CORES[[...c.nome].reduce((a,x)=>a+x.charCodeAt(0),0)%CORES.length];
 
 function sinal(c){
- const v=dele(c);
- if(v.length)return ['viu',OLHO,'Abriu '+(v.length>1?v.length+' vezes, última ':'')+quando(v[0].criado_em)];
- if(c.etapa==='pronto')return ['nao','',c.proximo_em?'Mandar a partir de '+dataCurta(c.proximo_em):'Ainda não mandei'];
- if(c.etapa==='enviado')return ['nao','','Mandei '+quando(c.enviado_em||c.criado_em,false)+(c.prototipo?', ainda não vi abrir':'')];
- if(c.etapa==='conversa')return ['nao','',c.respondeu_em?'Respondeu '+quando(c.respondeu_em,false):'Em conversa'];
- return ['nao','',c.valor||''];
+ const v=dele(c),fu=c.followup;
+ if(c.etapa==='conversa')return 'Respondeu '+(c.respondeu_em?quando(c.respondeu_em,false):'');
+ if(c.etapa==='pronto')return c.proximo_em&&c.proximo_em>hoje()?'Mandar em '+dataCurta(c.proximo_em):'Pronto pra mandar';
+ if(c.etapa!=='enviado')return c.valor||'';
+ if(v.length)return 'Abriu '+(v.length>1?v.length+' vezes, última ':'')+quando(v[0].criado_em);
+ return fu?(fu<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(fu)):c.followups>=2?'Já mandou 2 follow-ups. Melhor deixar quieto':'';
+}
+function passos(c){
+ const foi=c.etapa!=='pronto',resp=!!c.respondeu_em||c.etapa==='conversa'||c.etapa==='fechado';
+ const l=[['Mandei',foi]];if(c.prototipo)l.push(['Abriu',dele(c).length>0,1]);l.push(['Respondeu',resp],['Fechou',c.etapa==='fechado']);
+ return '<ul class="passos">'+l.map(([n,ok,o])=>'<li class="'+(ok?'ok'+(o?' olho':''):'')+'">'+n+(ok?'':'<span hidden> ainda não</span>')+'</li>').join('')+'</ul>';
+}
+/* Texto pronto pra colar na conversa com o Claude */
+function pedido(tipoP,cs){
+ const linha=c=>'- '+c.nome+(c.contato?' ('+c.contato+')':'')+(c.email?', '+c.email:'')+(c.instagram?', Instagram @'+c.instagram:'')+(c.enviado_em?'. Mandei em '+new Date(c.enviado_em).toLocaleDateString('pt-BR')+(c.assunto?', assunto "'+c.assunto+'"':''):'')+(c.followups?', já teve '+plural(c.followups,'follow-up','follow-ups'):'')+(c.prototipo?'. Protótipo: '+SITE+c.prototipo+(c.etapa==='pronto'?'':', '+(dele(c).length?'abriram '+plural(dele(c).length,'vez','vezes'):'ainda não abriram')):'')+'.';
+ const oque={followup:'Quero mandar um follow-up pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',mandar:'Quero mandar a primeira mensagem pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',responder:'Me ajuda a responder '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:'}[tipoP];
+ const faz={followup:['Confere no Gmail se ninguém respondeu nem deu erro de entrega.','Escreve um follow-up curto pra cada um, na língua da conversa, simples e simpático, diferente um do outro. Sem cara de IA nem de vendedor, e sem dizer que eu sei quem abriu o site.','Me mostra os textos e espera o meu ok. Não manda nada antes.','Com o meu ok, responde na mesma conversa do Gmail e confere se foi.','Atualiza o CRM: soma 1 em followups e grava followup_em.'],
+  mandar:['Vê qual é o melhor caminho: e-mail ou Instagram.','Escreve a mensagem, simples e simpática, sem cara de IA nem de vendedor, com o link do protótipo certo.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Com o meu ok, manda por e-mail e confere se o link saiu inteiro. Se for Instagram, me passa o texto pra eu colar.','Atualiza o CRM: etapa enviado, com data e assunto.'],
+  responder:['Lê a conversa inteira no Gmail e me conta em português o que disseram.','Escreve uma resposta simples e simpática, na língua deles.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Depois atualiza o CRM.']}[tipoP];
+ return oque+'\n'+cs.map(linha).join('\n')+'\n\nFaz assim:\n'+faz.map((f,i)=>(i+1)+'. '+f).join('\n')+'\n\n(CRM: tabela crm3_clientes no Supabase, projeto PORTFOLIO 2026 LINKS. Instruções no CLAUDE.md do repositório portfolio-2026.)';
+}
+function tarefas(){
+ const h=hoje(),l=[],fu=lista.filter(c=>c.followup&&c.followup<=h);
+ const resp=lista.filter(c=>c.etapa==='conversa'&&c.respondeu_em&&Date.now()-Date.parse(c.respondeu_em)<5*864e5);
+ if(resp.length)l.push({t:'responder',cs:resp,h:nomes(resp)+(resp.length===1?' respondeu':' responderam'),p:'Quanto antes você responder, melhor.'});
+ for(const [tp,um,vs] of [['site','negócio local','negócios locais'],['thumb','canal','canais']]){
+  const g=fu.filter(c=>c.tipo===tp);if(!g.length)continue;const ab=g.filter(c=>dele(c).length);
+  l.push({t:'followup',cs:g,h:'Já dá pra mandar follow-up',p:(g.length===1?g[0].nome:plural(g.length,um,vs)+': '+g.map(c=>c.nome).join(', '))+'. Ninguém respondeu ainda'+(ab.length?', mas abriram o site de '+nomes(ab):'')+'.'});
+ }
+ const m=lista.filter(c=>c.etapa==='pronto'&&(!c.proximo_em||c.proximo_em<=h));
+ if(m.length)l.push({t:'mandar',cs:m,h:'Pronto pra mandar: '+nomes(m),p:'A primeira mensagem ainda não foi.'});
+ return l;
+}
+function proximos(){
+ const h=hoje(),m={};
+ const poe=(d,k,c)=>{if(d>h)((m[d]??={})[k]??=[]).push(c)};
+ for(const c of lista){if(c.followup)poe(c.followup,c.tipo==='thumb'?'thumb':'site',c);if(c.etapa==='pronto'&&c.proximo_em)poe(c.proximo_em,'mandar',c)}
+ return Object.keys(m).sort().flatMap(d=>Object.entries(m[d]).map(([k,cs])=>({d,txt:k==='mandar'?'Mandar pra '+nomes(cs):'Follow-up: '+nomes(cs)+(cs.length>2?(k==='thumb'?' canais':' negócios'):'')})));
+}
+function acontecimentos(){
+ const g={};
+ const poe=(k,v,c,q)=>{const x=g[k]??={v,cs:[],q,n:0};x.n++;if(!x.cs.includes(c))x.cs.push(c);if(Date.parse(q)>Date.parse(x.q))x.q=q};
+ for(const c of lista){
+  for(const v of dele(c))poe('v'+c.id+iso(new Date(v.criado_em)),'viu',c,v.criado_em);
+  if(c.enviado_em)poe('e'+c.tipo+iso(new Date(c.enviado_em)),'mandou',c,c.enviado_em);
+  if(c.followup_em)poe('f'+c.tipo+iso(new Date(c.followup_em)),'followup',c,c.followup_em);
+  if(c.respondeu_em)poe('r'+c.id,'respondeu',c,c.respondeu_em);
+ }
+ return Object.values(g).sort((a,b)=>Date.parse(b.q)-Date.parse(a.q)).slice(0,7).map(x=>({...x,txt:x.v==='viu'?'Abriram o site: '+x.cs[0].nome+(x.n>1?', '+x.n+' vezes':''):x.v==='respondeu'?x.cs[0].nome+' respondeu':(x.v==='mandou'?'Você mandou pra ':'Follow-up pra ')+nomes(x.cs)}));
 }
 function capa(c){
  const f=foto(c.foto);
@@ -53,19 +102,25 @@ function capa(c){
 /* foto que não carrega vira a inicial do nome */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.letra){const s=document.createElement('span');s.className='letra';s.textContent=i.dataset.letra;i.replaceWith(s)}},true);
 
+let feitas=[];
 function desenha(){
- const q=$('#busca').value.trim().toLowerCase();
- const itens=lista.filter(c=>(!tipo||c.tipo===tipo)&&(!q||[c.nome,c.descricao,c.cidade,c.contato,c.email].join(' ').toLowerCase().includes(q)));
- const abriram=lista.filter(c=>dele(c).length).sort((a,b)=>Date.parse(dele(b)[0].criado_em)-Date.parse(dele(a)[0].criado_em));
- const novos=abriram.filter(nova),espera=lista.filter(c=>c.etapa==='enviado').length;
- const titulo=novos.length?(novos.length===1?esc(novos[0].nome)+' abriu o seu site':novos.length+' pessoas abriram o seu site'):abriram.length?'Quem já abriu o seu site':'Ninguém abriu ainda';
- $('#novidades').innerHTML='<h1>'+titulo+'</h1>'+(abriram.length?'<div class="abriu-lista">'+abriram.slice(0,6).map(c=>'<button data-abre="'+c.id+'">'+(foto(c.foto)?'<img src="'+esc(foto(c.foto))+'" alt="">':'')+'<span><b>'+esc(c.nome)+'</b><small>'+esc(quando(dele(c)[0].criado_em))+', ficou '+tempo(dele(c)[0].segundos)+'</small></span></button>').join('')+'</div>':'<p>'+(espera===1?'1 contato está':espera+' contatos estão')+' esperando resposta. Quando alguém abrir um protótipo, aparece aqui.</p>');
+ feitas=tarefas();const prox=proximos(),novos=lista.filter(nova).sort((a,b)=>Date.parse(dele(b)[0].criado_em)-Date.parse(dele(a)[0].criado_em));
+ const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
+ const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
+ if(n){const v=dele(n)[0];
+  $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span><small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><p>'+esc(geral)+'.</p>';
+ }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length?'':' Você não precisa fazer nada hoje.')+'</p>';
+ $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa"><h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma"><h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
+ $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
+ $('#depois').innerHTML=prox.slice(0,6).map(x=>'<li><b>'+esc(x.txt)+'</b><small>'+esc(diaSemana(x.d))+'</small></li>').join('')||'<li><small>Nada marcado.</small></li>';
+ const q=$('#busca').value.trim().toLowerCase(),itens=lista.filter(c=>(!tipo||c.tipo===tipo)&&(!q||[c.nome,c.descricao,c.cidade,c.contato,c.email].join(' ').toLowerCase().includes(q)));
  $('#grupos').innerHTML=ETAPAS.map(([id,nome])=>{
   const g=itens.filter(c=>c.etapa===id).sort((a,b)=>dele(b).length-dele(a).length||(b.prototipo?1:0)-(a.prototipo?1:0)||Date.parse(b.enviado_em||b.criado_em)-Date.parse(a.enviado_em||a.criado_em));
   if(!g.length)return '';
-  return '<section class="grupo"><h2>'+nome+'<span>'+g.length+'</span></h2><div class="grade">'+g.map(c=>{const [k,i,t]=sinal(c);return '<button class="cartao" data-abre="'+c.id+'">'+capa(c)+'<div class="miolo"><h3>'+esc(c.nome)+'</h3><p>'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+(t?'<div class="sinal '+k+'">'+i+'<span>'+esc(t)+'</span></div>':'')+'</div></button>'}).join('')+'</div></section>';
- }).join('')||'<p class="vazio">'+(lista.length?'Nada encontrado com esse filtro.':'Nenhum contato ainda. Comece em "Novo contato".')+'</p>';
- document.title=(novos.length?'('+novos.length+') ':'')+'Ricky CRM';
+  return '<section class="grupo"><h2>'+nome+'<span>'+g.length+'</span></h2><div class="grade">'+g.map(c=>'<button class="cartao" data-abre="'+c.id+'">'+capa(c)+'<div class="miolo"><h3>'+esc(c.nome)+'</h3><p>'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+passos(c)+'<div class="sinal '+(dele(c).length?'viu':'nao')+'">'+(dele(c).length?OLHO:'')+'<span>'+esc(sinal(c))+'</span></div></div></button>').join('')+'</div></section>';
+ }).join('')||'<p class="vazio">'+(lista.length?'Nada encontrado com esse filtro.':'Nenhum contato ainda.')+'</p>';
+ const total=novos.length+feitas.length;document.title=(total?'('+total+') ':'')+'Ricky CRM';
+ try{total?navigator.setAppBadge?.(total):navigator.clearAppBadge?.()}catch{}
 }
 
 function ficha(){
@@ -77,13 +132,15 @@ function ficha(){
  if(ig)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://ig.me/m/'+encodeURIComponent(ig)+'">Instagram</a>');
  if(url(c.email_link))bts.push('<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>');
  const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'"><strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button></li>').join('')+'</ul>':'')+'</section>';
- const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
+ const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub">'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
- (c.etapa==='pronto'?'<div class="acoes"><button class="botao cheio" data-mandei>Já mandei</button></div>':'')+placar+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
- '<label><h3>Etapa</h3><select data-etapa>'+ETAPAS.map(([i,n])=>'<option value="'+i+'"'+(i===c.etapa?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ passos(c).replace('passos"','passos" style="margin:0"')+placar+
+ (c.etapa==='fechado'||c.etapa==='nao'?'':'<section class="tarefa"><h3>'+esc(c.etapa==='pronto'||c.etapa==='conversa'?sinal(c):c.followup?(c.followup<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(c.followup)):'Sem mais follow-up por agora')+'</h3><p>'+(c.followups?'Você já mandou '+plural(c.followups,'follow-up','follow-ups')+'. ':'')+'Copia o pedido e cola na conversa com o Claude.</p><div class="acoes"><button class="botao cheio" data-pedir="'+(c.etapa==='pronto'?'mandar':c.etapa==='conversa'?'responder':'followup')+'">Copiar pedido pro Claude</button></div></section>')+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
  '<dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  (c.notas?'<section><h3>Anotações</h3><p class="notas">'+esc(c.notas)+'</p></section>':'')+
- '<div class="acoes"><button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div>';
+ '<details><summary>Mexer à mão</summary><div>'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+
+ '<label><h3>Etapa</h3><select data-etapa>'+ETAPAS.map(([i,n])=>'<option value="'+i+'"'+(i===c.etapa?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
+ '<div class="acoes"><button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';
 }
 function formulario(c){
  editando=true;
@@ -97,6 +154,31 @@ function formulario(c){
  '</div><p class="erro" role="alert"></p><div class="acoes"><button class="botao cheio">Salvar</button><button type="button" class="botao" '+(c?'data-volta':'data-fecha')+'>Cancelar</button></div></form>';
 }
 const abreFicha=()=>{const d=$('#ficha');if(!d.open)d.showModal();d.scrollTop=0};
+function abre(id){if(!lista.some(c=>c.id===id))return;aberto=id;editando=false;ficha();abreFicha()}
+async function copia(t,msg){try{await navigator.clipboard.writeText(t);avisa(msg)}catch{prompt('Copie o texto:',t)}}
+
+/* Avisos no aparelho, mesmo com o CRM fechado */
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const podeAviso='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function ajuda(t,h){const d=$('#ajuda');d.innerHTML='<h2>'+t+'</h2>'+h+'<button class="botao cheio">Entendi</button>';d.querySelector('button').onclick=()=>d.close();d.showModal()}
+async function vejaAvisos(){
+ let ligado=false;
+ if(podeAviso)try{const r=await navigator.serviceWorker.register('/CRM/sw.js',{scope:'/CRM/'});ligado=Notification.permission==='granted'&&!!(await r.pushManager.getSubscription())}catch{}
+ $('#ligar').hidden=ligado;
+}
+$('#ligar').onclick=async e=>{
+ if(ios&&!app)return ajuda('No iPhone, mais um passo','<ol><li>Toca em <b>Compartilhar</b> no Safari</li><li>Escolhe <b>Adicionar à Tela de Início</b></li><li>Abre o Ricky CRM pelo ícone novo, entra com a senha e toca em <b>Ligar avisos</b></li></ol>');
+ if(!podeAviso)return ajuda('Este navegador não recebe avisos','<p style="margin-bottom:20px">Abre o CRM no Chrome, no Edge ou no Safari.</p>');
+ const b=e.currentTarget;b.disabled=true;
+ try{
+  if(await Notification.requestPermission()!=='granted')return ajuda('Os avisos estão bloqueados','<p style="margin-bottom:20px">Toca no ícone ao lado do endereço do site, libera as notificações e tenta de novo.</p>');
+  const r=await navigator.serviceWorker.ready,k=await rpc('crm3_avisos');
+  const chave=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+  const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave});
+  await rpc('crm3_aparelho',{p_assinatura:sub.toJSON()});avisa('Pronto! Você vai receber um aviso de teste');b.hidden=true;
+ }catch(x){console.error(x);avisa('Não consegui ligar os avisos. Tenta de novo')}finally{b.disabled=false}
+};
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!senha)return;atualiza().then(()=>{if(e.data&&e.data.abre)abre(e.data.abre)}).catch(()=>{})});
 
 async function atualiza(){
  lista=await rpc('crm3_lista');
@@ -106,21 +188,26 @@ async function atualiza(){
 }
 async function salva(id,dados,msg){lista=await rpc('crm3_salvar',{p_id:id,p_dados:dados});desenha();if(msg)avisa(msg)}
 function mostraEntrada(t=''){$('#app').hidden=true;$('#entrada').hidden=false;$('#erroEntrada').textContent=t}
-async function entra(){await atualiza();$('#entrada').hidden=true;$('#app').hidden=false}
+async function entra(){await atualiza();$('#entrada').hidden=true;$('#app').hidden=false;vejaAvisos();if(location.hash.length>30){abre(location.hash.slice(1));history.replaceState(null,'','/CRM/')}}
 
 $('#entrada').addEventListener('submit',async e=>{
  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#erroEntrada').textContent='';senha=$('#senha').value;
  try{await entra();guarda.tirar(SENHA);guarda.por(SENHA,senha,!$('#lembrar').checked);$('#senha').value=''}
  catch(x){senha='';$('#erroEntrada').textContent=erro(x)}finally{b.disabled=false}
 });
-$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];$('#grupos').replaceChildren();$('#novidades').replaceChildren();mostraEntrada()};
+$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois'])$('#'+i).replaceChildren();mostraEntrada()};
 $('#busca').addEventListener('input',desenha);
 $('.filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.tipo;for(const x of $('.filtros').children)x.setAttribute('aria-pressed',x===b);desenha()});
 $('#novo').onclick=()=>{aberto=null;formulario();abreFicha()};
-$('#app').addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(!b)return;aberto=b.dataset.abre;editando=false;ficha();abreFicha()});
-$('#ficha').addEventListener('close',()=>{aberto=null;editando=false;
- /* depois de olhar a ficha, a visita deixa de ser novidade */
- desenha()});
+$('#app').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.abre)abre(d.abre);
+ else if('rola' in d)$('.contatos').scrollIntoView({behavior:'smooth'});
+ else if(d.pedido){const t=feitas[d.pedido];copia(pedido(t.t,t.cs),'Copiado! Agora cola na conversa com o Claude')}
+ else if(d.adia){const t=feitas[d.adia],x=new Date();x.setDate(x.getDate()+3);b.disabled=true;
+  try{for(const c of t.cs)lista=await rpc('crm3_salvar',{p_id:c.id,p_dados:t.t==='mandar'?{proximo_em:iso(x)}:{followup_adiado:iso(x)}});desenha();avisa('Tudo bem, lembro de novo em uns 3 dias')}catch(y){desenha();avisa(erro(y))}}
+});
+$('#ficha').addEventListener('close',()=>{if(aberto){vistos[aberto]=Date.now();guarda.por(VISTO,JSON.stringify(vistos))}aberto=null;editando=false;desenha()});
 $('#ficha').addEventListener('click',async e=>{
  const d=$('#ficha');if(e.target===d&&!editando)return d.close();
  const b=e.target.closest('button');if(!b)return;const c=lista.find(x=>x.id===aberto);
@@ -128,11 +215,13 @@ $('#ficha').addEventListener('click',async e=>{
   if('fecha' in b.dataset)d.close();
   else if('volta' in b.dataset){editando=false;ficha()}
   else if('edita' in b.dataset){formulario(c);d.scrollTop=0}
-  else if(b.dataset.copia){await navigator.clipboard.writeText(b.dataset.copia);avisa('Link copiado')}
+  else if(b.dataset.copia)copia(b.dataset.copia,'Link copiado');
+  else if(b.dataset.pedir)copia(pedido(b.dataset.pedir,[c]),'Copiado! Agora cola na conversa com o Claude');
+  else if('followei' in b.dataset){b.disabled=true;await salva(c.id,{followups:Math.min(c.followups+1,5),followup_em:new Date().toISOString(),followup_adiado:null},'Follow-up marcado');ficha()}
   else if('mandei' in b.dataset){b.disabled=true;await salva(c.id,{etapa:'enviado',enviado_em:new Date().toISOString(),proximo:'',proximo_em:null},'Marcado como mandado');ficha()}
   else if(b.dataset.visita){b.disabled=true;lista=await rpc('crm3_visita_minha',{p_visita:b.dataset.visita,p_minha:b.dataset.minha==='true'});desenha();ficha()}
   else if('arquiva' in b.dataset&&confirm('Arquivar '+c.nome+'? O contato sai da tela, mas continua guardado.')){await salva(c.id,{arquivado:true},'Arquivado');d.close()}
- }catch(x){b.disabled=false;avisa(x.name==='NotAllowedError'?'Não consegui copiar o link':erro(x))}
+ }catch(x){b.disabled=false;avisa(erro(x))}
 });
 $('#ficha').addEventListener('change',async e=>{
  if(!('etapa' in e.target.dataset))return;const c=lista.find(x=>x.id===aberto),et=e.target.value,p={etapa:et},agora=new Date().toISOString();
@@ -144,8 +233,7 @@ $('#ficha').addEventListener('submit',async e=>{
  const b=f.querySelector('.cheio');b.disabled=true;
  try{await salva(aberto,p,'Salvo');editando=false;if(aberto)ficha();else $('#ficha').close()}catch(x){f.querySelector('.erro').textContent=erro(x);b.disabled=false}
 });
-/* A novidade só some na próxima vez que o CRM for aberto */
-addEventListener('pagehide',()=>{if(lista.length)guarda.por(VISTO,String(Date.now()))});
+addEventListener('visibilitychange',()=>{if(senha&&!$('#app').hidden&&document.visibilityState==='visible')atualiza().catch(()=>{})});
 setInterval(()=>{if(senha&&!$('#app').hidden&&document.visibilityState==='visible')atualiza().catch(()=>{$('#estado').textContent='Sem conexão, tentando de novo'})},60000);
 
 if(senha)entra().catch(x=>{if(x.message==='senha'){guarda.tirar(SENHA);senha=''}else setTimeout(()=>{if($('#app').hidden&&!$('#senha').value)location.reload()},60000);mostraEntrada(erro(x))});

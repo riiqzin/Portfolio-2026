@@ -16,3 +16,11 @@ Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabela
 3. Criar o contato no CRM com `prototipo` igual ao `data-p`.
 
 Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, não contam. Visitas da mesma internet usada no CRM nos últimos 3 dias entram como "você".
+
+## Follow-up
+O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
+
+Quando ele colar o pedido: conferir respostas no Gmail, mostrar os textos, **esperar o ok** e só então mandar na mesma conversa. Depois gravar `{"followups":<atual+1>,"followup_em":"...","followup_adiado":null}`.
+
+## Avisos no aparelho
+Visita nova ou resposta dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. O lembrete do dia sai às 8h37 UTC pelo `pg_cron`.

@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="theme-color" content="#efe9df">
 <title>Ricky CRM</title>
+<link rel="manifest" href="/CRM/manifest.webmanifest"><link rel="icon" href="/CRM/icone-192.png"><link rel="apple-touch-icon" href="/CRM/icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <link rel="stylesheet" href="/CRM/painel.css">
@@ -25,20 +26,28 @@
 <div id="app" hidden>
  <header class="topo">
   <a class="marca" href="/CRM/">ricky</a>
-  <div class="filtros" role="group" aria-label="Mostrar">
-   <button data-tipo="" aria-pressed="true">Todos</button><button data-tipo="site" aria-pressed="false">Sites</button><button data-tipo="thumb" aria-pressed="false">Thumbs</button>
-  </div>
-  <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar contato" autocomplete="off">
-  <button class="botao cheio" id="novo">Novo contato</button>
+  <span id="estado" role="status"></span>
+  <button class="botao" id="ligar" hidden>Ligar avisos</button>
  </header>
  <main>
-  <section id="novidades" class="novidades" aria-label="Quem abriu"></section>
-  <div id="grupos"></div>
-  <footer class="pe"><span id="estado" role="status"></span><a href="/CRM/antigo.html">CRM antigo</a><button id="sair">Sair</button></footer>
+  <section id="resumo" class="resumo"></section>
+  <div class="painel">
+   <section aria-labelledby="t-agora"><h2 id="t-agora">O que fazer agora</h2><div id="agora"></div></section>
+   <section aria-labelledby="t-feed"><h2 id="t-feed">O que aconteceu</h2><ol id="feed" class="feed"></ol></section>
+   <section aria-labelledby="t-depois"><h2 id="t-depois">O que vem depois</h2><ol id="depois" class="depois"></ol></section>
+  </div>
+  <section class="contatos" aria-labelledby="t-contatos">
+   <div class="cabeca"><h2 id="t-contatos">Seus contatos</h2>
+    <div class="filtros" role="group" aria-label="Mostrar"><button data-tipo="" aria-pressed="true">Todos</button><button data-tipo="site" aria-pressed="false">Sites</button><button data-tipo="thumb" aria-pressed="false">Thumbs</button></div>
+    <input id="busca" type="search" placeholder="Buscar" aria-label="Buscar contato" autocomplete="off"></div>
+   <div id="grupos"></div>
+  </section>
+  <footer class="pe"><button id="novo">Adicionar à mão</button><a href="/CRM/antigo.html">CRM antigo</a><button id="sair">Sair</button></footer>
  </main>
 </div>
 <dialog id="ficha" aria-label="Ficha do contato"></dialog>
-<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<dialog id="ajuda" class="ajuda" aria-label="Como ligar os avisos"></dialog>
+<div id="aviso" popover="manual" class="aviso" role="status" aria-live="polite"></div>
 <noscript>O CRM precisa do JavaScript ligado.</noscript>
 <script src="/CRM/painel.js"></script>
 </body>
