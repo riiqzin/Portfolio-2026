@@ -3,3 +3,4 @@ CRM/tests/
 **/node_modules/
 **/.env
 **/.env.*
+CLAUDE.md

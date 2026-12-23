@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#101110">
+<title>Ricky CRM · Mesa de trabalho</title>
+<link rel="stylesheet" href="/CRM/local.css">
+<link rel="stylesheet" href="/CRM/workbench.css">
+<script defer src="/CRM/local.js"></script>
+<script defer src="/CRM/workbench.js"></script>
+</head>
+<body class="workbench">
+<a class="skip-link" href="#workspace">Ir para o conteúdo</a>
+
+<div class="app-shell">
+<aside class="sidebar">
+ <a class="logo" href="#central" aria-label="Ricky CRM"><span class="logo-icon">r<span>.</span></span><span class="logo-name">ricky<small>CRM</small></span></a>
+ <div class="sidebar-label">PESSOAL / TRABALHO</div>
+ <nav class="main-nav" aria-label="Navegação">
+  <a href="#central" data-nav="central"><span class="nav-symbol">▦</span> Central</a>
+  <a href="#radar" data-nav="radar"><span class="nav-symbol">◎</span> Radar <span class="nav-pill">LOCAL</span></a>
+  <a href="#hoje" data-nav="hoje"><span class="nav-symbol">◷</span> Pra Hoje <span class="nav-count" id="navTodayCount" hidden></span></a>
+  <a href="#abordagens" data-nav="abordagens"><span class="nav-symbol">✎</span> Abordagens</a>
+  <a href="#clientes" data-nav="clientes"><span class="nav-symbol">♧</span> Pipeline</a>
+  <a href="#implantacoes" data-nav="implantacoes"><span class="nav-symbol">✦</span> Implantações</a>
+  <a href="#custos" data-nav="custos"><span class="nav-symbol">◫</span> Custos e APIs</a>
+  <a href="#configuracoes" data-nav="configuracoes"><span class="nav-symbol">⚙</span> Configurações</a>
+ </nav>
+ <div class="side-bottom"><span class="side-online"><i></i> CENTRAL PRIVADA</span><a href="../" target="_blank" rel="noopener">Meu portfólio ↗</a><button class="logout" id="logoutButton" type="button">Sair da conta ↗</button></div>
+</aside>
+<div class="main-area">
+<header class="topbar">
+ <div><span class="breadcrumb">RICKY / CRM</span><strong id="headerSection">Central</strong></div>
+ <div class="top-actions"><span id="connectionState" class="conn"><i></i> Conectando</span><button type="button" class="btn btn-outline compact" id="refreshApp">↻ Atualizar</button><button type="button" class="btn btn-outline compact mobile-logout" id="logoutMobile" aria-label="Sair da conta">Sair</button></div>
+</header>
+<main id="workspace">
+<section class="page" id="page-central">
+ <div class="page-intro"><span class="eyebrow">ROTINA</span><h1>Central</h1></div>
+ <div class="stats"><div class="stat"><small>Na carteira</small><strong id="statLeads">0</strong><span>negócios acompanhados</span></div><div class="stat"><small>Pra hoje</small><strong id="statToday">0</strong><span>ações pendentes</span></div><div class="stat"><small>Responderam</small><strong id="statReplies">0</strong><span>contatos iniciados</span></div><div class="stat"><small>Fechamentos</small><strong id="statWon">0</strong><span>clientes conquistados</span></div></div>
+<div class="desk-layout"><div class="desk-queue"> <div class="section-title"><div><span class="eyebrow">PRIORIDADES</span><h2>Próximas ações</h2></div><a href="#hoje" class="quiet-link">Abrir agenda</a></div>
+ <div id="centralActions" class="action-list"></div>
+</div><aside class="desk-side"><a class="radar-launch" href="#radar" id="centralRadarLaunch">
+ <span class="eyebrow">PROSPECÇÃO</span>
+ <span class="launch-scope" aria-hidden="true">
+  <span class="launch-orbit launch-orbit-one"></span><span class="launch-orbit launch-orbit-two"></span>
+  <span class="launch-grid launch-grid-h"></span><span class="launch-grid launch-grid-v"></span>
+  <i class="launch-sweep"></i>
+  <span class="launch-blip launch-blip-one"></span><span class="launch-blip launch-blip-two"></span><span class="launch-blip launch-blip-three"></span>
+  <span class="launch-pulse launch-pulse-one"></span><span class="launch-pulse launch-pulse-two"></span>
+  <b>◎</b>
+ </span>
+ <strong>Nova varredura</strong><span>Escolher região e segmento</span>
+</a> <div class="section-title tight"><div><span class="eyebrow">ACOMPANHAMENTO</span><h2>Contatos registrados</h2></div><span class="tiny-muted">Primeiros 40 contatos</span></div>
+ <div class="experiment"><div class="experiment-bar"><span id="experimentFill"></span></div><div class="experiment-numbers"><strong id="experimentCount">0 / 40</strong><span id="experimentSummary">Registre suas abordagens para descobrir o que funciona.</span></div><div class="ai-insight-control"><button class="btn btn-outline compact" id="analyzeResults" type="button">✦ Ricky AI · Analisar resultados</button><small id="insightsStatus">Uma análise baseada nos seus contatos registrados.</small></div><div id="insightsOutput" class="ai-insights" hidden></div></div>
+</aside></div>
+</section>
+<section class="page" id="page-radar" hidden>
+ <div class="page-intro inline-intro"><div><span class="eyebrow">PROSPECÇÃO</span><h1>Radar</h1></div><a class="quiet-link" href="#recent-scans" data-scroll-target="recent-scans">Varreduras recentes</a></div>
+ <div class="radar-switch"><button type="button" class="switch active" id="switchLocal">⌖ Negócios locais</button><a href="/CRM/legacy.html#radar" target="_blank" rel="noopener noreferrer" class="switch" title="Radar antigo de e-commerce; leads desse modo não entram automaticamente na nova carteira">▣ E-commerce antigo ↗</a></div>
+ <div class="scanner glass"><div class="scanner-art radar-motion-enabled" id="radarVisual">
+ <div class="scope-coordinates" aria-hidden="true"><span>N</span><span>E</span><span>S</span><span>W</span></div>
+ <div class="radar-visual-head"><span class="scanner-overline">ÁREA DE BUSCA</span><button id="radarMotionToggle" class="radar-motion-toggle" type="button" aria-pressed="true" aria-label="Pausar movimento do radar" title="Pausar ou retomar animação">Ⅱ</button></div>
+ <div class="scanner-circle" aria-label="Radar animado decorativo">
+  <span class="radar-ambient" aria-hidden="true"></span>
+  <span class="radar-ticks" aria-hidden="true"></span>
+  <span class="radar-gridline radar-gridline-h" aria-hidden="true"></span><span class="radar-gridline radar-gridline-v" aria-hidden="true"></span>
+  <i class="radar-sweep"></i><i class="radar-orbit"></i>
+  <span class="radar-blip radar-blip-1" aria-hidden="true"></span><span class="radar-blip radar-blip-2" aria-hidden="true"></span><span class="radar-blip radar-blip-3" aria-hidden="true"></span><span class="radar-blip radar-blip-4" aria-hidden="true"></span><span class="radar-blip radar-blip-5" aria-hidden="true"></span>
+  <span class="radar-pulse radar-pulse-1" aria-hidden="true"></span><span class="radar-pulse radar-pulse-2" aria-hidden="true"></span>
+  <b>r<span>RADAR</span></b>
+ </div>
+ <div class="radar-visual-bottom"><span class="radar-telemetry" aria-hidden="true"><span class="radar-live-dot"></span><span id="radarSignalText">SINAL ATIVO</span></span><span class="scanner-art-foot" id="scopeState" role="status">PRONTO PARA CONFIGURAR</span></div>
+ </div>
+ <form id="localForm" class="scanner-form">
+  <span class="eyebrow">NOVA VARREDURA</span><h2>Definir busca</h2><div class="radar-target"><strong>◎ Ambos · até 40 candidatos</strong><span>Landing pages + automação de atendimento. Não presumimos necessidade de bot nem ausência de site.</span></div>
+  <div class="quick-niches"><button type="button" data-niche="Barbearias" class="chip active">✂ Barbearias</button><button type="button" data-niche="Clínicas de estética" class="chip">✦ Estética</button><button type="button" data-niche="Estúdios de tatuagem" class="chip">◈ Tatuagem</button><button type="button" data-niche="Personal trainer" class="chip">◎ Personal</button></div>
+  <label>Tipo de negócio<input name="niche" id="localNiche" value="Barbearias" maxlength="80" required></label>
+  <div class="country-field">  <div class="radar-country-head"><label for="localCountry">País da pesquisa</label><button type="button" class="btn btn-outline compact globe-open" id="openCountryGlobe">◉ Selecionar no globo <span aria-hidden="true">↗</span></button></div>
+  <select id="localCountry" aria-label="País da pesquisa">
+   <option value="BR">🇧🇷 Brasil</option><option value="IT">🇮🇹 Itália</option><option value="PT">🇵🇹 Portugal</option><option value="US">🇺🇸 Estados Unidos</option><option value="ES">🇪🇸 Espanha</option><option value="FR">🇫🇷 França</option><option value="DE">🇩🇪 Alemanha</option><option value="GB">🇬🇧 Reino Unido</option><option value="CH">🇨🇭 Suíça</option><option value="AT">🇦🇹 Áustria</option><option value="NL">🇳🇱 Países Baixos</option><option value="BE">🇧🇪 Bélgica</option><option value="IE">🇮🇪 Irlanda</option><option value="CA">🇨🇦 Canadá</option><option value="AR">🇦🇷 Argentina</option><option value="MX">🇲🇽 México</option><option value="CL">🇨🇱 Chile</option><option value="UY">🇺🇾 Uruguai</option><option value="JP">🇯🇵 Japão</option><option value="AU">🇦🇺 Austrália</option><option value="NZ">🇳🇿 Nova Zelândia</option>
+  </select>
+  <p class="country-hint" id="countryScanHint">🇧🇷 Pesquisa localizada em português · Brasil</p>
+</div>
+  <label>Cidade ou região<input name="city" id="localCity" value="São Paulo, SP" maxlength="80" required></label><label>Bairros para ampliar a busca <span class="muted-inline">Opcional</span><input id="localAreas" placeholder="Ex.: Mooca, Tatuapé, Pinheiros" maxlength="260"></label>
+  <div class="radar-filter-row"><label>Nota mínima<select id="minRating"><option value="0" selected>Qualquer nota</option><option value="4">4,0+</option><option value="4.5">4,5+</option><option value="4.7">4,7+</option></select></label><label>Avaliações mínimas<select id="minReviews"><option value="0" selected>Sem mínimo</option><option value="10">10+</option><option value="30">30+</option><option value="50">50+</option></select></label></div>
+  <button type="submit" class="btn btn-primary big" id="runLocal">◎ Iniciar varredura</button>
+  <p id="placesNotice" class="field-note" role="status">Verificando conexão com o Google Places…</p>
+  <details class="setup-help"><summary>Limites e configuração do Google Maps</summary><div><p class="field-note">Até 8 chamadas por varredura; teto compartilhado de 15 chamadas/dia e 200/mês. Cada página conta como uma chamada. A busca distribui consultas por bairros para encontrar negócios de portes variados. Nenhum mínimo de avaliações é aplicado por padrão.</p><p>É necessário ativar <strong>Places API (New)</strong> no Google Cloud, com faturamento e limites de consumo configurados. Depois, adicione a chave secreta <code>GOOGLE_PLACES_API_KEY</code> no ambiente Production da Vercel e publique novamente.</p><p>As varreduras não têm limite diário ou mensal definido pelo Ricky. Cada busca usa no máximo oito chamadas ao Google Places, que podem gerar cobrança no Google Cloud. Cadastro manual permanece disponível.</p></div></details>
+ </form></div>
+ <div class="globe-modal" id="countryGlobeModal" role="dialog" aria-modal="true" aria-labelledby="countryGlobeTitle" hidden>
+ <div class="globe-backdrop" id="globeBackdrop"></div>
+ <section class="globe-panel">
+  <div class="globe-panel-top"><div><span class="eyebrow">RICKY WORLD RADAR</span><h2 id="countryGlobeTitle">Escolha um país</h2><p>Arraste o globo e toque em um ponto. Você também pode selecionar pela lista.</p></div><button class="globe-close" type="button" id="closeCountryGlobe" aria-label="Fechar seletor do globo">✕</button></div>
+  <div class="globe-layout"><div class="globe-visual"><canvas id="countryGlobeCanvas" aria-label="Globo interativo com pontos dos países disponíveis" role="img"></canvas><div class="globe-controls"><button type="button" id="globeZoomIn" aria-label="Ampliar globo">+</button><button type="button" id="globeZoomOut" aria-label="Reduzir globo">−</button><button type="button" id="globeReset" aria-label="Centralizar país selecionado">◎</button></div><div id="globeFallback" class="field-note" hidden>O globo não está disponível neste aparelho. Selecione o país pela lista.</div></div>
+   <div class="globe-side"><span class="eyebrow">LOCAL DE PROSPECÇÃO</span><div class="globe-current" id="globeCountryName">🇧🇷 Brasil</div><p id="globeCountryDetail">Pesquisa em português, com foco em resultados brasileiros.</p><label for="globeCountrySelect">Selecionar pela lista</label><select id="globeCountrySelect"></select><div class="globe-quick"><button type="button" data-globe-country="BR">🇧🇷 Brasil</button><button type="button" data-globe-country="IT">🇮🇹 Italia</button><button type="button" data-globe-country="PT">🇵🇹 Portugal</button><button type="button" data-globe-country="US">🇺🇸 EUA</button></div><button type="button" class="btn btn-primary big" id="globeApply">Usar este país</button><p class="field-note">O globo é apenas um seletor. Nenhuma consulta paga acontece aqui.</p></div>
+  </div>
+ </section>
+</div>
+<div id="radarProgress" class="progress-card glass" hidden><div class="progress-head"><span class="eyebrow"><i class="live-dot"></i> ANÁLISE EM ANDAMENTO</span><span id="scanProgressCount">0 / 0</span></div><h3 id="scanProgressText">Consultando estabelecimentos…</h3><div class="progress-track"><span id="scanProgressBar"></span></div><div class="progress-stages"><span>01 Localizar</span><span>02 Classificar</span><span>03 Apresentar</span></div></div>
+ <div class="section-title"><div><span class="eyebrow">RESULTADOS</span><h2>Oportunidades encontradas</h2></div><div class="result-filters"><button type="button" class="chip active" id="filterEligible">Dentro do filtro</button><button type="button" class="chip" id="filterOutside">Fora do filtro</button></div></div>
+ <p id="radarExplain" class="text-muted">Nenhuma varredura realizada. Os resultados do Google Maps aparecerão aqui, sem notas inventadas.</p><div class="radar-offer-tabs"><button type="button" class="chip active" data-offer="all">Todos os candidatos</button><button type="button" class="chip" data-offer="landing">Landing pages</button><button type="button" class="chip" data-offer="bot">Bots · investigar</button></div><p class="field-note" id="radarUsage">O Radar só afirma dados do Google e confirmações feitas por você.</p>
+ <div class="radar-refine glass" aria-label="Filtrar e ordenar candidatos"><div class="radar-refine-head"><strong>Refinar resultados</strong><span id="radarMatchCount" class="field-note">Organize os resultados sem gastar API</span></div><div class="radar-refine-grid">
+<label>Buscar candidato<input id="radarSearch" type="search" placeholder="Nome, bairro ou endereço..." autocomplete="off"></label>
+<label>Ordenar por<select id="radarSort"><option value="priority">Maior potencial</option><option value="rating_asc">Piores notas primeiro</option><option value="rating_desc">Melhores notas primeiro</option><option value="reviews_asc">Menos avaliações primeiro</option><option value="reviews_desc">Mais avaliações primeiro</option><option value="name">Nome A–Z</option></select></label>
+<label>Tipo de link<select id="radarLink"><option value="all">Todos os tipos</option><option value="none">Sem site informado</option><option value="social">Rede social como site</option><option value="whatsapp">WhatsApp como site</option><option value="bio">Link na bio</option><option value="booking">Plataforma de agendamento</option><option value="own">Domínio próprio</option><option value="other">Outros / desconhecidos</option></select></label>
+<label>Contato<select id="radarContact"><option value="all">Todos os contatos</option><option value="phone">Com telefone</option><option value="email">Com e-mail</option><option value="website">Com link</option><option value="none">Sem contato direto</option></select></label>
+<label>Número de avaliações<select id="radarReviews"><option value="all">Qualquer quantidade</option><option value="lt10">Menos de 10</option><option value="lt30">Menos de 30</option><option value="lt100">Menos de 100</option><option value="gte100">100 ou mais</option></select></label>
+<button type="button" id="resetRadarFilters" class="btn btn-outline compact">Limpar filtros</button></div><p class="field-note">O tipo de link é classificado pela URL cadastrada; não equivale à análise automática do conteúdo ou design do site.</p></div><div id="radarResults" class="prospect-grid"></div>
+ <div class="section-title small-top" id="recent-scans"><div><span class="eyebrow">SEU ARQUIVO</span><h2>Varreduras recentes</h2></div></div>
+ <div id="radarArchive" class="archive-row"></div>
+ <div class="manual-add"><div><strong>Já encontrou um negócio interessante?</strong><span>Cadastre manualmente e comece a acompanhar, mesmo sem a API.</span></div><button class="btn btn-outline" id="manualAdd" type="button">+ Novo negócio</button></div>
+</section>
+<section class="page" id="page-hoje" hidden>
+ <div class="page-intro inline-intro"><div><span class="eyebrow">CONTATOS</span><h1>Pra hoje</h1></div></div>
+ <div id="todayReminders" class="today-reminders" hidden role="status" aria-live="polite"></div>
+ <div class="today-tabs"><button class="chip active" data-today="all">Tudo</button><button class="chip" data-today="new">Para abordar</button><button class="chip" data-today="followup">Follow-ups</button><button class="chip" data-today="reply">Responderam</button><button class="chip" data-today="closed">Encerrados</button></div>
+ <div id="todayList" class="action-list"></div><details class="gmail-integrated glass" id="whatsappAI"><summary><span><strong>✦ Ricky AI · Resposta no WhatsApp</strong><small>Cole uma resposta recebida para entender o contexto e preparar sua resposta. Não envia nada.</small></span><span>Abrir assistente ↗</span></summary><div class="ai-reply-panel"><label class="textarea-label">Mensagem recebida<textarea id="aiIncoming" rows="4" maxlength="2500" placeholder="Cole aqui o que o cliente respondeu no WhatsApp..."></textarea></label><button id="analyzeReply" class="btn btn-primary compact" type="button">✦ Sugerir resposta</button><div class="ai-result" id="replyAIResult" hidden><strong id="replyAIClassification"></strong><p id="replyAISummary"></p><label class="textarea-label">Resposta sugerida (editável)<textarea id="replyAISuggestion" rows="4" maxlength="850"></textarea></label><button class="btn btn-outline compact" type="button" id="copyReplyAI">Copiar resposta</button><p class="field-note">Confira a conversa. O CRM não altera status ou envia mensagens por conta própria.</p></div><p class="field-note" id="replyAIStatus"></p></div></details>
+ <details class="gmail-integrated glass" id="gmailDetails"><summary><span><strong>✉ Respostas do Gmail</strong><small>Sincronização e classificação automáticas para contatos por e-mail</small></span><span>Gerenciar ↗</span></summary><div class="gmail-in"><div class="gmail-toolbar"><span id="gmailState">Verificando conexão…</span><div><button class="btn btn-outline compact" type="button" id="gmailConnect">Conectar Gmail</button><button class="btn btn-outline compact" type="button" id="gmailSync">Sincronizar respostas</button></div></div><div id="gmailReplyList" class="gmail-replies"></div><p class="field-note">O Gmail reconhece somente mensagens de leads com e-mail registrado. Respostas de WhatsApp são marcadas manualmente.</p></div></details>
+</section>
+<section class="page" id="page-configuracoes" hidden>
+ <div class="page-intro"><span class="eyebrow">PREFERÊNCIAS</span><h1>Configurações</h1><p class="field-note">Organize o acompanhamento automático dos seus contatos.</p></div>
+ <div class="settings-panel glass">
+  <div class="settings-heading"><span class="settings-icon">◷</span><div><h2>Follow-ups automáticos</h2><p>O CRM calcula a próxima data assim que você registra um contato. Nenhuma mensagem é enviada automaticamente.</p></div></div>
+  <label class="setting-switch"><input type="checkbox" id="settingAutoFollowup" checked><span><strong>Agendar lembretes automaticamente</strong><small>Exibir os contatos pendentes em Pra Hoje</small></span></label>
+  <div class="setting-grid">
+   <label>Primeiro follow-up após <select id="settingFollowupDays"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option><option value="7">7 dias</option></select></label>
+   <label>Próximo follow-up após <select id="settingSecondDays"><option value="2">2 dias</option><option value="3">3 dias</option><option value="4">4 dias</option><option value="5">5 dias</option><option value="7">7 dias</option></select></label>
+  </div>
+  <label class="setting-switch"><input type="checkbox" id="settingDueHighlight" checked><span><strong>Destacar prazos vencidos e de hoje</strong><small>Contador e avisos na aba Pra Hoje e na Central</small></span></label>
+  <div class="settings-footer"><span id="settingsStatus" class="field-note">Preferências salvas neste navegador. Não enviamos WhatsApp automaticamente.</span><button type="button" class="btn btn-primary" id="saveFollowupSettings">Salvar configurações</button></div>
+ </div>
+</section>
+<section class="page" id="page-abordagens" hidden>
+ <div class="page-intro inline-intro"><div><span class="eyebrow">MENSAGENS</span><h1>Abordagens</h1><p>Edite, copie e personalize.</p></div></div>
+ <section class="approach-insights glass" aria-label="Análise das abordagens">
+ <div class="compose-title"><h2>O que está funcionando</h2><small>Métricas dos leads registrados · não são estimativas</small></div>
+ <div id="approachInsights"></div>
+ </section>
+ <div class="templates glass templates-standalone"><div id="templateLibrary" class="template-grid"></div></div>
+</section>
+<section class="page" id="page-clientes" hidden>
+ <div class="page-intro inline-intro"><div><span class="eyebrow">CARTEIRA</span><h1>Pipeline</h1></div><button type="button" class="btn btn-primary" id="addClient">+ Adicionar negócio</button></div>
+ <div class="client-view-tools"><div class="view-switch" aria-label="Visualização da carteira"><button type="button" data-client-view="board" aria-pressed="true">Etapas</button><button type="button" data-client-view="list" aria-pressed="false">Lista</button></div><span class="tiny-muted">Abra um negócio para registrar o próximo passo.</span></div>
+ <div class="client-tools"><label class="search-wrap"><span>⌕</span><input id="clientSearch" placeholder="Buscar negócio, cidade ou contato"></label><select id="clientStatus"><option value="all">Todos os status</option><option value="novo">Ainda não abordado</option><option value="abordado">Abordado</option><option value="respondeu">Respondeu</option><option value="interessado">Interessado</option><option value="proposta">Proposta enviada</option><option value="fechou">Fechou</option><option value="sem_interesse">Sem interesse</option></select></div>
+ <div id="clientList" class="client-list" tabindex="0" role="region" aria-label="Pipeline de negócios; role horizontalmente para ver as etapas"></div>
+</section>
+<section class="page onboarding-page" id="page-implantacoes" hidden>
+ <div class="page-intro inline-intro"><div><span class="eyebrow">RICKY AI</span><h1>Implantações</h1><p>Formulários, configurações e testes dos assistentes.</p></div></div>
+ <div class="onboard-layout">
+  <form class="onboard-create glass" id="onboardCreate">
+   <h2>Gerar formulário</h2>
+   <p>Preencha os dados que você já conhece. O cliente só completa o que falta.</p>
+   <label>Empresa<input id="onboardCompany" maxlength="120" required placeholder="Ex.: Barbearia Imperial"></label>
+   <label>Segmento<input id="onboardSegment" maxlength="100" required placeholder="Ex.: Barbearia"></label>
+   <button class="btn btn-primary" id="onboardCreateBtn" type="submit">+ Gerar link exclusivo</button>
+   <div class="onboard-link-result" id="onboardResult" hidden><span>Link criado. Envie ao cliente:</span><input id="onboardLink" readonly aria-label="Link do formulário"><button class="btn btn-outline compact" id="onboardCopy" type="button">Copiar link</button><small>Válido por 30 dias. O cliente envia uma única vez.</small></div>
+   <p id="onboardError" class="field-note" role="status"></p>
+  </form>
+  <div class="onboard-inbox glass"><div class="onboard-inbox-title"><h2>Respostas recebidas</h2><button type="button" class="btn btn-outline compact" id="onboardRefresh">↻ Atualizar</button></div>
+   <div id="onboardList" class="onboard-list"><p class="field-note">Abra esta aba para consultar os formulários.</p></div>
+  </div>
+ </div>
+</section>
+<section class="page costs-page" id="page-custos" hidden>
+ <div class="costs-top">
+  <div><span class="eyebrow">VISÃO GERAL · ESTE MÊS</span><h1>Custos e APIs</h1><p>Faturamento, reservas e limites de uso.</p></div>
+  <button type="button" class="btn btn-outline compact" id="refreshCosts">↻ Atualizar</button>
+ </div>
+ <div class="costs-summary" aria-label="Resumo do mês">
+  <article class="costs-hero costs-hero-primary">
+   <div class="costs-hero-label"><span class="costs-tiny-dot"></span>OpenAI · gasto oficial deste mês (se conectado)</div>
+   <strong id="costsOfficialAmount">—</strong>
+   <span id="costsOfficialCaption">Consultando faturamento…</span>
+  </article>
+  <article class="costs-hero">
+   <div class="costs-hero-label">Reserva de segurança da Ricky AI · não é fatura</div>
+   <strong id="costsBudgetAmount">—</strong>
+   <div class="costs-progress" role="progressbar" aria-label="Porcentagem de reservas do orçamento interno" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="costsBudgetTrack"><span id="costsBudgetFill"></span></div>
+   <span id="costsBudgetCaption">Consultando reservas…</span>
+  </article>
+  <article class="costs-hero">
+   <div class="costs-hero-label">Análises utilizadas neste mês</div>
+   <strong id="costsAiCount">—</strong>
+   <span id="costsAiRemaining">Neste mês</span>
+  </article>
+ </div>
+ <div class="costs-section-heading"><div><span class="eyebrow">SEUS SERVIÇOS</span><h2>Serviços</h2></div><span id="costsUpdated" class="tiny-muted">Atualizando…</span></div>
+ <div id="costsCards" class="costs-services" aria-live="polite"><div class="action-card">Carregando serviços…</div></div>
+ <p class="costs-disclaimer">Saldo informado, gastos oficiais e limites do CRM são medidas diferentes. A barra dos cartões indica uso do limite interno — não a porcentagem dos créditos consumidos. Quando o faturamento não estiver integrado, consulte o painel da plataforma.</p>
+ <p class="field-note" id="costsError" role="status"></p>
+</section>
+</main>
+<footer class="footer"><span>RICKY CRM / PESSOAL</span><span>Verifique os dados antes de abordar.</span></footer>
+</div></div>
+<div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="Acesso ao Ricky CRM"><form class="auth-modal glass" id="loginForm"><div class="auth-logo">r.</div><span class="eyebrow">ACESSO PRIVADO</span><h1>Ricky CRM</h1><p>Sua mesa de trabalho.</p><label>Senha<input id="loginKey" type="password" autocomplete="current-password" required></label><label class="check-row"><input type="checkbox" id="rememberKey" checked> Manter conectado neste navegador</label><button class="btn btn-primary big" type="submit">Entrar</button><span id="loginError" class="error" role="alert"></span></form></div>
+<div class="overlay" id="leadOverlay" hidden><section class="lead-dialog glass" role="dialog" aria-modal="true" aria-labelledby="leadDialogTitle"><header class="dialog-head"><div><span class="eyebrow">CARTEIRA / NEGÓCIO</span><h2 id="leadDialogTitle">Nova oportunidade</h2></div><button class="btn btn-icon" type="button" id="closeLead" aria-label="Fechar">×</button></header>
+ <div class="dialog-scroll">
+ <div id="leadSource" class="lead-source"></div>
+ <div class="edit-grid"><label>Nome do negócio<input id="leadName" maxlength="180"></label><label>Cidade / bairro<input id="leadCity" maxlength="180"></label><label>Telefone comercial<input id="leadPhone" maxlength="45" placeholder="DDD + número"></label><label>Site ou link cadastrado<input id="leadWebsite" maxlength="1500" placeholder="https://..."></label><label>E-mail comercial (se houver)<input id="leadEmail" type="email" maxlength="254" placeholder="contato@..."></label><label>Canal<select id="leadChannel"><option value="whatsapp">WhatsApp</option><option value="email">E-mail</option></select></label></div>
+ <div class="quick-review"><strong>Revisão rápida · 2–5 minutos</strong><p>Os dados encontrados já estão preenchidos acima. Confira o contato, veja o site e anote apenas algo relevante. Nada aqui é obrigatório.</p><label class="textarea-label">Sua observação (opcional)<textarea id="leadNotes" rows="3" maxlength="2800" placeholder="Ex.: site desatualizado; Instagram ativo; atendimento via WhatsApp..."></textarea></label><details id="advancedVerification" class="verification-details"><summary>Verificações adicionais (opcional) <span>Expandir ↗</span></summary><p class="field-note">Marque somente o que confirmou. Uma caixa desmarcada significa desconhecido.</p><div id="verificationGrid" class="verification-grid"></div></details></div>
+ <section class="approach-tracking"><div class="compose-title"><h3>Acompanhamento comercial</h3><small>Os dados são salvos com o negócio</small></div>
+ <div id="leadTrackingSummary" class="field-note"></div>
+ <div class="edit-grid">
+ <label>Nicho do negócio<input id="leadProspectNiche" maxlength="90" placeholder="Ex.: Barbearia"></label>
+ <label>Objeção ou motivo de perda<select id="leadObjection"><option value="">Nenhuma / ainda não sei</option><option value="caro">Achou caro</option><option value="ja_tem_sistema">Já usa outra solução</option><option value="sem_interesse">Não tem interesse</option><option value="sem_orcamento">Sem orçamento</option><option value="sumiu">Parou de responder</option><option value="vai_ver">Disse que ia avaliar</option><option value="outro">Outro motivo</option></select></label>
+ <label>Próximo passo<select id="leadNextAction"><option value="">Nenhum definido</option><option value="aguardar">Aguardar resposta</option><option value="followup">Enviar follow-up</option><option value="demo">Apresentar exemplo</option><option value="proposta">Enviar proposta</option><option value="negociar">Negociar</option></select></label>
+ <label>Data da próxima ação<input type="date" id="leadNextDate"></label></div>
+ <label class="tracking-check"><input type="checkbox" id="leadPriceTalk"> Já conversamos sobre preço (antes ou depois da proposta)</label>
+ <label class="textarea-label">O que aconteceu na conversa?<textarea id="leadConversationNotes" rows="3" maxlength="1500" placeholder="Ex.: pediu exemplos, mostrou interesse mas achou caro; combinar retorno quinta-feira."></textarea></label>
+ </section>
+ <div class="recommendation" id="leadRecommendation"></div>
+ <div class="compose-title"><h3>Abordagem</h3><small>Escolha o ângulo e ajuste antes de enviar</small></div>
+ <div class="edit-grid"><label>Oferta<select id="leadOffer"><option value="landing">Landing page</option><option value="bot">Bot de WhatsApp</option></select></label><label>Ângulo<select id="leadAngle"><option value="A">A · Pergunta</option><option value="B">B · Tempo economizado</option><option value="C">C · Mostrar antes</option></select></label></div>
+ <label class="textarea-label">Mensagem pronta para edição<textarea id="leadMessage" rows="5" maxlength="3500"></textarea></label><div class="ai-draft-row"><button class="btn btn-outline compact" type="button" id="improveMessageAI">✦ Ricky AI · Melhorar abordagem</button><span class="field-note" id="draftAIStatus">A IA só recebe os fatos disponíveis e suas verificações marcadas.</span></div>
+ <div id="leadWarning" class="field-note"></div><details class="lead-history" id="leadHistoryDetails"><summary>◷ Histórico de contatos</summary><div id="leadHistory" class="lead-history-list"><p class="field-note">Salve este negócio para começar seu histórico.</p></div></details>
+ </div>
+ <footer class="dialog-foot"><div><button id="saveLead" class="btn btn-outline" type="button">Salvar negócio</button><button id="markResponse" class="btn btn-outline" type="button">Registrar resultado</button><button id="deleteLead" class="btn btn-danger-quiet" type="button" hidden>Excluir lead</button></div><div><button id="openWhatsapp" class="btn btn-primary" type="button">Abrir WhatsApp ↗</button><button id="queueGmail" class="btn btn-primary" type="button" hidden>Preparar e-mail</button></div></footer>
+ <div id="leadActionBar" class="action-bar" hidden><p>Depois de enviar pelo WhatsApp, confirme aqui. Abrir a conversa não conta como envio.</p><button class="btn btn-primary" type="button" id="confirmSent">Marcar como enviado</button></div>
+ </section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

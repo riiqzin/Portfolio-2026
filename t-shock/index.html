@@ -347,4 +347,5 @@ ag.addEventListener('close',()=>{lenis&&!inLav&&lenis.start();lenL&&lenL.start()
 $('#ancora').onclick=()=>passo(false);
 $('#modag').onsubmit=e=>{e.preventDefault();const v=n=>$(`[name=${n}]:checked`).value;$('#riga').textContent=`${v('tipo')}, ${v('giorno')} alle ${v('ora')}`;passo(true);$('#esito').focus()};
 </script>
+<script defer src="/analytics/visita.js" data-p="t-shock"></script>
 </body></html>

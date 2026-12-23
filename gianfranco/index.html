@@ -173,5 +173,6 @@ form.onsubmit=e=>{e.preventDefault();const n=form.nome.value.trim(),t=form.tel.v
 const f=$('#fatto');f.innerHTML='<div class="q"></div><p></p><p class="leg">Questo è un prototipo: nessun dato è stato inviato e l\'appuntamento non è reale.</p><button type="button">Scegli un altro orario</button>';f.children[0].textContent=`${fmt(gi,{weekday:'long',day:'numeric',month:'long'})}, ${ora}`.replace(/^./,c=>c.toUpperCase());f.children[1].textContent=`Grazie ${n}! Via Rizzoli 4, scala C, 2° piano.`;f.querySelector('button').onclick=()=>{f.hidden=true;$('#scelta').hidden=false;G.querySelector('[aria-pressed=true]').focus()};$('#scelta').hidden=true;f.hidden=false;f.focus({preventScroll:true});if(stretto.matches)vaiY(alto($('.mod'))-120)};
 })();
 </script>
+<script defer src="/analytics/visita.js" data-p="gianfranco"></script>
 </body>
 </html>
