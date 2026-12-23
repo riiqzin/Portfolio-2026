@@ -11,12 +11,13 @@ try{
 if(!crypto.randomUUID)return;
 const id=crypto.randomUUID(),toque=matchMedia('(pointer:coarse)').matches;
 const aparelho=toque?(Math.min(screen.width,screen.height)>=700?'tablet':'celular'):'computador';
-let seg=0,rolagem=0,contato=false,gesto=false,enviado=false;
+let seg=0,rolagem=0,contato=false,gesto=false,enviado=false,falhas=0;
 const manda=()=>{
  enviado=true;
  fetch('https://crjnawbtlwtruwwzbkzk.supabase.co/rest/v1/rpc/crm3_visita',{method:'POST',keepalive:true,
   headers:{apikey:'sb_publishable_jI_JTaDvip_9t9qCTNqzqQ_eGH03OiR','Content-Type':'application/json'},
-  body:JSON.stringify({p_proto:proto,p_visita:id,p_aparelho:aparelho,p_segundos:seg,p_rolagem:rolagem,p_contato:contato})}).catch(()=>{});
+  body:JSON.stringify({p_proto:proto,p_visita:id,p_aparelho:aparelho,p_segundos:seg,p_rolagem:rolagem,p_contato:contato})})
+  .then(r=>{if(!r.ok&&r.status>=500)throw 0}).catch(()=>{if(++falhas<=6)setTimeout(manda,3000*falhas)});
 };
 /* Robôs de e-mail abrem e fecham na hora: só conta com a página visível por uns segundos. */
 setInterval(()=>{
