@@ -56,8 +56,41 @@ function acessos(){
  $('#maisAcessos').hidden=l.length<=quantos;
 }
 /* Leads que os cacadores do GitHub mandam sozinhos. So viram contato quando ele quer. */
-let leads=[],leadsNaTela='';
+let leads=[],leadsNaTela='',agenda=[];
 const novosLeads=()=>leads.filter(l=>l.estado==='novo');
+/* Novidade = chegou e ele ainda nao viu. O banco guarda, entao vale para todos os aparelhos.
+   Depois de visto, o selo so sai quando ele volta ao CRM, para nao sumir na frente dele. */
+let recentes=new Set();const vendo=new Map(),vistosAgora=new Set();
+const ineditos=()=>novosLeads().filter(l=>!l.visto_em&&!vistosAgora.has(l.id));
+const ehNovo=l=>recentes.has(l.id);
+const olho=new IntersectionObserver(es=>{for(const e of es){const id=e.target.dataset.cartao;clearTimeout(vendo.get(id));vendo.delete(id);
+ if(e.isIntersecting&&document.visibilityState==='visible')vendo.set(id,setTimeout(()=>viu(id),2000))}},{threshold:.5});
+async function viu(id){
+ if(vistosAgora.has(id)||!leads.some(l=>l.id===id&&!l.visto_em))return;
+ vistosAgora.add(id);resumoLeads();
+ try{await rpc('crm3_leads_vistos',{p_ids:[id]})}catch{vistosAgora.delete(id)}
+}
+/* O GitHub atrasa horas, entao a previsao usa o atraso da ultima vez de cada busca */
+function proximaBusca(){
+ const DIA=864e5,agora=Date.now(),d0=Math.floor(agora/DIA)*DIA;
+ return agenda.map(a=>{
+  const u=a.ultima?Date.parse(a.ultima):0,base=a.minuto_utc*6e4,atraso=u?((u-base)%DIA+DIA)%DIA:6*36e5;
+  let c=d0+base;if(c>agora)c-=DIA; /* ultimo horario marcado que ja passou */
+  if(u>=c)c+=DIA; /* essa ja rodou */
+  else if(agora-c>12*36e5)c+=DIA; /* o GitHub pulou essa */
+  return {nome:a.nome,t:c+atraso};
+ }).sort((a,b)=>a.t-b.t)[0];
+}
+function relogioBusca(){
+ const p=agenda.length&&proximaBusca(),e=$('#proxima');if(!p){e.textContent='';return}
+ const m=Math.round((p.t-Date.now())/6e4),h=Math.round(m/60);
+ e.innerHTML=svg('relogio')+'<span>Próxima busca: <b>'+esc(p.nome)+'</b>, '+(m<=5?'a qualquer momento':m<60?'em uns '+Math.max(10,Math.round(m/10)*10)+' min':'em cerca de '+h+' h')+'</span>';
+}
+function resumoLeads(){
+ const n=ineditos().length;$('#novidades')?.remove();
+ if(n)$('#resumo').insertAdjacentHTML('beforeend','<button class="novidades" id="novidades" data-rolaleads>'+svg('ideia')+plural(n,'lead novo pra você ver','leads novos pra você ver')+'</button>');
+ contador();
+}
 /* cada problema tem um desenho e duas ou tres palavras */
 const PROBLEMA={
  sem_titulo:['Sem título','titulo'],texto_pequeno:['Texto pequeno','titulo'],texto_demais:['Texto demais','lista'],sem_rosto:['Sem rosto','pessoa'],capas_iguais:['Capas parecidas','copias'],pouco_contraste:['Pouco contraste','contraste'],frame_solto:['Print do vídeo','imagem'],poluida:['Muita coisa junta','grade'],
@@ -74,7 +107,7 @@ function vitrine(l){
   selo=n?'<span class="potencial p'+n+'"><i aria-hidden="true"><b></b><b></b><b></b></i>'+['','Potencial baixo','Potencial médio','Potencial alto'][n]+'</span>':'',
   img=u=>'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">',
   dentro=!im.length?'<span class="sem-imagem">'+svg(l.tipo==='thumb'?'thumb':(l.sinais||[]).some(x=>/^(sem_site|site_)/.test(x))?'globo':'site')+'</span>':l.tipo==='thumb'?'<span class="mosaico m'+im.length+'">'+im.map(u=>'<span>'+img(u)+'</span>').join('')+'</span>':'<span class="aparelho">'+img(im[0])+'</span>';
- return (lk?'<a class="vitrine '+l.tipo+'" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+(l.tipo==='thumb'?'o canal ':'o site ')+esc(l.nome)+'">':'<div class="vitrine '+l.tipo+'">')+dentro+selo+(lk?'</a>':'</div>');
+ return (lk?'<a class="vitrine '+l.tipo+'" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+(l.tipo==='thumb'?'o canal ':'o site ')+esc(l.nome)+'">':'<div class="vitrine '+l.tipo+'">')+dentro+selo+(ehNovo(l)?'<span class="e-novo">Novo</span>':'')+(lk?'</a>':'</div>');
 }
 function contatos(l){
  const o=l.outros.split(/\s+/).filter(url),b=[];
@@ -85,14 +118,19 @@ function contatos(l){
  return '<div class="toques">'+b.join('')+'</div>';
 }
 function desenhaLeads(){
- const chave=JSON.stringify(leads)+iso(new Date());if(chave===leadsNaTela)return;leadsNaTela=chave;
+ for(const l of ineditos())recentes.add(l.id);
+ const chave=JSON.stringify(leads.map(l=>({...l,visto_em:0})))+[...recentes]+iso(new Date());if(chave===leadsNaTela)return;leadsNaTela=chave;
  const nao=leads.filter(l=>l.estado==='nao'),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
- $('#leads').innerHTML='<div class="grade-leads">'+novosLeads().sort((a,b)=>nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em)).map(l=>{
+ const cartao=l=>{
   const pr=(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean);
-  return '<article class="lead">'+vitrine(l)+'<div class="lead-corpo"><div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
+  return '<article class="lead'+(ehNovo(l)?' inedito':'')+'" data-cartao="'+l.id+'">'+vitrine(l)+'<div class="lead-corpo"><div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
   (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+contatos(l)+
   '<details><summary>'+svg('ideia')+'Ver a ideia e o texto</summary><div>'+p('A ideia:',l.ideia)+(pr.length?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>'+
-  '<div class="acoes escolha"><button class="botao cheio" data-lead="'+l.id+'" data-estado="quero">'+svg('fechado')+'Quero esse</button><button class="botao" data-lead="'+l.id+'" data-estado="nao">'+svg('nao')+'Não quero</button></div></div></article>'}).join('')+'</div>';
+  '<div class="acoes escolha"><button class="botao cheio" data-lead="'+l.id+'" data-estado="quero">'+svg('fechado')+'Quero esse</button><button class="botao" data-lead="'+l.id+'" data-estado="nao">'+svg('nao')+'Não quero</button></div></div></article>'};
+ const ord=novosLeads().sort((a,b)=>nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em)),nv=ord.filter(ehNovo),ja=ord.filter(l=>!ehNovo(l));
+ const bloco=(t,g,x)=>g.length?'<h3 class="faixa '+x+'">'+t+'<span>'+g.length+'</span></h3><div class="grade-leads">'+g.map(cartao).join('')+'</div>':'';
+ $('#leads').innerHTML=bloco('Chegaram agora',nv,'nova')+bloco('Você já viu',ja,'');
+ olho.disconnect();for(const e of document.querySelectorAll('.lead.inedito'))olho.observe(e);
  if(!novosLeads().length)$('#leads').innerHTML='<p class="sub">Nenhum lead esperando você. Quando os caçadores acharem algum, ele aparece aqui sozinho.</p>';
  $('#recusados').hidden=!nao.length;
  $('#listaRecusados').innerHTML=nao.map(l=>'<li><span>'+esc(l.nome)+'</span><button data-lead="'+l.id+'" data-estado="novo">Trazer de volta</button></li>').join('');
@@ -100,7 +138,7 @@ function desenhaLeads(){
 async function decideLead(b){
  const {lead,estado}=b.dataset;b.disabled=true;
  const r=await rpc('crm3_lead_decidir',{p_lead:lead,p_estado:estado});leads=r.leads;lista=r.lista;desenha();
- avisa(estado==='quero'?'Boa! Agora está em "Pra mandar"':estado==='nao'?'Tudo bem, saiu da lista':'Voltou para os leads novos');
+ avisa(estado==='quero'?'Boa! Agora está em "Pra mandar"':estado==='nao'?'Tudo bem, saiu da lista':'Voltou para os leads');
  if(estado==='quero'&&r.cliente)abre(r.cliente);
 }
 /* site escolhido que ainda nao tem prototipo */
@@ -181,10 +219,10 @@ function desenha(){
  acessos();desenhaLeads();
  feitas=tarefas();const prox=proximos(),novos=lista.filter(nova).sort((a,b)=>Date.parse(dele(b)[0].criado_em)-Date.parse(dele(a)[0].criado_em));
  const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
- const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',novosLeads().length&&plural(novosLeads().length,'lead novo','leads novos'),conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
+ const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',novosLeads().length&&plural(novosLeads().length,'lead pra escolher','leads pra escolher'),conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
  if(n){const v=dele(n)[0];
   $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><div class="foi-eu"><span>Foi você que abriu?</span><button class="botao" data-visita="'+v.id+'" data-minha="true">Fui eu, não contar</button><button class="botao" data-apaga="'+v.id+'">Apagar visita</button></div><p>'+esc(geral)+'.</p>';
- }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length?'':' Você não precisa fazer nada hoje.')+'</p>';
+ }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:ineditos().length?'Chegou lead novo':'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length||ineditos().length?'':' Você não precisa fazer nada hoje.')+'</p>';
  $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa">'+icone(DA_TAREFA[t.t],'grande')+'<h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma">'+icone('calma','grande')+'<h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
  $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+icone(x.v)+'<span>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></span></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
  $('#depois').innerHTML=prox.slice(0,6).map(x=>'<li>'+icone(x.k,'falta')+'<span><b>'+esc(x.txt)+'</b><small>'+esc(diaSemana(x.d))+'</small></span></li>').join('')||'<li><small>Nada marcado.</small></li>';
@@ -194,7 +232,11 @@ function desenha(){
   if(!g.length)return '';
   return '<section class="grupo"><h2>'+icone(DA_ETAPA[id],id==='pronto'?'falta':'')+nome+'<span>'+g.length+'</span></h2><div class="grade">'+g.map(c=>'<button class="cartao" data-abre="'+c.id+'">'+capa(c)+'<div class="miolo"><h3>'+esc(c.nome)+'</h3><p class="tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+passos(c)+'<div class="sinal '+(dele(c).length&&c.etapa==='enviado'?'viu':'nao')+'">'+esc(sinal(c))+'</div></div></button>').join('')+'</div></section>';
  }).join('')||'<p class="vazio">'+(lista.length?'Nada encontrado com esse filtro.':'Nenhum contato ainda.')+'</p>';
- const total=novos.length+feitas.length;document.title=(total?'('+total+') ':'')+'Ricky CRM';
+ pendentes=novos.length+feitas.length;resumoLeads();relogioBusca();
+}
+let pendentes=0;
+function contador(){
+ const total=pendentes+ineditos().length;document.title=(total?'('+total+') ':'')+'Ricky CRM';
  try{total?navigator.setAppBadge?.(total):navigator.clearAppBadge?.()}catch{}
 }
 
@@ -263,7 +305,7 @@ $('#ligar').onclick=async e=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!senha)return;atualiza().then(()=>{if(e.data&&e.data.abre)abre(e.data.abre)}).catch(()=>{})});
 
 async function atualiza(){
- const [a,b]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads)]);lista=a;leads=b;
+ const [a,b,g]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads),rpc('crm3_agenda_lista').catch(()=>agenda)]);lista=a;leads=b;agenda=g;
  guarda.por(MEU,'1');
  $('#estado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select')))ficha();
@@ -277,7 +319,7 @@ $('#entrada').addEventListener('submit',async e=>{
  try{await entra();guarda.tirar(SENHA);guarda.por(SENHA,senha,!$('#lembrar').checked);$('#senha').value=''}
  catch(x){senha='';$('#erroEntrada').textContent=erro(x)}finally{b.disabled=false}
 });
-$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];leads=[];leadsNaTela='';$('#recusados').hidden=true;$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos','leads','listaRecusados'])$('#'+i).replaceChildren();mostraEntrada()};
+$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];leads=[];agenda=[];leadsNaTela='';recentes.clear();vistosAgora.clear();$('#proxima').textContent='';$('#recusados').hidden=true;$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos','leads','listaRecusados'])$('#'+i).replaceChildren();mostraEntrada()};
 $('#busca').addEventListener('input',desenha);
 $('#quem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quem=b.dataset.quem;quantos=6;for(const x of $('#quem').children)x.setAttribute('aria-pressed',x===b);acessos()});
 $('#maisAcessos').onclick=()=>{quantos+=20;acessos()};
@@ -289,6 +331,7 @@ $('#app').addEventListener('click',async e=>{
  else if(d.visita||d.apaga){try{await mexeVisita(b)}catch(x){b.disabled=false;avisa(erro(x))}}
  else if(d.copialead)copia(d.copialead,'E-mail copiado');
  else if(d.lead){try{await decideLead(b)}catch(x){b.disabled=false;avisa(erro(x))}}
+ else if('rolaleads' in d)$('.leads').scrollIntoView({behavior:'smooth'});
  else if('rola' in d)$('.contatos').scrollIntoView({behavior:'smooth'});
  else if(d.pedido){const t=feitas[d.pedido];copia(pedido(t.t,t.cs),'Copiado! Agora cola na conversa com o Claude')}
  else if(d.adia){const t=feitas[d.adia],x=new Date();x.setDate(x.getDate()+3);b.disabled=true;
@@ -320,7 +363,9 @@ $('#ficha').addEventListener('submit',async e=>{
  const b=f.querySelector('.cheio');b.disabled=true;
  try{await salva(aberto,p,'Salvo');editando=false;if(aberto)ficha();else $('#ficha').close()}catch(x){f.querySelector('.erro').textContent=erro(x);b.disabled=false}
 });
-addEventListener('visibilitychange',()=>{if(senha&&!$('#app').hidden&&document.visibilityState==='visible')atualiza().catch(()=>{})});
+addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'){for(const t of vendo.values())clearTimeout(t);vendo.clear();for(const id of vistosAgora)recentes.delete(id);return}
+ if(senha&&!$('#app').hidden&&document.visibilityState==='visible')atualiza().catch(()=>{})});
 setInterval(()=>{if(senha&&!$('#app').hidden&&document.visibilityState==='visible')atualiza().catch(()=>{$('#estado').textContent='Sem conexão, tentando de novo'})},60000);
 
 if(senha)entra().catch(x=>{if(x.message==='senha'){guarda.tirar(SENHA);senha=''}else setTimeout(()=>{if($('#app').hidden&&!$('#senha').value)location.reload()},60000);mostraEntrada(erro(x))});
