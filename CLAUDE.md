@@ -15,7 +15,7 @@ Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabela
 2. Salvar `capa.webp` (800x500) na pasta e usar `/pasta/capa.webp` em `foto`.
 3. Criar o contato no CRM com `prototipo` igual ao `data-p`.
 
-Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, não contam. Visitas da mesma internet usada no CRM nos últimos 3 dias entram como "você".
+Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, não contam. Visitas da mesma internet usada no CRM nos últimos 3 dias entram como "você". No CRM, "Fui eu" tira a visita da conta (`minha`) e "Apagar" some com ela de tudo (`apagada`; a linha continua no banco e dá para voltar).
 
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.

@@ -10,7 +10,10 @@ try{
 }catch{}
 if(!crypto.randomUUID)return;
 const id=crypto.randomUUID(),toque=matchMedia('(pointer:coarse)').matches;
-const aparelho=toque?(Math.min(screen.width,screen.height)>=700?'tablet':'celular'):'computador';
+/* Só o tipo do aparelho, para o Ricky saber se foi ele mesmo que abriu. */
+const ua=navigator.userAgent,grande=Math.min(screen.width,screen.height)>=700;
+const aparelho=/iPhone|iPod/.test(ua)?'iPhone':/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(ua)?(grande?'tablet Android':'celular Android'):
+ /Windows/.test(ua)?'computador Windows':/Macintosh/.test(ua)?'computador Mac':/Linux|CrOS/.test(ua)?'computador Linux':toque?(grande?'tablet':'celular'):'computador';
 let seg=0,rolagem=0,contato=false,gesto=false,enviado=false,falhas=0;
 const manda=()=>{
  enviado=true;

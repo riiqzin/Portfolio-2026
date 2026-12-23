@@ -122,7 +122,7 @@ function desenha(){
  const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
  const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
  if(n){const v=dele(n)[0];
-  $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><p>'+esc(geral)+'.</p>';
+  $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><div class="foi-eu"><span>Foi você que abriu?</span><button class="botao" data-visita="'+v.id+'" data-minha="true">Fui eu, não contar</button><button class="botao" data-apaga="'+v.id+'">Apagar visita</button></div><p>'+esc(geral)+'.</p>';
  }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length?'':' Você não precisa fazer nada hoje.')+'</p>';
  $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa">'+icone(DA_TAREFA[t.t],'grande')+'<h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma">'+icone('calma','grande')+'<h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
  $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+icone(x.v)+'<span>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></span></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
@@ -145,7 +145,7 @@ function ficha(){
  if(wa)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp</a>');
  if(ig)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://ig.me/m/'+encodeURIComponent(ig)+'">Instagram</a>');
  if(url(c.email_link))bts.push('<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>');
- const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button></li>').join('')+'</ul>':'')+'</section>';
+ const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+x.id+'" aria-label="Apagar a visita de '+esc(quando(x.criado_em))+'">Apagar</button></li>').join('')+'</ul><p class="dica">O site não mostra o nome de quem abriu. Compare o horário e o aparelho com os seus.</p>':'')+'</section>';
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
@@ -166,6 +166,13 @@ function formulario(c){
  campo('prototipo','Protótipo',{todo:1,extra:' pattern="[a-z0-9\\-]{2,60}"',dica:'Só o final do link. Exemplo: gianfranco'})+
  campo('foto','Imagem',{todo:1,dica:'Link de uma imagem. Pode deixar vazio'})+campo('proximo','Próximo passo')+campo('proximo_em','Quando',{t:'date'})+campo('valor','Valor',{todo:1})+campo('notas','Anotações',{todo:1,area:1})+
  '</div><p class="erro" role="alert"></p><div class="acoes"><button class="botao cheio">Salvar</button><button type="button" class="botao" '+(c?'data-volta':'data-fecha')+'>Cancelar</button></div></form>';
+}
+/* "Fui eu" tira da conta e deixa na lista; "Apagar" some de tudo */
+async function mexeVisita(b){
+ const apaga=b.dataset.apaga;if(apaga&&!confirm('Apagar esta visita? Vai ficar como se ninguém tivesse aberto.'))return;
+ b.disabled=true;
+ lista=apaga?await rpc('crm3_visita_apagar',{p_visita:apaga}):await rpc('crm3_visita_minha',{p_visita:b.dataset.visita,p_minha:b.dataset.minha==='true'});
+ desenha();if(aberto)ficha();avisa(apaga?'Visita apagada':b.dataset.minha==='true'?'Certo, essa não conta':'Voltou a contar');
 }
 const abreFicha=()=>{const d=$('#ficha');if(!d.open)d.showModal();d.scrollTop=0};
 function abre(id){if(!lista.some(c=>c.id===id))return;aberto=id;editando=false;ficha();abreFicha()}
@@ -216,6 +223,7 @@ $('#novo').onclick=()=>{aberto=null;formulario();abreFicha()};
 $('#app').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.abre)abre(d.abre);
+ else if(d.visita||d.apaga){try{await mexeVisita(b)}catch(x){b.disabled=false;avisa(erro(x))}}
  else if('rola' in d)$('.contatos').scrollIntoView({behavior:'smooth'});
  else if(d.pedido){const t=feitas[d.pedido];copia(pedido(t.t,t.cs),'Copiado! Agora cola na conversa com o Claude')}
  else if(d.adia){const t=feitas[d.adia],x=new Date();x.setDate(x.getDate()+3);b.disabled=true;
@@ -233,7 +241,7 @@ $('#ficha').addEventListener('click',async e=>{
   else if(b.dataset.pedir)copia(pedido(b.dataset.pedir,[c]),'Copiado! Agora cola na conversa com o Claude');
   else if('followei' in b.dataset){b.disabled=true;await salva(c.id,{followups:Math.min(c.followups+1,5),followup_em:new Date().toISOString(),followup_adiado:null},'Follow-up marcado');ficha()}
   else if('mandei' in b.dataset){b.disabled=true;await salva(c.id,{etapa:'enviado',enviado_em:new Date().toISOString(),proximo:'',proximo_em:null},'Marcado como mandado');ficha()}
-  else if(b.dataset.visita){b.disabled=true;lista=await rpc('crm3_visita_minha',{p_visita:b.dataset.visita,p_minha:b.dataset.minha==='true'});desenha();ficha()}
+  else if(b.dataset.visita||b.dataset.apaga)await mexeVisita(b);
   else if('arquiva' in b.dataset&&confirm('Arquivar '+c.nome+'? O contato sai da tela, mas continua guardado.')){await salva(c.id,{arquivado:true},'Arquivado');d.close()}
  }catch(x){b.disabled=false;avisa(erro(x))}
 });

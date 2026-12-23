@@ -79,7 +79,8 @@ dialog[open]{animation:entra .28s cubic-bezier(.2,.8,.2,1)}@keyframes entra{from
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .placar{padding:20px;border-radius:var(--raio);background:var(--fundo)}.placar.viu{background:var(--viu-claro);color:#0e4329}.placar strong{display:block;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2;font-weight:600}.placar p{margin-top:4px}
 .visitas{list-style:none;margin:14px 0 0;padding:0}.visitas li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #25171520;font-size:.94rem}
-.visitas button{border:0;background:none;text-decoration:underline;min-height:40px;white-space:nowrap}.visitas .minha{opacity:.65}
+.visitas button{border:0;background:none;text-decoration:underline;min-height:40px;white-space:nowrap}.visitas li>span{flex:1}.visitas .minha>span{opacity:.65}.placar .dica{margin-top:12px;font-size:.9rem}
+.foi-eu{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.foi-eu span{font-weight:600;margin-right:4px}
 .dados{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}.dados dt{color:var(--fraca)}.dados dd{margin:0;overflow-wrap:anywhere}
 .notas{white-space:pre-line}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form label{display:grid;gap:5px;font-weight:500;font-size:.94rem}.form .todo{grid-column:1/-1}.form small{font-weight:400;color:var(--fraca)}
