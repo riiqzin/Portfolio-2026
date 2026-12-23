@@ -23,7 +23,7 @@ const TRACO={
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TRACO[k]+'</svg>';
 const icone=(k,x='')=>'<span class="ic ic-'+k+' '+x+'">'+svg(k)+'</span>';
 const DA_ETAPA={conversa:'respondeu',pronto:'mandou',enviado:'mandou',fechado:'fechado',nao:'nao'};
-const DA_TAREFA={followup:'followup',mandar:'mandou',responder:'respondeu'};
+const DA_TAREFA={preparar:'site',followup:'followup',mandar:'mandou',responder:'respondeu'};
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 let senha=guarda.ler(SENHA),lista=[],tipo='',aberto=null,editando=false,vistos=(()=>{try{return JSON.parse(guarda.ler(VISTO))||{}}catch{return {}}})();
 
@@ -55,6 +55,25 @@ function acessos(){
  $('#acessos').innerHTML=l.slice(0,quantos).map(({c,v,n})=>'<li class="'+(v.minha?'minha':'')+'"><button class="quem" data-abre="'+c.id+'">'+icone('viu',v.minha?'falta':'')+'<span><b>'+(v.minha?'Você abriu ':'')+esc(c.nome)+'</b><small>'+esc([quando(v.criado_em),v.aparelho&&'no '+v.aparelho,'ficou '+tempo(v.segundos),v.rolagem?'viu '+v.rolagem+'% da página':''].filter(Boolean).join(', '))+'</small></span></button><span class="selo">'+(v.minha?'Ignorado'+(PORQUE[v.motivo]?': '+PORQUE[v.motivo]:''):n+'ª visita'+(v.contato?', clicou pra falar com você':''))+'</span><span class="mexe"><button data-visita="'+v.id+'" data-minha="'+!v.minha+'">'+(v.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+v.id+'" aria-label="Apagar o acesso de '+esc(quando(v.criado_em))+'">Apagar</button></span></li>').join('')||'<li class="nada">'+(quem==='eu'?'Você ainda não abriu nenhum protótipo.':quem?'Nenhum cliente abriu ainda.':'Ninguém abriu ainda.')+'</li>';
  $('#maisAcessos').hidden=l.length<=quantos;
 }
+/* Leads que os cacadores do GitHub mandam sozinhos. So viram contato quando ele quer. */
+let leads=[],leadsNaTela='';
+const novosLeads=()=>leads.filter(l=>l.estado==='novo');
+function desenhaLeads(){
+ const chave=JSON.stringify(leads)+iso(new Date());if(chave===leadsNaTela)return;leadsNaTela=chave;
+ const nao=leads.filter(l=>l.estado==='nao'),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
+ $('#leads').innerHTML='<div class="grade-leads">'+novosLeads().map(l=>'<article class="lead"><p class="tipo">'+svg(l.tipo)+esc([l.descricao,l.cidade].filter(Boolean).join(', '))+'</p><h3>'+esc(l.nome)+'</h3><p class="sub">Chegou '+esc(quando(l.criado_em))+(l.nota?', '+(l.tipo==='thumb'?'potencial ':'nota ')+esc(l.nota):'')+'</p>'+p('O problema:',l.problema)+p('A ideia:',l.ideia)+'<p>'+(l.email||l.telefone?esc([l.email,l.telefone].filter(Boolean).join(', ')):'Sem e-mail público'+(l.outros?'. Tem outros links nos detalhes':''))+'</p><details><summary>Texto e detalhes</summary><div>'+p('Por que é bom:',l.motivo)+(l.outros?'<p class="outros">'+l.outros.split(/\s+/).map(u=>url(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u.replace(/^https?:\/\/(www\.)?/,''))+'</a>':esc(u)).join('<br>')+'</p>':'')+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'</div></details><div class="acoes"><button class="botao cheio" data-lead="'+l.id+'" data-estado="quero">Quero esse</button><button class="botao" data-lead="'+l.id+'" data-estado="nao">Não quero</button>'+(url(l.link)?'<a class="botao" href="'+esc(l.link)+'" target="_blank" rel="noopener noreferrer">'+(l.tipo==='thumb'?'Ver canal':'Ver site')+'</a>':'')+'</div></article>').join('')+'</div>';
+ if(!novosLeads().length)$('#leads').innerHTML='<p class="sub">Nenhum lead esperando você. Quando os caçadores acharem algum, ele aparece aqui sozinho.</p>';
+ $('#recusados').hidden=!nao.length;
+ $('#listaRecusados').innerHTML=nao.map(l=>'<li><span>'+esc(l.nome)+'</span><button data-lead="'+l.id+'" data-estado="novo">Trazer de volta</button></li>').join('');
+}
+async function decideLead(b){
+ const {lead,estado}=b.dataset;b.disabled=true;
+ const r=await rpc('crm3_lead_decidir',{p_lead:lead,p_estado:estado});leads=r.leads;lista=r.lista;desenha();
+ avisa(estado==='quero'?'Boa! Agora está em "Pra mandar"':estado==='nao'?'Tudo bem, saiu da lista':'Voltou para os leads novos');
+ if(estado==='quero'&&r.cliente)abre(r.cliente);
+}
+/* site escolhido que ainda nao tem prototipo */
+const semIdeia=c=>c.etapa==='pronto'&&c.tipo==='site'&&!c.prototipo&&!c.enviado_em;
 /* continua como novidade ate ele abrir a ficha, por no maximo 7 dias */
 const nova=c=>dele(c).some(v=>Date.parse(v.criado_em)>Math.max(vistos[c.id]||0,Date.now()-7*864e5));
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -69,7 +88,7 @@ const cor=c=>CORES[[...c.nome].reduce((a,x)=>a+x.charCodeAt(0),0)%CORES.length];
 function sinal(c){
  const v=dele(c),fu=c.followup;
  if(c.etapa==='conversa')return 'Respondeu '+(c.respondeu_em?quando(c.respondeu_em,false):'');
- if(c.etapa==='pronto')return c.proximo_em&&c.proximo_em>hoje()?'Mandar em '+dataCurta(c.proximo_em):'Pronto pra mandar';
+ if(c.etapa==='pronto')return c.proximo_em&&c.proximo_em>hoje()?'Mandar em '+dataCurta(c.proximo_em):semIdeia(c)?'Falta preparar a ideia':'Pronto pra mandar';
  if(c.etapa!=='enviado')return c.valor||'';
  if(v.length)return 'Abriu '+(v.length>1?v.length+' vezes, última ':'')+quando(v[0].criado_em);
  return fu?(fu<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(fu)):c.followups>=2?'Já mandou 2 follow-ups. Melhor deixar quieto':'';
@@ -82,8 +101,9 @@ function passos(c){
 /* Texto pronto pra colar na conversa com o Claude */
 function pedido(tipoP,cs){
  const linha=c=>'- '+c.nome+(c.contato?' ('+c.contato+')':'')+(c.email?', '+c.email:'')+(c.instagram?', Instagram @'+c.instagram:'')+(c.enviado_em?'. Mandei em '+new Date(c.enviado_em).toLocaleDateString('pt-BR')+(c.assunto?', assunto "'+c.assunto+'"':''):'')+(c.followups?', já teve '+plural(c.followups,'follow-up','follow-ups'):'')+(c.prototipo?'. Protótipo: '+SITE+c.prototipo+(c.etapa==='pronto'?'':', '+(dele(c).length?'abriram '+plural(dele(c).length,'vez','vezes'):'ainda não abriram')):'')+'.';
- const oque={followup:'Quero mandar um follow-up pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',mandar:'Quero mandar a primeira mensagem pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',responder:'Me ajuda a responder '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:'}[tipoP];
+ const oque={followup:'Quero mandar um follow-up pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',preparar:'Escolhi '+(cs.length===1?'este lead':'estes leads')+' no meu CRM e quero preparar a ideia:',mandar:'Quero mandar a primeira mensagem pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',responder:'Me ajuda a responder '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:'}[tipoP];
  const faz={followup:['Confere no Gmail se ninguém respondeu nem deu erro de entrega.','Escreve um follow-up curto pra cada um, na língua da conversa, simples e simpático, diferente um do outro. Sem cara de IA nem de vendedor, e sem dizer que eu sei quem abriu o site.','Me mostra os textos e espera o meu ok. Não manda nada antes.','Com o meu ok, responde na mesma conversa do Gmail e confere se foi.','Atualiza o CRM: soma 1 em followups e grava followup_em.'],
+  preparar:['Lê as anotações do contato no CRM: lá estão o problema, a ideia e um rascunho.','Abre o site atual e confere se o problema existe mesmo.','Faz o protótipo e me mostra antes de publicar.','Com o meu ok, publica com rastreamento, escreve a mensagem e coloca o protótipo no CRM.'],
   mandar:['Vê qual é o melhor caminho: e-mail ou Instagram.','Escreve a mensagem, simples e simpática, sem cara de IA nem de vendedor, com o link do protótipo certo.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Com o meu ok, manda por e-mail e confere se o link saiu inteiro. Se for Instagram, me passa o texto pra eu colar.','Atualiza o CRM: etapa enviado, com data e assunto.'],
   responder:['Lê a conversa inteira no Gmail e me conta em português o que disseram.','Escreve uma resposta simples e simpática, na língua deles.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Depois atualiza o CRM.']}[tipoP];
  return oque+'\n'+cs.map(linha).join('\n')+'\n\nAntes de escrever, lê o núcleo de copy (nucleo-copy/LEIA.md, no repositório cacador-negocios-italia) e segue o processo de lá.\n\nFaz assim:\n'+faz.map((f,i)=>(i+1)+'. '+f).join('\n')+'\n\n(CRM: tabela crm3_clientes no Supabase, projeto PORTFOLIO 2026 LINKS. Instruções no CLAUDE.md do repositório portfolio-2026.)';
@@ -96,7 +116,8 @@ function tarefas(){
   const g=fu.filter(c=>c.tipo===tp);if(!g.length)continue;const ab=g.filter(c=>dele(c).length);
   l.push({t:'followup',cs:g,h:'Já dá pra mandar follow-up',p:(g.length===1?g[0].nome:plural(g.length,um,vs)+': '+g.map(c=>c.nome).join(', '))+'. Ninguém respondeu ainda'+(ab.length?', mas abriram o site de '+nomes(ab):'')+'.'});
  }
- const m=lista.filter(c=>c.etapa==='pronto'&&(!c.proximo_em||c.proximo_em<=h));
+ const pr=lista.filter(c=>c.etapa==='pronto'&&(!c.proximo_em||c.proximo_em<=h)),m=pr.filter(c=>!semIdeia(c)),si=pr.filter(semIdeia);
+ if(si.length)l.push({t:'preparar',cs:si,h:'Preparar a ideia: '+nomes(si),p:'Você escolheu. Falta o protótipo e o texto.'});
  if(m.length)l.push({t:'mandar',cs:m,h:'Pronto pra mandar: '+nomes(m),p:'A primeira mensagem ainda não foi.'});
  return l;
 }
@@ -126,10 +147,10 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.d
 
 let feitas=[];
 function desenha(){
- acessos();
+ acessos();desenhaLeads();
  feitas=tarefas();const prox=proximos(),novos=lista.filter(nova).sort((a,b)=>Date.parse(dele(b)[0].criado_em)-Date.parse(dele(a)[0].criado_em));
  const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
- const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
+ const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',novosLeads().length&&plural(novosLeads().length,'lead novo','leads novos'),conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
  if(n){const v=dele(n)[0];
   $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><div class="foi-eu"><span>Foi você que abriu?</span><button class="botao" data-visita="'+v.id+'" data-minha="true">Fui eu, não contar</button><button class="botao" data-apaga="'+v.id+'">Apagar visita</button></div><p>'+esc(geral)+'.</p>';
  }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length?'':' Você não precisa fazer nada hoje.')+'</p>';
@@ -158,7 +179,7 @@ function ficha(){
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
- (c.etapa==='fechado'||c.etapa==='nao'?'':'<section class="tarefa"><h3>'+esc(c.etapa==='pronto'||c.etapa==='conversa'?sinal(c):c.followup?(c.followup<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(c.followup)):'Sem mais follow-up por agora')+'</h3><p>'+(c.followups?'Você já mandou '+plural(c.followups,'follow-up','follow-ups')+'. ':'')+'Copia o pedido e cola na conversa com o Claude.</p><div class="acoes"><button class="botao cheio" data-pedir="'+(c.etapa==='pronto'?'mandar':c.etapa==='conversa'?'responder':'followup')+'">Copiar pedido pro Claude</button></div></section>')+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
+ (c.etapa==='fechado'||c.etapa==='nao'?'':'<section class="tarefa"><h3>'+esc(c.etapa==='pronto'||c.etapa==='conversa'?sinal(c):c.followup?(c.followup<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(c.followup)):'Sem mais follow-up por agora')+'</h3><p>'+(c.followups?'Você já mandou '+plural(c.followups,'follow-up','follow-ups')+'. ':'')+'Copia o pedido e cola na conversa com o Claude.</p><div class="acoes"><button class="botao cheio" data-pedir="'+(semIdeia(c)?'preparar':c.etapa==='pronto'?'mandar':c.etapa==='conversa'?'responder':'followup')+'">Copiar pedido pro Claude</button></div></section>')+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
  '<dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  (c.notas?'<section><h3>Anotações</h3><p class="notas">'+esc(c.notas)+'</p></section>':'')+
  '<details><summary>Mexer à mão</summary><div>'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+
@@ -211,7 +232,7 @@ $('#ligar').onclick=async e=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!senha)return;atualiza().then(()=>{if(e.data&&e.data.abre)abre(e.data.abre)}).catch(()=>{})});
 
 async function atualiza(){
- lista=await rpc('crm3_lista');
+ const [a,b]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads)]);lista=a;leads=b;
  guarda.por(MEU,'1');
  $('#estado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select')))ficha();
@@ -225,7 +246,7 @@ $('#entrada').addEventListener('submit',async e=>{
  try{await entra();guarda.tirar(SENHA);guarda.por(SENHA,senha,!$('#lembrar').checked);$('#senha').value=''}
  catch(x){senha='';$('#erroEntrada').textContent=erro(x)}finally{b.disabled=false}
 });
-$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos'])$('#'+i).replaceChildren();mostraEntrada()};
+$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];leads=[];leadsNaTela='';$('#recusados').hidden=true;$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos','leads','listaRecusados'])$('#'+i).replaceChildren();mostraEntrada()};
 $('#busca').addEventListener('input',desenha);
 $('#quem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quem=b.dataset.quem;quantos=6;for(const x of $('#quem').children)x.setAttribute('aria-pressed',x===b);acessos()});
 $('#maisAcessos').onclick=()=>{quantos+=20;acessos()};
@@ -235,10 +256,11 @@ $('#app').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.abre)abre(d.abre);
  else if(d.visita||d.apaga){try{await mexeVisita(b)}catch(x){b.disabled=false;avisa(erro(x))}}
+ else if(d.lead){try{await decideLead(b)}catch(x){b.disabled=false;avisa(erro(x))}}
  else if('rola' in d)$('.contatos').scrollIntoView({behavior:'smooth'});
  else if(d.pedido){const t=feitas[d.pedido];copia(pedido(t.t,t.cs),'Copiado! Agora cola na conversa com o Claude')}
  else if(d.adia){const t=feitas[d.adia],x=new Date();x.setDate(x.getDate()+3);b.disabled=true;
-  try{for(const c of t.cs)lista=await rpc('crm3_salvar',{p_id:c.id,p_dados:t.t==='mandar'?{proximo_em:iso(x)}:{followup_adiado:iso(x)}});desenha();avisa('Tudo bem, lembro de novo em uns 3 dias')}catch(y){desenha();avisa(erro(y))}}
+  try{for(const c of t.cs)lista=await rpc('crm3_salvar',{p_id:c.id,p_dados:t.t==='mandar'||t.t==='preparar'?{proximo_em:iso(x)}:{followup_adiado:iso(x)}});desenha();avisa('Tudo bem, lembro de novo em uns 3 dias')}catch(y){desenha();avisa(erro(y))}}
 });
 $('#ficha').addEventListener('close',()=>{if(aberto){vistos[aberto]=Date.now();guarda.por(VISTO,JSON.stringify(vistos))}aberto=null;editando=false;desenha()});
 $('#ficha').addEventListener('click',async e=>{
