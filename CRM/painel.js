@@ -47,6 +47,14 @@ function quando(v,hora=true){
 const dataCurta=v=>{const [a,m,d]=v.split('-');return new Date(a,m-1,d).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})};
 const tempo=s=>s<60?s+' s':Math.round(s/60)+' min';
 const dele=c=>c.visitas.filter(v=>!v.minha);
+/* visitas do Ricky ficam no historico, mas nao entram em nenhuma conta */
+const PORQUE={navegador:'seu navegador',internet:'sua internet',mao:'você marcou'};
+let quem='',quantos=6;
+function acessos(){
+ const l=lista.flatMap(c=>{const d=dele(c);return c.visitas.map(v=>({c,v,n:v.minha?0:d.length-d.indexOf(v)}))}).filter(x=>!quem||(quem==='eu')===x.v.minha).sort((a,b)=>Date.parse(b.v.criado_em)-Date.parse(a.v.criado_em));
+ $('#acessos').innerHTML=l.slice(0,quantos).map(({c,v,n})=>'<li class="'+(v.minha?'minha':'')+'"><button class="quem" data-abre="'+c.id+'">'+icone('viu',v.minha?'falta':'')+'<span><b>'+(v.minha?'Você abriu ':'')+esc(c.nome)+'</b><small>'+esc([quando(v.criado_em),v.aparelho&&'no '+v.aparelho,'ficou '+tempo(v.segundos),v.rolagem?'viu '+v.rolagem+'% da página':''].filter(Boolean).join(', '))+'</small></span></button><span class="selo">'+(v.minha?'Ignorado'+(PORQUE[v.motivo]?': '+PORQUE[v.motivo]:''):n+'ª visita'+(v.contato?', clicou pra falar com você':''))+'</span><span class="mexe"><button data-visita="'+v.id+'" data-minha="'+!v.minha+'">'+(v.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+v.id+'" aria-label="Apagar o acesso de '+esc(quando(v.criado_em))+'">Apagar</button></span></li>').join('')||'<li class="nada">'+(quem==='eu'?'Você ainda não abriu nenhum protótipo.':quem?'Nenhum cliente abriu ainda.':'Ninguém abriu ainda.')+'</li>';
+ $('#maisAcessos').hidden=l.length<=quantos;
+}
 /* continua como novidade ate ele abrir a ficha, por no maximo 7 dias */
 const nova=c=>dele(c).some(v=>Date.parse(v.criado_em)>Math.max(vistos[c.id]||0,Date.now()-7*864e5));
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -118,6 +126,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.d
 
 let feitas=[];
 function desenha(){
+ acessos();
  feitas=tarefas();const prox=proximos(),novos=lista.filter(nova).sort((a,b)=>Date.parse(dele(b)[0].criado_em)-Date.parse(dele(a)[0].criado_em));
  const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
  const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
@@ -145,7 +154,7 @@ function ficha(){
  if(wa)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp</a>');
  if(ig)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://ig.me/m/'+encodeURIComponent(ig)+'">Instagram</a>');
  if(url(c.email_link))bts.push('<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>');
- const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+x.id+'" aria-label="Apagar a visita de '+esc(quando(x.criado_em))+'">Apagar</button></li>').join('')+'</ul><p class="dica">O site não mostra o nome de quem abriu. Compare o horário e o aparelho com os seus.</p>':'')+'</section>';
+ const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você, ignorado)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+x.id+'" aria-label="Apagar a visita de '+esc(quando(x.criado_em))+'">Apagar</button></li>').join('')+'</ul><p class="dica">O site não mostra o nome de quem abriu. Compare o horário e o aparelho com os seus.</p>':'')+'</section>';
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
@@ -216,9 +225,11 @@ $('#entrada').addEventListener('submit',async e=>{
  try{await entra();guarda.tirar(SENHA);guarda.por(SENHA,senha,!$('#lembrar').checked);$('#senha').value=''}
  catch(x){senha='';$('#erroEntrada').textContent=erro(x)}finally{b.disabled=false}
 });
-$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois'])$('#'+i).replaceChildren();mostraEntrada()};
+$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos'])$('#'+i).replaceChildren();mostraEntrada()};
 $('#busca').addEventListener('input',desenha);
-$('.filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.tipo;for(const x of $('.filtros').children)x.setAttribute('aria-pressed',x===b);desenha()});
+$('#quem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quem=b.dataset.quem;quantos=6;for(const x of $('#quem').children)x.setAttribute('aria-pressed',x===b);acessos()});
+$('#maisAcessos').onclick=()=>{quantos+=20;acessos()};
+$('.contatos .filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.tipo;for(const x of $('.contatos .filtros').children)x.setAttribute('aria-pressed',x===b);desenha()});
 $('#novo').onclick=()=>{aberto=null;formulario();abreFicha()};
 $('#app').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
