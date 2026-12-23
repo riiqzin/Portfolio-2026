@@ -24,3 +24,6 @@ Quando ele colar o pedido: conferir respostas no Gmail, mostrar os textos, **esp
 
 ## Avisos no aparelho
 Visita nova ou resposta dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. O lembrete do dia sai às 8h37 UTC pelo `pg_cron`.
+
+## Escrever para clientes
+Antes de qualquer mensagem (primeira, follow-up ou resposta), ler `nucleo-copy/LEIA.md` no repositório privado `riiqzin/cacador-negocios-italia` e seguir o processo. Sem acesso a ele, pedir ao Ricky para adicionar o repositório à conversa.
