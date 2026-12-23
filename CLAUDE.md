@@ -18,7 +18,7 @@ Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabela
 Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, entram no "Histórico de acessos" como "você" e não contam, assim como visitas da mesma internet usada no CRM nos últimos 3 dias (`motivo`: navegador, internet ou mao). No CRM, "Fui eu" tira a visita da conta (`minha`) e "Apagar" some com ela de tudo (`apagada`; a linha continua no banco e dá para voltar).
 
 ## Leads novos
-Os caçadores (`riiqzin/cacador-de-leads` e `riiqzin/cacador-negocios-italia`, no GitHub Actions) mandam cada lead para a função `crm3-leads` do Supabase, que confere o token OIDC do GitHub (sem senha guardada) e grava em `crm3_leads`. Na tela, "Quero esse" cria o contato na etapa `pronto`, com o problema e o rascunho nas anotações; "Não quero" tira da lista (dá para trazer de volta por 30 dias).
+Os caçadores (`riiqzin/cacador-de-leads` e `riiqzin/cacador-negocios-italia`, no GitHub Actions) mandam cada lead para a função `crm3-leads` do Supabase, que confere o token OIDC do GitHub (sem senha guardada) e grava em `crm3_leads`, com as capas do canal ou a foto da tela do site (bucket público `crm3-leads`) e os `sinais`, que viram ícones pela tabela `PROBLEMA` do `painel.js`. Na tela, "Quero esse" cria o contato na etapa `pronto`, com o problema e o rascunho nas anotações; "Não quero" tira da lista (dá para trazer de volta por 30 dias).
 
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
