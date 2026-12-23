@@ -5,11 +5,25 @@ const API='https://crjnawbtlwtruwwzbkzk.supabase.co/rest/v1/rpc/',CHAVE='sb_publ
 const SENHA='ricky_crm_dashboard_key',MEU='ricky_meu_aparelho',VISTO='ricky_crm_vistos';
 const SITE='https://portfolio-ricky-mangini.vercel.app/';
 const ETAPAS=[['conversa','Conversando'],['pronto','Pra mandar'],['enviado','Esperando resposta'],['fechado','Fechou'],['nao','Não rolou']];
-const CORES=['#f0b7a4','#a9cfe4','#e6cb7b','#b9cfa4','#d6b8d8','#eba98a'];
+const CORES=['#ddd0bf','#d3c5b3','#e2d8ca'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const guarda={ler(k){try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch{return ''}},por(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,v)}catch{}},tirar(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
-const OLHO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+/* Um simbolo e uma cor por assunto, iguais na tela toda. Cheio = ja aconteceu; so contorno = ainda vai acontecer. */
+const TRACO={
+ mandou:'<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4Z"/>',
+ viu:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ respondeu:'<path d="M20.5 11.5a8 8 0 0 1-8.5 8 9.5 9.5 0 0 1-3.6-.7L3.5 20.500l1.6-4.300A7.700 7.700 0 0 1 3.500 11.500a8.300 8.300 0 0 1 8.500-8 8.300 8.300 0 0 1 8.500 8Z"/><path d="M8.500 11.500h.01M12 11.500h.01M15.500 11.500h.01"/>',
+ followup:'<path d="M20 11.500a8 8 0 1 0-2.300 6"/><path d="M20.500 5.500v6h-6"/>',
+ fechado:'<path d="m4.500 12.500 5 5 10-11"/>',
+ nao:'<path d="M6 6l12 12M18 6 6 18"/>',
+ calma:'<path d="M4 9h13v5a5.500 5.500 0 0 1-5.500 5.500h-2A5.500 5.500 0 0 1 4 14Z"/><path d="M17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M8 3v2.500M12.500 3v2.500"/>',
+ site:'<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M3 9.500h18M6.500 7h.01"/>',
+ thumb:'<rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="m10.300 9.300 4.600 2.700-4.600 2.700Z"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TRACO[k]+'</svg>';
+const icone=(k,x='')=>'<span class="ic ic-'+k+' '+x+'">'+svg(k)+'</span>';
+const DA_ETAPA={conversa:'respondeu',pronto:'mandou',enviado:'mandou',fechado:'fechado',nao:'nao'};
+const DA_TAREFA={followup:'followup',mandar:'mandou',responder:'respondeu'};
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 let senha=guarda.ler(SENHA),lista=[],tipo='',aberto=null,editando=false,vistos=(()=>{try{return JSON.parse(guarda.ler(VISTO))||{}}catch{return {}}})();
 
@@ -54,8 +68,8 @@ function sinal(c){
 }
 function passos(c){
  const foi=c.etapa!=='pronto',resp=!!c.respondeu_em||c.etapa==='conversa'||c.etapa==='fechado';
- const l=[['Mandei',foi]];if(c.prototipo)l.push(['Abriu',dele(c).length>0,1]);l.push(['Respondeu',resp],['Fechou',c.etapa==='fechado']);
- return '<ul class="passos">'+l.map(([n,ok,o])=>'<li class="'+(ok?'ok'+(o?' olho':''):'')+'">'+n+(ok?'':'<span hidden> ainda não</span>')+'</li>').join('')+'</ul>';
+ const l=[['mandou','Mandei',foi]];if(c.prototipo)l.push(['viu','Abriu',dele(c).length>0]);l.push(['respondeu','Respondeu',resp],['fechado','Fechou',c.etapa==='fechado']);
+ return '<ul class="passos">'+l.map(([k,n,ok])=>'<li class="'+(ok?'ok':'')+'">'+icone(k,ok?'':'falta')+n+(ok?'':'<span hidden> ainda não</span>')+'</li>').join('')+'</ul>';
 }
 /* Texto pronto pra colar na conversa com o Claude */
 function pedido(tipoP,cs){
@@ -82,7 +96,7 @@ function proximos(){
  const h=hoje(),m={};
  const poe=(d,k,c)=>{if(d>h)((m[d]??={})[k]??=[]).push(c)};
  for(const c of lista){if(c.followup)poe(c.followup,c.tipo==='thumb'?'thumb':'site',c);if(c.etapa==='pronto'&&c.proximo_em)poe(c.proximo_em,'mandar',c)}
- return Object.keys(m).sort().flatMap(d=>Object.entries(m[d]).map(([k,cs])=>({d,txt:k==='mandar'?'Mandar pra '+nomes(cs):'Follow-up: '+nomes(cs)+(cs.length>2?(k==='thumb'?' canais':' negócios'):'')})));
+ return Object.keys(m).sort().flatMap(d=>Object.entries(m[d]).map(([k,cs])=>({d,k:k==='mandar'?'mandou':'followup',txt:k==='mandar'?'Mandar pra '+nomes(cs):'Follow-up: '+nomes(cs)+(cs.length>2?(k==='thumb'?' canais':' negócios'):'')})));
 }
 function acontecimentos(){
  const g={};
@@ -97,7 +111,7 @@ function acontecimentos(){
 }
 function capa(c){
  const f=foto(c.foto);
- return '<div class="capa '+(c.tipo==='thumb'?'canal':'')+'" style="--cor:'+cor(c)+'">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(c.nome[0])+'">':'<span class="letra">'+esc(c.nome[0])+'</span>')+(nova(c)?'<span class="novo-selo">Abriu o site</span>':'')+'</div>';
+ return '<div class="capa '+(c.tipo==='thumb'?'canal':'')+'" style="--cor:'+cor(c)+'">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(c.nome[0])+'">':'<span class="letra">'+esc(c.nome[0])+'</span>')+(nova(c)?'<span class="novo-selo">'+svg('viu')+'Abriu o site</span>':'')+'</div>';
 }
 /* foto que não carrega vira a inicial do nome */
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.letra){const s=document.createElement('span');s.className='letra';s.textContent=i.dataset.letra;i.replaceWith(s)}},true);
@@ -108,16 +122,16 @@ function desenha(){
  const conta=e=>lista.filter(c=>c.etapa===e).length,n=novos[0];
  const geral=[conta('conversa')&&plural(conta('conversa'),'conversa aberta','conversas abertas'),conta('enviado')&&conta('enviado')+' esperando resposta',conta('pronto')&&conta('pronto')+' pra mandar',conta('fechado')&&plural(conta('fechado'),'fechado','fechados')].filter(Boolean).join(', ');
  if(n){const v=dele(n)[0];
-  $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span><small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><p>'+esc(geral)+'.</p>';
+  $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><p>'+esc(geral)+'.</p>';
  }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length?'':' Você não precisa fazer nada hoje.')+'</p>';
- $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa"><h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma"><h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
- $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
- $('#depois').innerHTML=prox.slice(0,6).map(x=>'<li><b>'+esc(x.txt)+'</b><small>'+esc(diaSemana(x.d))+'</small></li>').join('')||'<li><small>Nada marcado.</small></li>';
+ $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa">'+icone(DA_TAREFA[t.t],'grande')+'<h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma">'+icone('calma','grande')+'<h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
+ $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+icone(x.v)+'<span>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></span></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
+ $('#depois').innerHTML=prox.slice(0,6).map(x=>'<li>'+icone(x.k,'falta')+'<span><b>'+esc(x.txt)+'</b><small>'+esc(diaSemana(x.d))+'</small></span></li>').join('')||'<li><small>Nada marcado.</small></li>';
  const q=$('#busca').value.trim().toLowerCase(),itens=lista.filter(c=>(!tipo||c.tipo===tipo)&&(!q||[c.nome,c.descricao,c.cidade,c.contato,c.email].join(' ').toLowerCase().includes(q)));
  $('#grupos').innerHTML=ETAPAS.map(([id,nome])=>{
   const g=itens.filter(c=>c.etapa===id).sort((a,b)=>dele(b).length-dele(a).length||(b.prototipo?1:0)-(a.prototipo?1:0)||Date.parse(b.enviado_em||b.criado_em)-Date.parse(a.enviado_em||a.criado_em));
   if(!g.length)return '';
-  return '<section class="grupo"><h2>'+nome+'<span>'+g.length+'</span></h2><div class="grade">'+g.map(c=>'<button class="cartao" data-abre="'+c.id+'">'+capa(c)+'<div class="miolo"><h3>'+esc(c.nome)+'</h3><p>'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+passos(c)+'<div class="sinal '+(dele(c).length?'viu':'nao')+'">'+(dele(c).length?OLHO:'')+'<span>'+esc(sinal(c))+'</span></div></div></button>').join('')+'</div></section>';
+  return '<section class="grupo"><h2>'+icone(DA_ETAPA[id],id==='pronto'?'falta':'')+nome+'<span>'+g.length+'</span></h2><div class="grade">'+g.map(c=>'<button class="cartao" data-abre="'+c.id+'">'+capa(c)+'<div class="miolo"><h3>'+esc(c.nome)+'</h3><p class="tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+passos(c)+'<div class="sinal '+(dele(c).length&&c.etapa==='enviado'?'viu':'nao')+'">'+esc(sinal(c))+'</div></div></button>').join('')+'</div></section>';
  }).join('')||'<p class="vazio">'+(lista.length?'Nada encontrado com esse filtro.':'Nenhum contato ainda.')+'</p>';
  const total=novos.length+feitas.length;document.title=(total?'('+total+') ':'')+'Ricky CRM';
  try{total?navigator.setAppBadge?.(total):navigator.clearAppBadge?.()}catch{}
@@ -131,9 +145,9 @@ function ficha(){
  if(wa)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">WhatsApp</a>');
  if(ig)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://ig.me/m/'+encodeURIComponent(ig)+'">Instagram</a>');
  if(url(c.email_link))bts.push('<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>');
- const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'"><strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button></li>').join('')+'</ul>':'')+'</section>';
+ const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button></li>').join('')+'</ul>':'')+'</section>';
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
- $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub">'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
+ $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
  (c.etapa==='fechado'||c.etapa==='nao'?'':'<section class="tarefa"><h3>'+esc(c.etapa==='pronto'||c.etapa==='conversa'?sinal(c):c.followup?(c.followup<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(c.followup)):'Sem mais follow-up por agora')+'</h3><p>'+(c.followups?'Você já mandou '+plural(c.followups,'follow-up','follow-ups')+'. ':'')+'Copia o pedido e cola na conversa com o Claude.</p><div class="acoes"><button class="botao cheio" data-pedir="'+(c.etapa==='pronto'?'mandar':c.etapa==='conversa'?'responder':'followup')+'">Copiar pedido pro Claude</button></div></section>')+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
  '<dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
