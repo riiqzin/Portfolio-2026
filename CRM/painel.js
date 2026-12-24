@@ -461,7 +461,7 @@ function cartaoTexto(c){
 function conversa(c){
  const ms=c.mensagens||[];
  return (ms.length?'<section><h3>Conversa</h3><ol class="conversa">'+[...ms].reverse().map((m,i)=>{const longo=m.texto.length>420&&i<ms.length-1;return '<li class="'+m.lado+(m.auto?' auto':'')+'"><small>'+(m.lado==='meu'?'Você':m.lado==='erro'?'O e-mail voltou':m.auto?'Resposta automática':esc(c.nome))+', '+esc(quando(m.quando))+(m.canal==='whatsapp'?', no WhatsApp':m.canal==='instagram'?', no Instagram':'')+'</small>'+(longo?'<details><summary>'+esc(m.texto.slice(0,160))+'…</summary><p>'+(m.lado==='meu'?comLinks(m.texto):esc(m.texto))+'</p></details>':'<p>'+(m.lado==='meu'?comLinks(m.texto):esc(m.texto))+'</p>')+'</li>'}).join('')+'</ol></section>':'')+
-  (c.etapa==='pronto'&&!c.enviado_em?'':'<details class="zap"><summary>Respondeu no WhatsApp ou Instagram?</summary><div><textarea id="zap" maxlength="8000" aria-label="Mensagem que chegou" placeholder="Cola aqui o que a pessoa escreveu"></textarea><button class="botao" data-colazap>Marcar que respondeu</button><p class="sub">Com a mensagem colada, eu já preparo uma sugestão. Sem ela, só marco.</p></div></details>');
+  (c.etapa==='pronto'&&!c.enviado_em&&!c.de_novo_em?'':'<details class="zap"><summary>Respondeu no WhatsApp ou Instagram?</summary><div><textarea id="zap" maxlength="8000" aria-label="Mensagem que chegou" placeholder="Cola aqui o que a pessoa escreveu"></textarea><button class="botao" data-colazap>Marcar que respondeu</button><p class="sub">Com a mensagem colada, eu já preparo uma sugestão. Sem ela, só marco.</p></div></details>');
 }
 let depressa;
 function apressa(){clearTimeout(depressa);if(lista.some(c=>c.texto&&['pedido','escrevendo','aprovado','saindo'].includes(c.texto.estado)))depressa=setTimeout(()=>{if(senha&&document.visibilityState==='visible')atualiza().catch(()=>{})},20000)}
@@ -508,6 +508,11 @@ function atalhos(c){
  return '<nav class="atalhos" aria-label="Falar com '+esc(c.nome)+'">'+l.join('')+'</nav>'+colar;
 }
 /* Escolhido e ainda sem texto: ele decide o canal e se faz prototipo ou nao */
+/* Recomecou do zero: lembra o que ja foi, para nao parecer contato novo */
+function deNovo(c){
+ const m=c.de_novo_em&&!c.enviado_em&&(c.mensagens||[]).find(x=>x.lado==='meu'&&x.quando<=c.de_novo_em);
+ return m?'<p class="recado"><b>Mandar de novo.</b> O e-mail de '+esc(dataCurta(iso(new Date(m.quando))))+' ficou sem resposta e pode ter caído no spam.'+(canaisDe(c).some(k=>k!=='email')?' Melhor ir por outro canal agora.':' Procura o WhatsApp ou o Instagram aqui em cima.')+'</p>':'';
+}
 function decideComo(c){
  const cs=canaisDe(c),k=cs.includes(canalDe.get(c.id))?canalDe.get(c.id):cs[0];
  return '<section class="como"><h3>'+(c.prototipo?'Protótipo pronto. Falta a mensagem':'Como você quer chamar?')+'</h3>'+(k?
@@ -534,7 +539,7 @@ function ficha(){
  const wa=c.whatsapp.replace(/\D/g,''),ig=c.instagram.replace(/^@/,'');
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['WhatsApp',wa&&'+'+wa],['Instagram',ig&&'@'+ig],['Link',c.link],['Abre',c.abre],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button><div class="ficha-corpo"><header class="quem-ct"><div class="mini">'+capa(c)+'</div><div><h2>'+esc(c.nome)+'</h2><p class="tipo">'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+(sinal(c)?'<p class="estado">'+esc(sinal(c))+'</p>':'')+'</div></header>'+
- atalhos(c)+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+visitasDe(c)+sobre(c)+
+ atalhos(c)+deNovo(c)+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+visitasDe(c)+sobre(c)+
  '<details class="bloco"><summary>Dados e ajustes</summary><div class="ajustes"><dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  '<label><b>Etapa</b><select data-etapa>'+ETAPAS.map(([i,n])=>'<option value="'+i+'"'+(i===c.etapa?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<div class="acoes">'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+(c.prototipo?'<button class="botao" data-copia="'+SITE+esc(c.prototipo)+'">Copiar link do protótipo</button>':'')+(url(c.email_link)?'<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>':'')+'<button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';previa();
