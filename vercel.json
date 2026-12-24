@@ -1,8 +1,0 @@
-{
-  "crons": [
-    {
-      "path": "/api/gmail-cron",
-      "schedule": "0 12 * * *"
-    }
-  ]
-}

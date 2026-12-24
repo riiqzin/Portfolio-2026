@@ -1,6 +1,6 @@
 # CRM do Ricky (`/CRM/`)
 
-Tela simples: contatos por etapa e quem abriu o protótipo. Arquivos: `CRM/index.html`, `painel.css`, `painel.js`. O CRM anterior está em `CRM/antigo.html`.
+Tela simples: contatos por etapa e quem abriu o protótipo. Arquivos: `CRM/index.html`, `painel.css`, `painel.js`. O CRM anterior (`CRM/antigo.html` e `api/gmail*`, `api/outreach.js`, `api/radar*`) está aposentado: sem link e sem tarefa automática. Não religar.
 
 Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabelas `crm3_clientes` e `crm3_visitas`. Nunca colocar dados de contatos neste repositório: tudo aqui é servido pelo site.
 
@@ -30,7 +30,7 @@ O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negóci
 Quando ele colar o pedido: conferir respostas no Gmail, mostrar os textos, **esperar o ok** e só então mandar na mesma conversa. Depois gravar `{"followups":<atual+1>,"followup_em":"...","followup_adiado":null}`.
 
 ## Avisos no aparelho
-Visita nova ou resposta dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. O lembrete do dia sai às 8h37 UTC pelo `pg_cron`.
+Visita nova ou resposta dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. Não há lembrete diário (o Ricky pediu para tirar em 24/12/2026).
 
 ## Escrever para clientes
 Antes de qualquer mensagem (primeira, follow-up ou resposta), ler `nucleo-copy/LEIA.md` no repositório privado `riiqzin/cacador-negocios-italia` e seguir o processo. Sem acesso a ele, pedir ao Ricky para adicionar o repositório à conversa.
