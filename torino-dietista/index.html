@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4dacc6">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Un'idea per la nuova home di Torino Dietista, Dott.ssa Mangino Martina.">
+<meta property="og:title" content="Torino Dietista, un'idea di Ricky Mangini">
+<meta property="og:description" content="Una prima idea per la nuova home.">
+<meta property="og:image" content="https://portfolio-ricky-mangini.vercel.app/torino-dietista/capa.webp">
+<title>Torino Dietista, prototipo di Ricky Mangini</title>
+<link rel="preload" href="sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dott.webp" as="image">
+<style>
+@font-face{font-family:SC;src:url(sofia-sans-condensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:SS;src:url(sofia-sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{color-scheme:light;--blu:#4dacc6;--ink:#0b3340;--testo:#41616b;--c1:#eef7fa;--c2:#d8edf3;--c3:#bfe1eb;--arancio:#ff9d0a;--firma:0px;--testa:72px;--lato:clamp(20px,5vw,84px);--dolce:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--firma) + var(--testa));-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 SS,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:SC,sans-serif;font-weight:800;line-height:.96;letter-spacing:-.015em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;transition:background .25s,transform .35s var(--dolce)}
+.btn:hover{background:#155062}.btn:active{transform:scale(.97)}
+.lin{font-weight:650;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 0}
+
+/* testa */
+.testa{position:sticky;z-index:40;top:var(--firma);height:var(--testa);padding:0 var(--lato);display:flex;align-items:center;gap:28px;background:#fff}
+.logo{font:800 34px/1 SC,sans-serif;letter-spacing:-.02em;text-decoration:none;color:#3f4b50;white-space:nowrap}.logo i{font-style:normal;color:#2e8ba5}
+.menu{margin-left:auto;display:flex;align-items:center;gap:2px}
+.menu :is(a,button){min-height:44px;display:flex;align-items:center;padding:0 11px;border:0;border-radius:99px;background:none;font-size:16px;font-weight:550;text-decoration:none;white-space:nowrap;transition:background .2s}
+.menu :is(a,button):hover{background:var(--c2)}
+.testa .btn{min-height:46px;padding:0 20px;font-size:16px}
+.apri{flex:none;display:none;margin-left:auto;width:48px;height:48px;border:0;border-radius:50%;background:var(--c2);padding:0;place-items:center}
+.apri span{display:block;width:20px;height:2px;background:var(--ink);transition:transform .3s var(--dolce)}.apri span+span{margin-top:6px}
+.apri[aria-expanded=true] span{transform:translateY(4px) rotate(45deg)}.apri[aria-expanded=true] span+span{transform:translateY(-4px) rotate(-45deg)}
+
+/* apertura */
+.apre{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:calc(100svh - var(--testa));background:var(--blu);overflow:hidden}
+.apre .t{padding:clamp(28px,5vh,64px) clamp(20px,4vw,64px) 116px var(--lato);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,34px);align-items:flex-start}
+h1{font-size:clamp(54px,min(8.500vw,16.500vh),168px);line-height:.88;letter-spacing:-.025em;font-weight:850}
+h1 .r{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.1em}h1 .r>span{display:block;animation:sale 1.1s calc(.12s*var(--i)) var(--dolce) backwards}
+h1 .b{color:#fff}
+@keyframes sale{from{transform:translateY(110%)}}
+.apre p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;font-weight:550}
+.apre .az{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+.foto{height:calc(100svh - var(--testa));min-height:560px;aspect-ratio:676/960;max-width:44vw;overflow:hidden;animation:apri 1.3s .15s var(--dolce) backwards}
+.foto img{width:100%;height:112%;object-fit:cover;object-position:50% 0;transform:translateY(calc(var(--p,0)*-9%));animation:zoom 1.9s .15s var(--dolce) backwards}
+@keyframes apri{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes zoom{from{scale:1.18}}
+
+/* citazione */
+.cita{padding:clamp(90px,17vh,190px) var(--lato);text-align:center}
+.cita blockquote{font:700 clamp(34px,4.700vw,76px)/1.06 SC,sans-serif;letter-spacing:-.015em;max-width:21em;margin:auto;text-wrap:balance}
+.cita blockquote span{opacity:calc(.16 + .84*var(--o,1));transition:opacity .25s linear}
+.cita cite{display:block;margin-top:26px;font-style:normal;color:var(--testo)}
+
+/* le tre idee */
+.pila::after{content:"";display:block;height:75svh}.pila{position:relative;--alt:calc(100svh - var(--firma) - var(--testa))}
+.idea{position:sticky;top:calc(var(--firma) + var(--testa));height:var(--alt);min-height:480px;overflow:hidden;border-radius:44px 44px 0 0;padding:0 var(--lato)}
+.idea h2{font-size:clamp(46px,min(6.800vw,12.500vh),118px);line-height:.9;font-weight:850}
+.idea p{font-size:clamp(20px,1.9vw,29px);line-height:1.35;color:#24505e;text-wrap:pretty}
+.idea small{display:block;font:600 .34em/1.3 SS,sans-serif;letter-spacing:0;color:#24505e;margin-top:.5em}
+.due{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,90px)}
+.due .t{display:grid;gap:clamp(18px,3.500vh,36px)}.due p{max-width:23em}
+.due img{mix-blend-mode:multiply;max-height:calc(var(--alt)*.82);margin:auto;will-change:transform}
+.i1{background:var(--c1)}.i1 img{width:min(100%,680px);transform:translateY(calc((1 - var(--p,1))*18%)) rotate(calc((1 - var(--p,1))*-16deg)) scale(calc(.82 + var(--p,1)*.18))}
+.i2{background:var(--c2)}.i2 img{width:auto;transform-origin:50% 100%;transform:translateY(calc((1 - var(--p,1))*46%)) scale(calc(.72 + var(--p,1)*.28))}
+.i3{background:var(--c3)}
+.i3 .t{padding-top:clamp(32px,7.500vh,88px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:start}
+.i3 p{padding-top:.4em}
+.strada{position:absolute;left:0;right:0;bottom:max(112px,9vh);height:3px;background:var(--ink)}
+.strada img{position:absolute;bottom:-2px;left:0;width:auto;height:min(calc(var(--alt)*.47),40vw);max-width:none;transform:translateX(calc(-100% + (100vw + 6%)*var(--q,.62)))}
+
+/* arancia */
+.mangia{position:relative;height:270svh}
+.mangia .fermo{position:sticky;top:calc(var(--firma) + var(--testa));height:calc(100svh - var(--firma) - var(--testa));min-height:460px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,46px);padding:0 var(--lato);overflow:hidden}
+.pista{position:relative;height:clamp(150px,17vw,270px)}
+.lime{position:absolute;top:50%;left:calc((var(--n) + .5)*25%);width:clamp(74px,7.500vw,122px);translate:-50% -50%;transition:scale .22s,opacity .22s}
+.lime.via{scale:.2;opacity:0}
+.ara{position:absolute;top:50%;left:0;height:100%;aspect-ratio:1;translate:-50% -50%;transform:translateX(var(--x,0px));z-index:2}
+.ara img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.ara img:nth-child(1){clip-path:inset(0 46% 0 0)}.ara img:nth-child(2){clip-path:inset(0 0 49.600% 0);transform:rotate(calc(var(--m,0)*29deg))}.ara img:nth-child(3){clip-path:inset(49.600% 0 0 0);transform:rotate(calc(var(--m,0)*-31deg))}
+.verbi{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.verbi li{padding:0 clamp(8px,1.4vw,24px);text-align:center;opacity:.22;transform:translateY(16px);transition:opacity .5s,transform .7s var(--dolce)}
+.verbi li.on{opacity:1;transform:none}
+.verbi b{display:block;font:850 clamp(40px,5.200vw,88px)/1 SC,sans-serif;letter-spacing:-.02em}
+.verbi span{display:block;margin-top:12px;font-size:clamp(17px,1.35vw,21px);line-height:1.35;color:var(--testo);text-wrap:balance}
+
+/* dove */
+.dove{padding:clamp(70px,11vh,130px) var(--lato) clamp(80px,13vh,150px)}
+.dove h2,.preno h2,.resto h2{font-size:clamp(50px,6.600vw,112px)}
+.dove .su{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 60px;margin-bottom:clamp(28px,5vh,56px)}.dove .su p{color:var(--testo);max-width:24em;font-size:20px;text-wrap:balance}
+.posto{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px clamp(20px,4vw,64px);align-items:center;padding:28px 0;border-top:2px solid var(--c2)}
+.posto:last-child{border-bottom:2px solid var(--c2)}
+.giorni{display:flex;gap:5px}.giorni i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:650;font-size:16px;color:#6a858e;background:var(--c1)}.giorni .si{background:var(--blu);color:var(--ink)}
+.posto h3{font-size:clamp(27px,2.5vw,38px);line-height:1.02}.posto p{color:var(--testo);margin-top:5px}
+
+/* prenota */
+.preno{background:var(--blu);padding:clamp(70px,11vh,130px) var(--lato);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(36px,6vw,110px);align-items:start}
+.preno .sx{position:sticky;top:calc(var(--firma) + var(--testa) + 40px);display:grid;gap:26px;justify-items:start}
+.preno .sx p{font-size:20px;max-width:24em}
+.rec{display:grid;gap:4px;font-size:clamp(22px,2vw,30px);font-family:SC;font-weight:750}.rec a{padding:7px 0;text-decoration-thickness:2px;text-underline-offset:5px}
+.mod{background:#fff;border-radius:34px;padding:clamp(22px,3vw,46px);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mod label,.mod fieldset{display:grid;gap:7px;font-weight:600;font-size:16px;min-width:0}.mod .w{grid-column:1/-1}
+.mod :is(input,textarea){width:100%;min-height:54px;padding:13px 18px;border:2px solid var(--c2);border-radius:18px;background:#fff;font-size:18px;font-weight:450}.mod textarea{min-height:96px;resize:vertical}
+.mod :is(input,textarea):focus{outline:0;border-color:#2e8ba5}
+.mod fieldset{border:0;padding:0}.mod legend{padding:0;margin-bottom:7px}
+.date{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.date button{min-height:68px;padding:6px 2px;border:0;border-radius:18px;background:var(--c1);display:grid;place-content:center;justify-items:center;line-height:1.1;transition:background .2s}
+.date button small{font-size:14px;font-weight:500;color:var(--testo)}.date button b{font:750 23px/1.1 SC}.date button:hover{background:var(--c2)}
+.date [aria-pressed=true]{background:var(--ink)!important;color:#fff}.date [aria-pressed=true] small{color:#c9e4ec}
+.date button:disabled{opacity:.4;cursor:default;background:none}
+.li{min-height:27px;font-weight:550;color:#1c6f87}
+.mod .btn{width:100%}.err{color:#a62a12;font-weight:600;min-height:0}.err:empty{display:none}
+.fatto{grid-column:1/-1;display:grid;gap:14px;justify-items:start;padding:20px 0}.fatto h3{font-size:44px}.fatto p{color:var(--testo)}
+[hidden]{display:none!important}
+
+/* resto del sito */
+.resto{padding:clamp(80px,13vh,150px) var(--lato)}
+.resto .su{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(34px,6vh,64px)}
+.resto .su p{font-size:20px;color:var(--testo);max-width:34em;margin-top:16px}
+.fetta{width:clamp(130px,16vw,230px);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.fetta svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.fetta circle{fill:none;stroke-width:12;stroke:var(--c2)}.fetta circle+circle{stroke:var(--arancio);stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.4s .2s var(--dolce)}.visto .fetta circle+circle,.fetta.visto circle+circle{stroke-dasharray:10 100}
+.fetta b{font:850 clamp(44px,5vw,72px)/1 SC;letter-spacing:-.03em}
+.pagine{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pagine button{width:100%;height:100%;min-height:150px;padding:22px 24px;border:2px dashed #a9cfda;border-radius:28px;background:none;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:background .25s,border-color .25s}
+.pagine button:hover{background:var(--c1);border-color:var(--blu)}
+.pagine b{font:750 clamp(26px,2.300vw,36px)/1 SC}.pagine small{font-size:16px;color:var(--testo)}
+
+dialog{border:0;padding:0;margin:auto;width:min(480px,calc(100% - 32px));border-radius:34px;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b3340b0}
+dialog[open]{animation:su .5s var(--dolce)}@keyframes su{from{opacity:0;transform:translateY(40px)}}
+.dia{padding:34px 32px 30px;display:grid;gap:16px;justify-items:start}.dia h2{font-size:42px}.dia p{color:var(--testo)}.dia .fetta{width:104px}.dia .fetta b{font-size:32px}.dia .az{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-top:6px}
+
+/* firma e autore */
+.firma{position:fixed;z-index:60;left:22px;bottom:22px;display:flex;align-items:center;gap:13px;background:#fff;color:#241614;padding:9px 14px 9px 9px;border-radius:18px;box-shadow:0 12px 34px #0b334055;animation:firma 1s 1.7s var(--dolce) backwards;transition:opacity .3s,visibility .3s}
+@keyframes firma{from{opacity:0;transform:translateY(40px)}}
+.firma .chi{display:flex;align-items:center;gap:13px;text-decoration:none}.firma img{width:54px;height:54px;border-radius:11px;flex:none}
+.firma b{display:block;font-size:16.5px;line-height:1.2}.firma small{display:block;font-size:14px;line-height:1.3;color:#41616b}
+.firma .barra{display:block;height:5px;margin-top:5px;border-radius:9px;background:var(--c2);overflow:hidden}.firma .barra i{display:block;height:100%;width:10%;border-radius:9px;background:var(--arancio)}
+.scrivi{width:46px;height:46px;border-radius:12px;background:#25d366;color:#08250f;display:grid;place-items:center;flex:none;transition:background .2s}.scrivi:hover,.verde:hover{background:#4be284!important}.wa{width:26px;flex:none}
+.firma.fine{opacity:0;visibility:hidden}
+.autore{background:var(--ink);color:#fff;padding:clamp(56px,8vw,120px) var(--lato);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(26px,5vw,76px);align-items:center}
+.autore img{width:clamp(130px,17vw,250px);aspect-ratio:1;border-radius:34px}.autore h2{font-size:clamp(44px,5.200vw,84px)}.autore p{max-width:44ch;margin-top:16px;font-size:19px;color:#cfe5ec}
+.autore .az{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.autore .btn{box-shadow:inset 0 0 0 2px #5f8794}.autore .verde{background:#25d366;color:#08250f;box-shadow:none}
+.coda{background:var(--ink);color:#b9d3db;padding:26px var(--lato) 110px;border-top:1px solid #27505d;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;font-size:16px}.coda a{padding:8px 0}
+.sale{opacity:0;transform:translateY(36px)}.sale.visto{opacity:1;transform:none;transition:opacity .8s,transform 1s var(--dolce)}
+
+@media(max-width:1319px){
+.apri{display:grid;align-content:center;justify-items:center}.testa .btn{margin-left:auto}.apri{margin-left:0}
+.testa{gap:12px}
+.menu{position:fixed;inset:calc(var(--firma) + var(--testa)) 0 0;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--lato) 40px;overflow:auto;visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .25s,transform .35s var(--dolce),visibility .25s}
+.menu.su{visibility:visible;opacity:1;transform:none}
+.menu :is(a,button){font:750 32px/1 SC;min-height:60px;padding:0 4px;border-radius:0;border-bottom:2px solid var(--c1);justify-content:space-between}
+.menu button::after{content:"in arrivo";font:500 16px SS;color:var(--testo)}
+}
+@media(max-width:820px),(max-width:1100px) and (orientation:portrait),(max-height:560px){
+:root{--firma:58px;--testa:62px}
+.firma{inset:0 0 auto;height:var(--firma);border-radius:0;padding:0 8px;box-shadow:none;border-bottom:1px solid var(--c2);animation:none;justify-content:space-between}
+.firma.fine{opacity:1;visibility:visible}.firma .chi{gap:10px;flex:1}.firma img{width:42px;height:42px;border-radius:9px}.firma .barra{margin-top:3px;width:150px}.firma b{font-size:15.5px;line-height:1.15}.scrivi{width:44px;height:44px}
+body{padding-top:var(--firma)}
+.logo{font-size:29px}.testa .btn{padding:0 17px}
+.apre{grid-template-columns:1fr;min-height:0}.apre .t{padding:34px var(--lato) 30px;gap:20px}
+h1{font-size:clamp(46px,16vw,124px)}
+.foto{width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:1/1.12}.foto img{object-position:50% 0}
+.cita{padding:84px var(--lato)}
+.idea{border-radius:32px 32px 0 0}
+.due{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:14px;padding-top:34px;padding-bottom:20px}.due .t{gap:14px}
+.due img{max-height:100%;max-width:100%;width:auto!important;height:100%;object-fit:contain}
+.idea h2{font-size:clamp(42px,13.200vw,92px)}.idea p{font-size:clamp(19px,5.100vw,28px)}
+.i3 .t{grid-template-columns:1fr;padding-top:34px;gap:10px}.strada{bottom:clamp(30px,7vh,64px)}.strada img{height:min(calc(var(--alt)*.42),64vw)}
+.mangia{height:250svh}
+.mangia .fermo{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:20px var(--lato) 20px 14px;align-content:center;height:calc(100svh - var(--firma) - var(--testa))}
+.pista{height:min(74svh,600px)}.lime{left:50%;top:calc((var(--n) + .5)*25%);width:62px}
+.ara{height:auto;width:112px;left:50%;top:0;transform:translateY(var(--x,0px)) rotate(90deg)}
+.verbi{grid-template-columns:1fr;grid-template-rows:repeat(4,1fr)}.verbi li{text-align:left;padding:0;align-self:center}.verbi b{font-size:clamp(42px,12.500vw,70px)}.verbi span{margin-top:4px;font-size:18px}
+.posto{grid-template-columns:1fr;gap:14px}.posto .lin{padding:6px 0}
+.preno{grid-template-columns:1fr}.preno .sx{position:static}
+.mod{border-radius:28px;padding:24px 18px;margin:0 -6px}
+.pagine{grid-template-columns:1fr 1fr}.pagine button{min-height:132px;padding:18px}
+.resto .su{grid-template-columns:1fr}.autore{grid-template-columns:1fr}.autore .btn{flex:1 0 auto}.coda{padding-bottom:40px}
+}
+@media(max-height:560px){.pila::after{display:none}.idea{position:relative;top:0;height:auto;padding-bottom:40px}.idea img{height:260px!important;transform:none!important}.i3{padding-bottom:360px}.mangia,.mangia .fermo{height:auto;position:static}.mangia .fermo{padding-block:60px}.pista{height:560px}.foto{aspect-ratio:1.6}}
+@media(max-width:350px){.logo{font-size:25px}.testa .btn{padding:0 13px}}
+@media(max-width:420px){.mod{grid-template-columns:1fr}.date{gap:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sale{opacity:1;transform:none}}
+</style>
+</head>
+<body id="inizio">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.900 9.900 0 0 0-8.500 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.100c-1.500 0-2.900-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.100 8.100 0 1 1 12 20.100Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.3-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.200s.9 2.500 1 2.700c.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200l-.6-.4Z"/></symbol></svg>
+<div class="firma"><a class="chi" href="#autore"><img src="ricky.webp" alt="" width="54" height="54"><span><b>Ricky Mangini</b><small>Prototipo, pronto al 10%</small><span class="barra"><i></i></span></span></a><a class="scrivi" href="https://wa.me/5511940871632?text=Ciao%20Ricky%21%20Ho%20visto%20il%20prototipo%20per%20Torino%20Dietista." target="_blank" rel="noopener" aria-label="Scrivi a Ricky su WhatsApp"><svg class="wa" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg></a></div>
+<header class="testa"><a class="logo" href="#inizio"><i>torino</i> dietista</a>
+<nav class="menu" id="menu" aria-label="Menu principale"><button data-p="chi">Chi è il dietista?</button><button data-p="cv">Curriculum vitae</button><button data-p="per">Per chi?</button><button data-p="sapevi">Lo sapevi che...</button><button data-p="visita">Prima visita</button><a href="#dove">Dove trovarmi</a><a href="#prenota">Come contattarmi</a><button data-p="link">Link utili</button></nav>
+<a class="btn" href="#prenota">Prenota</a><button class="apri" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></header>
+<main>
+<section class="apre"><div class="t"><h1 aria-label="La tua salute dipende in gran parte dalle tue scelte"><span class="r" style="--i:0" aria-hidden="true"><span>La tua salute</span></span><span class="r" style="--i:1" aria-hidden="true"><span>dipende in</span></span><span class="r" style="--i:2" aria-hidden="true"><span>gran parte dalle</span></span><span class="r b" style="--i:3" aria-hidden="true"><span>tue scelte</span></span></h1><p>Dott.ssa in Dietistica Mangino Martina</p><div class="az"><a class="btn" href="#prenota">Prenota una visita</a><a class="lin" href="tel:+393664901272">366 4901272</a></div></div>
+<div class="foto"><img src="dott.webp" width="676" height="1012" alt="La Dott.ssa Martina Mangino sorride in camice bianco"></div></section>
+
+<section class="cita"><blockquote>“In tutti gli uomini è la mente che dirige il corpo verso la salute o verso la malattia, come verso tutto il resto”</blockquote><cite>Antifonte</cite></section>
+
+<div class="pila">
+<section class="idea due i1"><div class="t"><h2>Servizio dietetico personalizzato</h2><p>per chiunque desideri intervenire positivamente sul proprio comportamento alimentare, senza stravolgere le proprie abitudini</p></div><img src="mela.webp" width="796" height="677" alt="Una mela verde avvolta da un metro da sarta"></section>
+<section class="idea due i2"><div class="t"><h2>L’uomo è ciò che mangia<small>Feuerbach</small></h2><p>adotta un’alimentazione corretta per il tuo stile di vita, così potrai raggiungere i tuoi obiettivi in modo più semplice e duraturo</p></div><img src="pir.webp" width="714" height="840" alt="Una piramide di pane, pasta, verdura, frutta, pesce e formaggio"></section>
+<section class="idea i3"><div class="t"><h2>Dieta significa corretto stile di vita</h2><p>prendersi cura di se stessi è il primo passo per la prevenzione e la tutela della salute e dell’armonia fisica. Rispetta il tuo corpo</p></div><div class="strada"><img src="bici.webp" width="936" height="708" alt="Una bicicletta fatta di verdure, con due pomodori come ruote"></div></section>
+</div>
+
+<section class="mangia"><div class="fermo"><div class="pista" aria-hidden="true"><img class="lime" style="--n:0" src="lime1.webp" alt="" width="176" height="176"><img class="lime" style="--n:1" src="lime2.webp" alt="" width="176" height="176"><img class="lime" style="--n:2" src="lime3.webp" alt="" width="176" height="176"><img class="lime" style="--n:3" src="lime1.webp" alt="" width="176" height="176"><div class="ara"><img src="arancia.webp" alt=""><img src="arancia.webp" alt=""><img src="arancia.webp" alt=""></div></div>
+<ul class="verbi"><li><b>Scegli</b><span>in modo consapevole ed intelligente la qualità e la quantità dei cibi</span></li><li><b>Trova</b><span>il giusto equilibrio tra alimentazione e attività fisica</span></li><li><b>Impara</b><span>come alimentarti in abbondanza ma senza ingrassare</span></li><li><b>Guadagna</b><span>in salute ma rispettando il tuo corpo</span></li></ul></div></section>
+
+<section class="dove" id="dove"><div class="su sale"><h2>Dove trovarmi</h2><p>Su appuntamento, dal lunedì al venerdì dalle 9.00 alle 19.00.</p></div>
+<div class="posto sale"><div class="giorni" role="img" aria-label="Lunedì, martedì, giovedì e venerdì"><i class="si">L</i><i class="si">M</i><i>M</i><i class="si">G</i><i class="si">V</i></div><div><h3>Corso Matteotti 36, Torino</h3><p>Studio Medico Odontoiatrico della Dott.ssa Garetto</p></div><a class="lin" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Corso+Matteotti+36+Torino">Apri la mappa</a></div>
+<div class="posto sale"><div class="giorni" role="img" aria-label="Mercoledì"><i>L</i><i>M</i><i class="si">M</i><i>G</i><i>V</i></div><div><h3>Via Don Borio 6, Grugliasco</h3><p>Rari Nantes Gerbido</p></div><a class="lin" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Via+Don+Borio+6+Grugliasco">Apri la mappa</a></div>
+<div class="posto sale"><div class="giorni" role="img" aria-label="Su appuntamento"><i>L</i><i>M</i><i>M</i><i>G</i><i>V</i></div><div><h3>Corso Sebastopoli 39/bis, Torino</h3><p>CPS Centro Polispecialistico Sebastopoli, su appuntamento</p></div><a class="lin" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Corso+Sebastopoli+39bis+Torino">Apri la mappa</a></div></section>
+
+<section class="preno" id="prenota"><div class="sx"><h2>Vuoi prenotare una visita?</h2><p>Scegli una data e lascia i tuoi recapiti. Oppure chiama o scrivi, come preferisci.</p><div class="rec"><a href="tel:+393664901272">+39 366 4901272</a><a href="mailto:mangino.martina@gmail.com">mangino.martina@gmail.com</a></div></div>
+<form class="mod" novalidate><div class="campi" style="display:contents"><fieldset class="w"><legend>Scegli una data</legend><div class="date"></div><p class="li" aria-live="polite">Ti mostro subito dove ci vediamo.</p></fieldset>
+<label>Nome<input name="nome" autocomplete="given-name"></label><label>Cognome<input name="cognome" autocomplete="family-name"></label><label>Telefono<input name="tel" type="tel" autocomplete="tel"></label><label>Indirizzo mail<input name="mail" type="email" autocomplete="email"></label><label class="w">Scrivi qui un messaggio<textarea name="msg" rows="3"></textarea></label><p class="err w" role="alert"></p><button class="btn w">Invia la richiesta</button></div><div class="fatto" tabindex="-1" hidden></div></form></section>
+
+<section class="resto"><div class="su sale"><div class="fetta" role="img" aria-label="10 per cento"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" pathLength="100"/><circle cx="60" cy="60" r="52" pathLength="100"/></svg><b>10%</b></div><div><h2>Il resto è ancora da fare</h2><p>Questa è solo la prima pagina. Le altre pagine del sito attuale ci sono già nel menu, ma sono ancora da disegnare.</p></div></div>
+<ul class="pagine sale"><li><button data-p="chi"><b>Chi è il dietista?</b><small>in arrivo</small></button></li><li><button data-p="cv"><b>Curriculum vitae</b><small>in arrivo</small></button></li><li><button data-p="per"><b>Per chi?</b><small>in arrivo</small></button></li><li><button data-p="sapevi"><b>Lo sapevi che...</b><small>8 articoli, in arrivo</small></button></li><li><button data-p="visita"><b>Prima visita</b><small>in arrivo</small></button></li><li><button data-p="link"><b>Link utili</b><small>in arrivo</small></button></li></ul></section>
+</main>
+<section class="autore" id="autore"><img src="ricky.webp" alt="Ritratto illustrato di Ricky Mangini" width="250" height="250" loading="lazy"><div><h2>Questa è solo una prima idea</h2><p>Sono Ricky Mangini e ho creato questo prototipo partendo dalle Sue foto e dalle Sue parole. È circa il 10% del sito: il resto mi piacerebbe costruirlo insieme a Lei.</p><p>Se Le va, facciamo due chiacchiere. Senza impegno.</p><div class="az"><a class="btn verde" href="https://wa.me/5511940871632?text=Ciao%20Ricky%21%20Ho%20visto%20il%20prototipo%20per%20Torino%20Dietista." target="_blank" rel="noopener"><svg class="wa" aria-hidden="true" viewBox="0 0 24 24"><use href="#wa"/></svg>Scrivimi su WhatsApp</a><a class="btn" href="mailto:rickymanginidev@gmail.com?subject=Il%20sito%20Torino%20Dietista">Mandami una mail</a><a class="btn" href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Guarda i miei lavori</a></div></div></section>
+<footer class="coda"><p>Prototipo non ufficiale. Testi e immagini dal sito torinodietista.it.</p><p>Design e sviluppo di <a href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Ricky Mangini</a></p></footer>
+<dialog id="dia" aria-labelledby="diaT"><div class="dia"><div class="fetta" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" pathLength="100"/><circle cx="60" cy="60" r="52" pathLength="100"/></svg><b>10%</b></div><h2 id="diaT"></h2><p></p><div class="az"><button class="btn" data-chiudi>Torna alla home</button><a class="lin" href="#autore" data-chiudi>Parla con Ricky</a></div></div></dialog>
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],fermo=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+/* menu e pagine non ancora pronte */
+const menu=$('#menu'),apri=$('.apri'),chiudi=()=>{menu.classList.remove('su');apri.setAttribute('aria-expanded','false');document.body.style.overflow=''};
+apri.onclick=()=>{const s=menu.classList.toggle('su');apri.setAttribute('aria-expanded',s);document.body.style.overflow=s?'hidden':''};
+menu.addEventListener('click',e=>{if(e.target.closest('a'))chiudi()});addEventListener('keydown',e=>{if(e.key==='Escape')chiudi()});matchMedia('(min-width:1320px)').addEventListener('change',chiudi);
+const P={chi:['Chi è il dietista?',''],cv:['Curriculum vitae',''],per:['Per chi?',''],sapevi:['Lo sapevi che...','Qui ci saranno gli 8 articoli del sito attuale: gravidanza, allattamento, sport, alimentazione vegetariana, diabete, celiachia, disturbi alimentari e linee guida.'],visita:['Prima visita',''],link:['Link utili','']},dia=$('#dia');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.tagName!=='BUTTON')return;chiudi();const[t,x]=P[b.dataset.p];$('#diaT').textContent=t;$('p',dia).textContent='Questa pagina non è ancora pronta: per ora ho disegnato solo la home. '+x;$('.fetta',dia).classList.remove('visto');dia.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>$('.fetta',dia).classList.add('visto')))});
+dia.addEventListener('click',e=>{if(e.target===dia||e.target.closest('[data-chiudi]'))dia.close()});
+/* comparse */
+const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}}),{threshold:.15});$$('.sale').forEach(x=>io.observe(x));
+new IntersectionObserver(l=>$('.firma').classList.toggle('fine',l[0].isIntersecting)).observe($('#autore'));
+/* citazione parola per parola */
+const bq=$('.cita blockquote');bq.innerHTML=bq.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');const par=$$('span',bq);
+const verbi=$$('.verbi li');
+if(fermo){verbi.forEach(v=>v.classList.add('on'));$('.mangia').style.height='auto';$('.mangia .fermo').style.cssText='position:static;height:auto;padding-block:80px'}
+else{
+const foto=$('.foto img'),i1=$('.i1'),i2=$('.i2'),pila=$('.pila'),i3=$('.i3'),str=$('.strada img'),man=$('.mangia'),pista=$('.pista'),ara=$('.ara'),lime=$$('.lime');let att=0;
+const muovi=()=>{att=0;const h=innerHeight,top=parseFloat(getComputedStyle(i1).top)||0;
+foto.style.setProperty('--p',cl(scrollY/h));
+const r=bq.getBoundingClientRect(),q=cl((h*.86-r.top)/(h*.5+r.height*.35));par.forEach((s,i)=>s.style.setProperty('--o',cl(q*(par.length+5)-i,0,5)/5));
+for(const x of[i1,i2])x.style.setProperty('--p',1-Math.pow(1-cl((h-x.getBoundingClientRect().top)/(h-top)),2));
+const fine=pila.getBoundingClientRect().bottom,t3=i3.getBoundingClientRect().top,corsa=h*.7,pin=cl((top+i3.offsetHeight+corsa-fine)/corsa);
+str.style.setProperty('--q',.16*cl((h-t3)/(h-top))+pin*.98);
+const m=man.getBoundingClientRect(),pr=cl((top-m.top)/(m.height-h+top)),ver=pista.offsetWidth<200,L=ver?pista.offsetHeight:pista.offsetWidth,x0=ver?0:0,pos=x0+(L*.97-x0)*cl(pr*1.12);
+ara.style.setProperty('--x',pos+'px');let vic=1;
+lime.forEach((l,i)=>{const c=L*(i+.5)/4,R=ara.offsetWidth/2,d=c-pos,via=d<R*.32;l.classList.toggle('via',via);verbi[i].classList.toggle('on',via);if(d<R*.32&&d>-R*.75)vic=Math.min(vic,Math.abs(d+R*.2)/(R*.55))});
+ara.style.setProperty('--m',cl(1-vic))};
+const chiama=()=>{att||(att=requestAnimationFrame(muovi))};addEventListener('scroll',chiama,{passive:true});addEventListener('resize',chiama);muovi()}
+/* prenotazione: il giorno decide lo studio */
+const D=$('.date'),li=$('.li'),mod=$('.mod'),err=$('.err'),G=['','Lun','Mar','Mer','Gio','Ven'],ME=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],FE=['1-1','6-1','25-4','1-5','2-6','24-6','15-8','1-11','8-12','25-12','26-12'];let data=null;
+const g=new Date();g.setHours(12,0,0,0);g.setDate(g.getDate()+(g.getDay()===0?1:g.getDay()===6?2:1-g.getDay()));
+const oggi=new Date();oggi.setHours(23,59,0,0);const no2=d=>d<oggi||FE.includes(d.getDate()+'-'+(d.getMonth()+1)),piu=n=>{const d=new Date(g);d.setDate(g.getDate()+n);return d};
+for(let s=0,f=0;f<2&&s<6;s++){if([0,1,2,3,4].every(k=>no2(piu(s*7+k))))continue;f++;for(let k=1;k<6;k++){const d=piu(s*7+k-1),b=document.createElement('button');b.type='button';b.innerHTML='<small>'+G[k]+'</small><b>'+d.getDate()+'</b><small>'+ME[d.getMonth()]+'</small>';b.disabled=no2(d);b.setAttribute('aria-pressed','false');
+b.onclick=()=>{data=d;$$('button',D).forEach(x=>x.setAttribute('aria-pressed',x===b));li.textContent=k===3?'Il mercoledì ci vediamo a Grugliasco, Via Don Borio 6.':'Ci vediamo a Torino, Corso Matteotti 36.';err.textContent=''};D.append(b)}}
+mod.onsubmit=e=>{e.preventDefault();const v=n=>mod.elements[n].value.trim(),no=(t,n)=>{err.textContent=t;n&&mod.elements[n].focus()};
+if(!data)return no('Scegli una data.');if(!v('nome'))return no('Scrivi il tuo nome.','nome');if(!v('cognome'))return no('Scrivi il tuo cognome.','cognome');if(v('tel').replace(/\D/g,'').length<6)return no('Scrivi un numero di telefono valido.','tel');if(!/^\S+@\S+\.\S+$/.test(v('mail')))return no('Scrivi un indirizzo mail valido.','mail');err.textContent='';
+const f=$('.fatto');f.innerHTML='<h3></h3><p></p><p>Questo è un prototipo: nessun dato è stato inviato e la visita non è reale.</p><button type="button" class="btn">Torna al modulo</button>';f.children[0].textContent='Grazie '+v('nome')+'!';f.children[1].textContent=data.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())+', '+(data.getDay()===3?'Via Don Borio 6, Grugliasco.':'Corso Matteotti 36, Torino.');
+f.lastChild.onclick=()=>{f.hidden=true;$('.campi').style.display='contents'};$('.campi').style.display='none';f.hidden=false;f.focus({preventScroll:true});mod.scrollIntoView({block:'center'})};
+})();
+</script>
+<script defer src="/analytics/visita.js" data-p="torino-dietista"></script>
+</body>
+</html>
