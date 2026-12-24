@@ -139,3 +139,4 @@ dialog[open]{animation:entra .28s cubic-bezier(.2,.8,.2,1)}@keyframes entra{from
 .zap>div{display:grid;gap:10px;margin-top:8px;justify-items:start}
 .liga{margin-bottom:24px}.liga h3{font-size:1.15rem;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.liga h3 span{font-size:.86rem;padding:3px 10px;border-radius:99px;letter-spacing:0}.liga .ok{background:var(--viu-claro);color:var(--viu)}.liga .falta{background:#f6e3a8}.liga ol{margin:10px 0}.ajuda:has(.liga){width:min(620px,calc(100% - 24px));max-height:92dvh;overflow:auto}
 @media(max-width:700px){.texto-pronto{padding:16px}.texto-pronto .cheio{flex:1 1 100%}}
+.segredo{-webkit-text-security:disc}
