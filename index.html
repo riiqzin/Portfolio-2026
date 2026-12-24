@@ -1651,7 +1651,7 @@ body.intro-ready .decor-item{
     touch-action:manipulation;
     -webkit-tap-highlight-color:transparent;
   }
-  .main-action:first-child{
+  .main-action:first-of-type{
     grid-column:1/-1;
     min-height:142px!important;
     background:
@@ -2563,7 +2563,7 @@ body.intro-ready .decor-item{
     padding:13px!important;
     border-radius:17px!important;
   }
-  .main-action:first-child{
+  .main-action:first-of-type{
     min-height:120px!important;
   }
   .main-action.primary{
@@ -2643,7 +2643,7 @@ body.intro-ready .decor-item{
     min-height:108px!important;
     padding:12px!important;
   }
-  .main-action:first-child{
+  .main-action:first-of-type{
     min-height:114px!important;
   }
   .mobile-action-title{
@@ -3322,7 +3322,7 @@ body.intro-ready .decor-item{
     padding:13px!important;
     border-radius:17px!important;
   }
-  .main-action:first-child{
+  .main-action:first-of-type{
     grid-column:1/-1!important;
     min-height:118px!important;
   }
@@ -3381,7 +3381,7 @@ body.intro-ready .decor-item{
   .main-action{
     min-height:108px!important;
   }
-  .main-action:first-child{
+  .main-action:first-of-type{
     min-height:114px!important;
   }
 }
@@ -4904,9 +4904,9 @@ body.folder-intro:not(.folder-home-enter) .action-dock .main-action{
 body.folder-home-enter .action-dock .main-action{
   animation:v38ActionCardIn .68s cubic-bezier(.16,1,.3,1) both!important;
 }
-body.folder-home-enter .action-dock .main-action:nth-child(1){animation-delay:.26s!important}
-body.folder-home-enter .action-dock .main-action:nth-child(2){animation-delay:.36s!important}
-body.folder-home-enter .action-dock .main-action:nth-child(3){animation-delay:.46s!important}
+body.folder-home-enter .action-dock .main-action:nth-of-type(1){animation-delay:.26s!important}
+body.folder-home-enter .action-dock .main-action:nth-of-type(2){animation-delay:.36s!important}
+body.folder-home-enter .action-dock .main-action:nth-of-type(3){animation-delay:.46s!important}
 @keyframes v38ActionCardIn{
   0%{opacity:0;transform:translateY(26px) scale(.94)}
   72%{opacity:1;transform:translateY(-3px) scale(1.008)}
@@ -10559,8 +10559,8 @@ button, a[href], .main-action, .window button {cursor:pointer}
 }
 @media(max-width:760px){
   .desktop .action-dock{left:auto!important;right:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .action-dock .main-action:nth-child(-n+2){grid-column:auto!important;min-height:128px!important;background:linear-gradient(145deg,#faf7f2ce,#dbeaf055)!important}
-  .action-dock .main-action:last-child{grid-column:1/-1!important;min-height:104px!important}
+  .action-dock .main-action:nth-of-type(-n+2){grid-column:auto!important;min-height:128px!important;background:linear-gradient(145deg,#faf7f2ce,#dbeaf055)!important}
+  .action-dock .main-action:last-of-type{grid-column:1/-1!important;min-height:104px!important}
   .action-dock .mobile-action-title{font-size:clamp(14px,4vw,17px)!important}
   .action-dock .mobile-action-desc{min-height:2.76em}
   .mobile-stage-art .mobile-orbit-code,.mobile-stage-art .mobile-orbit-ps{top:8%!important}
@@ -10594,10 +10594,10 @@ button, a[href], .main-action, .window button {cursor:pointer}
   .sample-stack img:first-child:not(:only-child){display:none}
   .sample-stack img:nth-child(2){margin-left:0;transform:rotate(-5deg)}
   .sample-stack img:nth-child(3){transform:rotate(6deg)}
-  .action-dock .main-action:last-child{min-height:84px!important;display:grid;grid-template-columns:52px 1fr;column-gap:9px;align-items:center}
-  .action-dock .main-action:last-child .action-top{grid-column:1/-1}
-  .action-dock .main-action:last-child .action-copy{margin-top:6px!important}
-  .action-dock .main-action:last-child .sample-stack{margin:4px 0}
+  .action-dock .main-action:last-of-type{min-height:84px!important;display:grid;grid-template-columns:52px 1fr;column-gap:9px;align-items:center}
+  .action-dock .main-action:last-of-type .action-top{grid-column:1/-1}
+  .action-dock .main-action:last-of-type .action-copy{margin-top:6px!important}
+  .action-dock .main-action:last-of-type .sample-stack{margin:4px 0}
   .action-dock .main-action .mobile-action-desc{font-size:10px!important}
 }
 .design-gallery .fred-intro{align-items:center;gap:22px}
@@ -10706,6 +10706,7 @@ button, a[href], .main-action, .window button {cursor:pointer}
 <button class="main-action" data-target="works" data-view="design"><div class="action-top"><span class="action-number">01 / DESIGN</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/19.jpeg"><img alt="" src="portfolio-media/15.jpeg"><img alt="" src="portfolio-media/kane.jpg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</div><div class="mobile-action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-it="Thumbnail, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div><div class="action-title dual" data-pt="Design e vídeo" data-it="Design e video" data-en="Design & video">Design e vídeo</div><div class="action-desc dual" data-pt="Thumbnails, Photoshop e After Effects." data-it="Thumbnail, Photoshop e After Effects." data-en="Thumbnails, Photoshop and After Effects.">Thumbnails, Photoshop e After Effects.</div></div></button>
 <button class="main-action" data-target="works"><div class="action-top"><span class="action-number">02 / WEB</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/8.jpeg"><img alt="" src="portfolio-media/5.jpeg"><img alt="" src="portfolio-media/2.jpeg"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sites e sistemas" data-it="Siti e sistemi" data-en="Websites & apps">Sites e sistemas</div><div class="mobile-action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-it="Siti web, negozi online e dashboard." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div><div class="action-title dual" data-pt="Sites e sistemas" data-it="Siti e sistemi" data-en="Websites & apps">Sites e sistemas</div><div class="action-desc dual" data-pt="Sites, lojas virtuais e painéis de gestão." data-it="Siti web, negozi online e dashboard." data-en="Websites, online stores and dashboards.">Sites, lojas virtuais e painéis de gestão.</div></div></button>
 <button class="main-action" data-target="about"><div class="action-top"><span class="action-number">03 / RICKY</span><span class="action-arrow">↗</span></div><div class="sample-stack" aria-hidden="true"><img alt="" src="portfolio-media/1.png"></div><div class="action-copy"><div class="mobile-action-title dual" data-pt="Sobre mim" data-it="Chi sono" data-en="About me">Sobre mim</div><div class="mobile-action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-it="Il mio percorso e le persone con cui lavoro." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div><div class="action-title dual" data-pt="Sobre mim" data-it="Chi sono" data-en="About me">Sobre mim</div><div class="action-desc dual" data-pt="Minha trajetória e com quem já trabalhei." data-it="Il mio percorso e le persone con cui lavoro." data-en="My background and the people I work with.">Minha trajetória e com quem já trabalhei.</div></div></button>
+<p class="fattura fattura-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="dual" data-pt="Emito nota fiscal" data-it="Emetto regolare fattura" data-en="Invoices provided">Emito nota fiscal</span></p>
 </div>
 
 <!-- elementos visuais: propositalmente NÃO clicáveis -->
@@ -11449,6 +11450,7 @@ data-pt="Também escrevo o código e desenvolvo painéis para gerenciar conteúd
       <p class="dual"
 data-pt="Precisa de um designer para seu canal ou de um site para seu negócio? Me conta o que você tem em mente." data-it="Cerchi un designer per il tuo canale o un sito web per la tua attività? Raccontami cosa hai in mente." data-en="Need a designer for your channel or a website for your business? Tell me what you have in mind.">Precisa de um designer para seu canal ou de um site para seu negócio? Me conta o que você tem em mente.</p>
       <a class="contact-mail" href="mailto:rickymanginidev@gmail.com">rickymanginidev@gmail.com</a>
+      <p class="fattura fattura-sobre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="dual" data-pt="Emito nota fiscal" data-it="Emetto regolare fattura" data-en="Invoices provided">Emito nota fiscal</span></p>
     </div>
 
     <div class="career-refined-footer-grid">
@@ -12670,6 +12672,11 @@ works:targetBtn.dataset.view==="design"?"Design e vídeo":"Sites",
   .contact-pick .pick-row a>svg{display:none}
 }
 .contact-pick h2:focus{outline:none}
+.fattura{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:600;line-height:1.3;color:#4a3a35}
+.fattura svg,.contact-pick .fattura svg{flex:none;width:18px;height:18px;padding:0;border-radius:0;background:none;color:inherit}
+.action-dock .fattura-home{position:absolute;left:0;right:0;top:calc(100% + 16px);justify-content:center}
+.career-refined-footer-copy .fattura-sobre{margin-top:16px;font-size:14px;color:#4a3a35}.career-refined-footer-copy .fattura-sobre span{color:inherit;font-size:inherit;font-weight:inherit;letter-spacing:0}
+.contact-pick .fattura-pick{justify-content:center;margin-top:18px}
 </style>
 <dialog class="contact-pick" id="contactPick" aria-labelledby="pickTitle">
   <button type="button" class="pick-x close" aria-label="Fechar">×</button>
@@ -12679,6 +12686,7 @@ works:targetBtn.dataset.view==="design"?"Design e vídeo":"Sites",
     <a class="pick-mail" href="mailto:rickymanginidev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 7 9-7"/></svg><span><b>E-mail</b><small>rickymanginidev@gmail.com</small></span></a>
     <button type="button" class="pick-copy" data-copy="rickymanginidev@gmail.com" aria-label="Copiar e-mail"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-pt="Copiar" data-it="Copia" data-en="Copy" data-done-pt="Copiado!" data-done-it="Copiato!" data-done-en="Copied!">Copiar</span></button>
   </div>
+  <p class="fattura fattura-pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="dual" data-pt="Emito nota fiscal" data-it="Emetto regolare fattura" data-en="Invoices provided">Emito nota fiscal</span></p>
 </dialog>
 <script>
 (function(){
