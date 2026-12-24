@@ -25,7 +25,7 @@ function correio() {
   var trava = LockService.getScriptLock();
   if (!trava.tryLock(1000)) return;
   try {
-    var r = chama('crm3_correio_lista', { p_versao: 2 });
+    var r = chama('crm3_correio_lista', { p_versao: 3 });
     procura(r.contatos);
     r.enviar.forEach(envia);
   } finally { trava.releaseLock(); }
@@ -97,16 +97,19 @@ function limpa(t) {
 function envia(id) {
   var m = chama('crm3_correio_pega', { p_id: id });
   if (!m) return;
-  var r, erro = '', assunto = umaLinha(m.assunto).replace(/^\s*((re|r|fwd|fw)\s*:\s*)+/i, '');
-  if (!m.thread) erro = 'Não achei a conversa original no Gmail. Copie o texto e mande por lá.';
+  var r, erro = '', assunto = umaLinha(m.assunto).replace(/^\s*((re|r|fwd|fw)\s*:\s*)+/i, ''), titulo = (m.novo ? '' : 'Re: ') + assunto;
+  /* m.novo = primeira mensagem: abre uma conversa nova, sem "Re:" */
+  if (!m.novo && !m.thread) erro = 'Não achei a conversa original no Gmail. Copie o texto e mande por lá.';
   else try {
     var limite = 'ricky' + Utilities.getUuid().replace(/-/g, ''), b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8).replace(/(.{76})/g, '$1\r\n'); };
-    var cab = ['To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode('Re: ' + assunto, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
+    var cab = ['To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode(titulo, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
     if (m.rfc_id) cab.push('In-Reply-To: ' + umaLinha(m.rfc_id), 'References: ' + umaLinha(m.rfc_id));
     var corpo = cab.join('\r\n') + '\r\n\r\n' + [['plain', simples(m.texto)], ['html', html(m.texto)]].map(function (x) { return '--' + limite + '\r\nContent-Type: text/' + x[0] + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + b64(x[1]) + '\r\n'; }).join('') + '--' + limite + '--';
-    r = Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(corpo, Utilities.Charset.UTF_8), threadId: m.thread }, 'me');
+    var pacote = { raw: Utilities.base64EncodeWebSafe(corpo, Utilities.Charset.UTF_8) };
+    if (!m.novo) pacote.threadId = m.thread;
+    r = Gmail.Users.Messages.send(pacote, 'me');
   } catch (e) { erro = 'O Gmail não confirmou o envio. Olhe nos Enviados antes de tentar de novo.'; console.error(e); }
-  chama('crm3_correio_enviado', { p_id: id, p_gmail: r ? r.id : null, p_thread: r ? r.threadId : null, p_assunto: 'Re: ' + assunto, p_erro: erro });
+  chama('crm3_correio_enviado', { p_id: id, p_gmail: r ? r.id : null, p_thread: r ? r.threadId : null, p_assunto: titulo, p_erro: erro });
 }
 function umaLinha(x) { return String(x || '').replace(/[\r\n]+/g, ' ').trim(); }
 /* [palavras](https://endereco) vira link nas palavras; endereço solto também fica clicável */
