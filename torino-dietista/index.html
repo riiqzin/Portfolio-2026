@@ -42,8 +42,14 @@ h1,h2,h3{font-family:SC,sans-serif;font-weight:800;line-height:.96;letter-spacin
 /* apertura */
 .testa{transition:background .35s}.testa.chiara{background:transparent}
 .apre{position:relative;height:calc(100svh - var(--firma));min-height:600px;margin-top:calc(var(--testa)*-1);overflow:hidden;background:radial-gradient(ellipse 60% 75% at 50% 48%,#f3fafc 0,#dceef4 46%,#c0dfe9 100%)}
-.lei{position:absolute;z-index:2;left:50%;bottom:0;height:min(86%,54vw);width:auto;max-width:none;translate:-54% 0;transform:scale(calc(1 + var(--s,0)*.07));transform-origin:50% 100%;animation:lei 1.4s var(--dolce) backwards}
-@keyframes lei{from{opacity:0;translate:-54% 5%}}
+.apre{--giu:18svh;--L:min(100svh - var(--firma) - var(--testa) - 8px + var(--giu),70vw)}
+.lei{position:absolute;z-index:2;left:calc(50% - var(--L)*.356);bottom:calc(var(--giu)*-1);height:var(--L);width:auto;max-width:none;transform:scale(calc(1 + var(--s,0)*.06));transform-origin:50% 100%;animation:lei 1.4s var(--dolce) backwards}
+@keyframes lei{from{opacity:0;translate:0 5%}}
+/* frutta 3D dietro di lei */
+.fr{position:absolute;z-index:0;left:calc(50% + var(--L)*var(--x));bottom:calc(var(--L)*var(--y) - var(--giu));width:calc(var(--L)*var(--g));translate:-50% 50%;transform:translate(calc(var(--s,0)*var(--x)*60vw),calc(var(--s,0)*-9vh));animation:fr 1.7s .5s var(--dolce) backwards}
+.fr img{display:block;width:100%;height:auto;animation:onda var(--t,9s) ease-in-out infinite alternate}
+@keyframes fr{from{opacity:0;left:50%;scale:.5}}
+@keyframes onda{from{transform:translateY(-3.5%) rotate(-4deg)}to{transform:translateY(3.5%) rotate(5deg)}}
 h1{position:absolute;inset:0;z-index:1;font-size:clamp(70px,min(9.700vw,19vh),216px);line-height:.84;letter-spacing:-.035em;font-weight:700}
 h1>span{position:absolute;display:block;will-change:transform}
 h1 .a{left:var(--lato);top:calc(var(--testa) + 9vh);transform:translateX(calc(var(--s,0)*-16vw))}h1 .z{right:var(--lato);bottom:13vh;text-align:right;transform:translateX(calc(var(--s,0)*16vw))}
@@ -176,7 +182,8 @@ body{padding-top:var(--firma)}
 .logo{font-size:29px}.testa .btn{padding:0 17px}
 .apre{min-height:540px}
 h1{font-size:clamp(40px,min(16.200vw,15vh),150px)}h1 .a{top:calc(var(--testa) + 14px);right:var(--lato)}h1 span span:not(.m){display:inline-block;margin-right:.2em}h1 .z{bottom:auto;top:calc(var(--testa) + 14px + .84em + clamp(46px,11.500vw,80px))}h1 .z span:last-child{margin-right:0!important}h1 .m{font-size:clamp(20px,5.400vw,34px);margin-top:.45em}
-.lei{height:min(calc(100% - var(--testa) - 2*min(16.200vw,15vh) - 72px),128vw);translate:-56% 0}
+.apre{--f:clamp(40px,min(16.200vw,15vh),150px);--giu:9svh;--L:min(100svh - var(--firma) - var(--testa) - 1.62*var(--f) - clamp(46px,11.500vw,80px) - 14px + .2*var(--f) + var(--giu),190vw)}
+.fr.su{display:none}
 .chi-e{display:none}
 .quando{left:50%;right:auto;translate:-50% 0;bottom:18px;padding:6px 6px 6px 18px;gap:0}.quando span{margin-right:6px;font-size:16px}.quando button{min-width:46px;padding:0 4px;font-size:16px}@media(max-width:379px){.quando i{display:none}}
 .cita{padding:84px var(--lato)}
@@ -210,7 +217,12 @@ h1{font-size:clamp(40px,min(16.200vw,15vh),150px)}h1 .a{top:calc(var(--testa) + 
 <a class="btn" href="#prenota">Prenota</a><button class="apri" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></header>
 <main>
 <section class="apre"><h1 aria-label="La tua salute dipende in gran parte dalle tue scelte"><span class="a" aria-hidden="true"><span>La tua</span><span>salute</span><span class="m">dipende in gran parte</span></span><span class="z" aria-hidden="true"><span>dalle tue</span><span class="b">scelte</span></span></h1>
-<img class="lei" src="/torino-dietista/martina.webp" width="676" height="1064" alt="La Dott.ssa Martina Mangino sorride in camice bianco">
+<img class="lei" src="/torino-dietista/martina.webp" width="1000" height="1573" alt="La Dott.ssa Martina Mangino sorride in camice bianco">
+<span class="fr" style="--x:-0.196;--y:0.64;--g:0.175;--t:9s" aria-hidden="true"><img src="/torino-dietista/f-arancia.webp" width="399" height="460" alt=""></span>
+<span class="fr" style="--x:0.236;--y:0.735;--g:0.145;--t:11s" aria-hidden="true"><img src="/torino-dietista/f-mela.webp" width="459" height="460" alt=""></span>
+<span class="fr" style="--x:-0.318;--y:0.43;--g:0.105;--t:10s;filter:blur(1.2px)" aria-hidden="true"><img src="/torino-dietista/f-limone.webp" width="360" height="346" alt=""></span>
+<span class="fr su" style="--x:-0.262;--y:0.8;--g:0.042;--t:8s;filter:blur(.6px)" aria-hidden="true"><img src="/torino-dietista/f-mirtillo.webp" width="180" height="174" alt=""></span>
+<span class="fr" style="--x:0.325;--y:0.655;--g:0.034;--t:7s;filter:blur(1px)" aria-hidden="true"><img src="/torino-dietista/f-mirtillo.webp" width="180" height="174" alt=""></span>
 <p class="chi-e"><b>Mangino Martina</b>Dott.ssa in Dietistica</p>
 <div class="quando" role="group" aria-label="Prenota una visita: scegli il giorno"><span>Prenota<i> una visita</i></span><button data-g="1">Lun</button><button data-g="2">Mar</button><button data-g="3">Mer</button><button data-g="4">Gio</button><button data-g="5">Ven</button></div></section>
 
