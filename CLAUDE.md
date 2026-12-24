@@ -20,7 +20,9 @@ Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, entram no
 ## Leads novos
 Os caçadores (`riiqzin/cacador-de-leads` e `riiqzin/cacador-negocios-italia`, no GitHub Actions) mandam cada lead para a função `crm3-leads` do Supabase, que confere o token OIDC do GitHub (sem senha guardada) e grava em `crm3_leads`, com as capas do canal ou a foto da tela do site (bucket público `crm3-leads`) e os `sinais`, que viram ícones pela tabela `PROBLEMA` do `painel.js`. Na tela, "Quero esse" cria o contato na etapa `pronto`, com o problema e o rascunho nas anotações; "Não quero" tira da lista (dá para trazer de volta por 30 dias).
 
-`visto_em` marca quando ele viu o lead (o cartão ficou 2 s na tela); até lá é "Novo". `crm3_agenda` guarda o horário de cada busca automática e quando terminou da última vez: a tela usa isso para prever a próxima, porque o GitHub atrasa horas. Mudou um `cron` nos caçadores? Mudar a linha em `crm3_agenda` também.
+Três abas (`#inicio`, `#leads`, `#acessos`). Leads abre em "Um por um" (arrastar ou setas: direita quer, esquerda não; Desfazer vale enquanto o contato não foi usado) e tem "Lista". O Instagram vem do site, do mapa ou da busca do Claude; sem perfil confirmado, a tela mostra "Procurar Instagram". Nunca deduzir o perfil.
+
+`visto_em` marca quando ele viu o lead (a carta ficou uns 2 s na tela); até lá é "Novo". `crm3_agenda` guarda o horário de cada busca automática e quando terminou da última vez: a tela usa isso para prever a próxima, porque o GitHub atrasa horas. Mudou um `cron` nos caçadores? Mudar a linha em `crm3_agenda` também.
 
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
