@@ -517,7 +517,7 @@ function decideComo(c){
  const cs=canaisDe(c),k=cs.includes(canalDe.get(c.id))?canalDe.get(c.id):cs[0];
  return '<section class="como"><h3>'+(c.prototipo?'Protótipo pronto. Falta a mensagem':'Como você quer chamar?')+'</h3>'+(k?
   '<div class="seg" role="group" aria-label="Por onde">'+cs.map(x=>'<button data-canal="'+x+'" aria-pressed="'+(x===k)+'">'+CANAL[x]+'</button>').join('')+'</div>'+
-  '<button class="botao cheio" data-pedetexto="primeira" data-canalvai="'+k+'">Escrever a mensagem</button><p class="sub">Curta e sem link, '+(c.prototipo?'perguntando se pode mandar a ideia.':'perguntando se querem ver uma ideia.')+' Você lê antes.</p>'
+  '<button class="botao cheio" data-pedetexto="primeira" data-canalvai="'+k+'">Escrever a mensagem</button><p class="sub">Curta e sem link, '+(c.prototipo?'perguntando se pode mandar a ideia.':c.tipo==='site'?'dizendo que você já fez uma versão. Se responderem, faz o protótipo logo.':'perguntando se querem ver uma ideia.')+' Você lê antes.</p>'
   :'<p class="sub">Falta um contato. Acha o WhatsApp ou o Instagram aqui em cima.</p>')+
   (c.prototipo||c.tipo!=='site'?'':'<button class="botao" data-pedir="preparar">Prefiro fazer um protótipo antes</button><p class="sub">Copia um pedido pra você colar na conversa com o Claude.</p>')+'</section>';
 }
