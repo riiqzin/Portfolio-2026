@@ -95,8 +95,23 @@ function resumoLeads(){
 /* cada problema tem um desenho e duas ou tres palavras */
 const PROBLEMA={
  sem_titulo:['Sem título','titulo'],texto_pequeno:['Texto pequeno','titulo'],texto_demais:['Texto demais','lista'],sem_rosto:['Sem rosto','pessoa'],capas_iguais:['Capas parecidas','copias'],pouco_contraste:['Pouco contraste','contraste'],frame_solto:['Print do vídeo','imagem'],poluida:['Muita coisa junta','grade'],
- sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Ruim no celular','celular'],vaza_tela:['Sai da tela no celular','celular'],sem_agendamento:['Sem agendamento','agenda'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
+ sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Não adaptado pro celular','celular'],vaza_tela:['Sai da tela no celular','celular'],sem_agendamento:['Sem agendamento online','agenda'],agendamento_fraco:['Agendamento fraco','agenda'],telefone_sem_toque:['Telefone não é botão','fone'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
  falta_precos:['Sem preços','preco'],falta_trabalhos:['Sem fotos dos trabalhos','imagem'],falta_equipe:['Não mostra a equipe','pessoa'],falta_servicos:['Sem lista de serviços','lista'],falta_primeiro_passo:['Não explica como começa','lista'],falta_online:['Não diz se atende online','globo'],falta_horarios:['Sem horários','relogio'],falta_teste:['Sem aula de teste','agenda'],falta_orcamento:['Sem pedido de orçamento','preco'],falta_cardapio:['Sem cardápio','lista'],falta_urgencia:['Sem aviso de urgência','relogio']};
+/* o que cada problema causa a quem visita: possibilidade, nunca certeza */
+const EFEITO={
+ sem_site:'Quem procura no Google não acha uma página deles, só redes sociais ou diretórios.',site_fora:'Quem clica no endereço dá de cara com um erro.',site_vazio:'Quem entra não acha nenhuma informação.',
+ sem_https:'O aviso pode assustar quem entra, ainda mais se tiver que deixar nome e telefone.',sem_celular:'Quem abre pelo telefone precisa ampliar com os dedos para ler.',vaza_tela:'No telefone, a pessoa precisa arrastar a página para os lados.',
+ sem_agendamento:'Para marcar, a pessoa tem que ligar ou escrever e esperar resposta. Fora do horário, pode desistir.',agendamento_fraco:'A pessoa manda o pedido e fica sem saber se o horário existe.',lento:'Quem está no telefone pode sair antes de abrir.',antigo:'Quem visita pode achar que o lugar fechou ou que as informações são velhas.',sem_contato:'Quem quer escrever não sabe por onde.',telefone_sem_toque:'A pessoa precisa decorar ou copiar o número para ligar.',
+ falta_precos:'Quem compara opções não tem ideia de quanto custa.',falta_trabalhos:'Quem não conhece não consegue ver a qualidade do trabalho.',falta_equipe:'A pessoa não sabe quem vai atender.',falta_servicos:'A pessoa não sabe se eles fazem o que ela precisa.',falta_primeiro_passo:'Quem nunca foi não sabe o que esperar.',falta_online:'Quem mora longe não sabe se pode ser atendido.',falta_horarios:'A pessoa pode chegar e encontrar fechado.',falta_teste:'Quem quer experimentar não sabe como.',falta_orcamento:'Quem tem uma ideia não tem por onde contar e pedir o preço.',falta_cardapio:'Quem quer escolher onde comer não vê os pratos.',falta_urgencia:'Numa urgência, a pessoa não sabe o que fazer.'};
+const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Problema',i:PROBLEMA[p.k]?.[1]||'imagem',d:p.d||'',e:EFEITO[p.k]||''}));
+const listaProblemas=x=>'<ul class="lista-prob">'+problemasDe(x).map(p=>'<li><details><summary>'+svg(p.i)+'<b>'+esc(p.t)+'</b></summary><p>'+esc(p.d)+'</p>'+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul><button class="botao" data-copiaprob="'+x.id+'">Copiar os problemas</button>';
+const semSite=x=>(x.problemas||[]).some(p=>/^(sem_site|site_)/.test(p.k));
+function problemas(c){return c.problemas?.length?'<section class="prob"><h3>'+(semSite(c)?'O que falta para eles':'Problemas do site')+'<small>'+c.problemas.length+'</small></h3>'+listaProblemas(c)+'</section>':''}
+/* Texto para ele colar em qualquer IA e escrever a mensagem do jeito dele */
+function textoProblemas(x){
+ return 'Negócio: '+[x.nome,x.descricao,x.cidade].filter(Boolean).join(', ')+'\n'+(x.link&&!ehFace(x.link)?'Site atual: '+x.link+'\n':'')+'\n'+(semSite(x)?'O que falta para eles hoje:':'Problemas do site atual:')+'\n'+problemasDe(x).map((p,i)=>(i+1)+'. '+p.t+'. '+p.d+(p.e?' Na prática: '+p.e:'')).join('\n')+'\n\nUse só estes problemas e não invente outros. Onde diz "não achei", pode existir em outro lugar: fale com cuidado.';
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-copiaprob]');if(!b)return;const x=lista.find(c=>c.id===b.dataset.copiaprob)||leads.find(l=>l.id===b.dataset.copiaprob);if(x)copia(textoProblemas(x),'Problemas copiados')});
 Object.assign(TRACO,{
  volta:'<path d="M9 7 4 12l5 5M4 12h10a5.500 5.500 0 0 1 5.500 5.500V19"/>',frente:'<path d="m9 5 7 7-7 7"/>',
  titulo:'<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/>',pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',copias:'<rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M15.500 5.500v-.500a2 2 0 0 0-2-2H5.500a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2H6"/>',contraste:'<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17Z" fill="currentColor"/>',imagem:'<rect x="3" y="4.500" width="18" height="15" rx="2.500"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 5 4.500"/>',grade:'<path d="M4 4h6.500v6.500H4ZM13.500 4H20v6.500h-6.500ZM4 13.500h6.500V20H4ZM13.500 13.500H20V20h-6.500Z"/>',
@@ -160,10 +175,10 @@ function contatos(l){
 let modo=guarda.ler('ricky_crm_modo')==='lista'?'lista':'cartas',fila=[],cartaNaTela='',ultima=null,seguida=Promise.resolve();const saiu=new Set();
 const porOrdem=(a,b)=>ehNovo(b)-ehNovo(a)||nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em);
 function corpoLead(l){
- const pr=(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
+ const tem=!!l.problemas?.length,pr=tem?problemasDe(l).map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
  return '<div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
-  (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+contatos(l)+
-  '<details><summary>'+svg('ideia')+'Ver a ideia e o texto</summary><div>'+p('A ideia:',l.ideia)+(pr.length?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>';
+  (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+(hs?'<p class="horas">'+svg('relogio')+esc(emDias(hs).map(([d,h])=>d+' '+h).join(', '))+'</p>':'')+contatos(l)+
+  '<details><summary>'+svg('ideia')+'Ver os detalhes</summary><div>'+(tem?listaProblemas(l):'')+p('A ideia:',l.ideia)+(pr.length&&!tem?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>';
 }
 function desenhaCartas(){
  const vivos=novosLeads().filter(l=>!saiu.has(l.id)),ids=new Set(vivos.map(l=>l.id));
@@ -372,7 +387,35 @@ function lugar(c){
  return e?{pais:'us',fuso:FUSO_US[e]||'America/New_York'}:/s[aã]o paulo|brasil/i.test(c.cidade)?{pais:'br',fuso:'America/Sao_Paulo'}:{pais:'it',fuso:'Europe/Rome'};
 }
 /* "ter-sex 9:00-19:00, sab 8:00-16:00" => {2:540,...} minutos da abertura; null = nao sei */
+/* "seg-sex 9:00-13:00, seg-sex 15:00-19:00" (ou "ter a sex 9 às 19") => {1:[[540,780],[900,1140]],...}; null = nao sei */
+function horario(t){
+ const m={},s=(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ for(const [,a,b,h,n,g,o] of s.matchAll(/(dom|seg|ter|qua|qui|sex|sab)[a-z]*(?:\s*(?:-|–|a)\s*(dom|seg|ter|qua|qui|sex|sab)[a-z]*)?\s*:?\s*(?:das?\s+)?(\d{1,2})(?:[:h.](\d{2})?)?\s*(?:-|–|ate|as|a)\s*(\d{1,2})(?:[:h.](\d{2})?)?/g)){
+  const x=h*60+ +(n||0),y=g*60+ +(o||0);if(x>=y||y>1440)continue;
+  let i=DIAS.indexOf(a);const f=b?DIAS.indexOf(b):i;for(let k=0;k<7;k++){(m[i]??=[]).push([x,y]);if(i===f)break;i=(i+1)%7}
+ }
+ for(const k in m)m[k].sort((a,b)=>a[0]-b[0]);
+ return Object.keys(m).length?m:null;
+}
+const horaMin=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0'),SEMANA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+/* dias seguidos com o mesmo horario viram uma linha */
+function emDias(h){
+ const g=[];for(const d of [1,2,3,4,5,6,0]){if(!h[d])continue;const t=h[d].map(([a,b])=>horaMin(a)+' às '+horaMin(b)).join(' e '),u=g.at(-1);if(u&&u.t===t&&(u.b+1)%7===d)u.b=d;else g.push({a:d,b:d,t})}
+ return g.map(x=>{const n=x.a===x.b?SEMANA[x.a]:SEMANA[x.a]+((x.a+1)%7===x.b?' e ':' a ')+SEMANA[x.b];return [n[0].toUpperCase()+n.slice(1),x.t]});
+}
+/* A hora boa para chamar: dias abertos e fechados, se esta aberto agora e uma sugestao */
+function quandoChamar(c){
+ if(c.tipo!=='site')return '';
+ const l=lugar(c),h=horario(c.abre),agora=Date.now(),hj=diaLa(agora,l.fuso),dia=new Date(hj+'T00:00:00Z').getUTCDay(),min=Math.floor((agora-instante(hj,0,l.fuso))/6e4),fer=FERIADOS[l.pais].split(' ').includes(hj.slice(5).replace('-',''));
+ const campo='<div class="refaz"><input class="hora-nova" maxlength="200" autocomplete="off" aria-label="Horário de abertura" placeholder="Ex.: ter a sex 9 às 19, sáb 9 às 13" value="'+esc(c.abre)+'"><button class="botao" data-guardahora>Guardar</button></div>',google='<a class="botao" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(c.nome+' '+c.cidade.replace(', EUA','')+(l.pais==='us'?' hours':' orari'))+'">Ver no Google</a>';
+ const m=c.etapa==='pronto'?melhorHora(c,{tipo:'primeira',canal:'whatsapp'}):null,melhor=m?'<div class="melhor"><b>Melhor hora: '+esc(comLa(m.q,m.fuso))+'</b><p>'+esc(m.porque)+'</p></div>':'';
+ if(!h)return '<section class="quando"><h3>Quando chamar</h3><p>Ainda não achei o horário deles.</p>'+google+'<p class="sub">Achou? Escreve aqui e eu calculo a melhor hora.</p>'+campo+melhor+'</section>';
+ const ag=(h[dia]||[]).find(([a,b])=>min>=a&&min<b),dep=(h[dia]||[]).find(([a])=>a>min),fecha=[1,2,3,4,5,6,0].filter(d=>!h[d]).map(d=>SEMANA[d]);
+ return '<section class="quando"><h3>Quando chamar<span class="'+(ag&&!fer?'aberto':'')+'">'+(fer?'Hoje é feriado ou véspera lá':ag?'Aberto agora, até '+horaMin(ag[1]):dep?'Fechado agora, abre às '+horaMin(dep[0]):'Fechado agora')+'</span></h3><dl>'+emDias(h).map(([d,t])=>'<div><dt>'+d+'</dt><dd>'+t+'</dd></div>').join('')+(fecha.length?'<div class="fecha"><dt>'+esc((fecha.length>1?fecha.slice(0,-1).join(', ')+' e '+fecha.at(-1):fecha[0]).replace(/^./,x=>x.toUpperCase()))+'</dt><dd>Fechado</dd></div>':'')+'</dl>'+melhor+
+  (c.abre_fonte?'<p class="sub">'+esc(c.abre_fonte)+'</p>':'')+'<details class="colar"><summary>Conferir ou mudar o horário</summary><div>'+google+campo+'</div></details></section>';
+}
 function aberturas(t){
+ const h=horario(t);if(h)return Object.fromEntries(Object.entries(h).map(([d,x])=>[d,x[0][0]]));
  const m={},s=(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  for(const [,a,b,h,n] of s.matchAll(/(dom|seg|ter|qua|qui|sex|sab)[a-z]*(?:\s*(?:-|–|a)\s*(dom|seg|ter|qua|qui|sex|sab)[a-z]*)?\s*:?\s*(\d{1,2})(?:[:h.](\d{2}))?/g)){
   if(+h>23||+(n||0)>59)continue;
@@ -387,25 +430,25 @@ function instante(d,min,fuso){
 }
 const diaLa=(t,fuso)=>new Intl.DateTimeFormat('en-CA',{timeZone:fuso}).format(t),soma=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
 const FERIADOS={it:'0101 0106 0425 0501 0602 0815 1004 1101 1208 1224 1225 1226 1231',us:'0101 0619 0704 1224 1225 1231',br:'0101 0421 0501 0907 1012 1102 1115 1120 1224 1225 1231'};
-function diaEnvio(d,c,l,ab){
+function diaEnvio(d,c,l,ab,zap){
  const w=new Date(d+'T00:00:00Z').getUTCDay(),md=d.slice(5).replace('-',''),n=+d.slice(8);
  if(!w||w===6||FERIADOS[l.pais].split(' ').includes(md)||l.pais==='us'&&md.startsWith('11')&&(w===4&&n>21&&n<29||w===5&&n>22&&n<30))return null;
  const loja=c.tipo==='site';if(loja&&ab&&ab[w]==null)return null;if(loja&&!ab&&w===1&&l.pais==='it')return null;
  const epoca=loja&&(l.pais==='it'?md>='1210'||md<='0106'||md>='0808'&&md<='0823':md>='1218'||md<='0102');
- return {bom:w>1&&w<5&&!epoca,epoca:epoca&&(l.pais==='it'&&md>='0808'&&md<='0823'?'férias de agosto':'festas de fim de ano'),min:!loja?600:ab?Math.max(450,Math.min(600,ab[w]-30)):520};
+ return {bom:w>1&&w<5&&!epoca,epoca:epoca&&(l.pais==='it'&&md>='0808'&&md<='0823'?'férias de agosto':'festas de fim de ano'),min:!loja?600:zap?(ab?Math.max(540,ab[w]+30):600):ab?Math.max(450,Math.min(600,ab[w]-30)):520};
 }
 function melhorHora(c,t,agora=Date.now()){
- const l=lugar(c),ab=aberturas(c.abre),d0=diaLa(agora,l.fuso);
+ const l=lugar(c),ab=aberturas(c.abre),d0=diaLa(agora,l.fuso),zap=c.tipo==='site'&&t.canal==='whatsapp'&&t.tipo==='primeira';
  if(t.tipo==='resposta'){
   const h=(agora-instante(d0,0,l.fuso))/36e5;
   if(h>=8&&h<20)return {agora:true,fuso:l.fuso,porque:'Ele está esperando: responder logo vale mais que esperar um horário perfeito.'};
   return {q:instante(h<8?d0:soma(d0,1),510,l.fuso),fuso:l.fuso,porque:'Lá é tarde agora. Assim ele lê logo de manhã.'};
  }
  let cedo,bom;
- for(let i=0;i<60&&!bom;i++){const d=soma(d0,i),x=diaEnvio(d,c,l,ab);if(!x)continue;const q=instante(d,x.min,l.fuso);if(q<agora+6e5)continue;cedo??={q,epoca:x.epoca};if(x.bom)bom={q}}
+ for(let i=0;i<60&&!bom;i++){const d=soma(d0,i),x=diaEnvio(d,c,l,ab,zap);if(!x)continue;const q=instante(d,x.min,l.fuso);if(q<agora+6e5)continue;cedo??={q,epoca:x.epoca};if(x.bom)bom={q}}
  const o=bom||cedo;if(!o)return null;
  return {q:o.q,fuso:l.fuso,cedo:bom&&cedo.q<bom.q?cedo:null,
-  porque:(c.tipo==='site'?(ab?'Chega antes de abrir, quando ainda não tem cliente na frente':'Chega no começo da manhã'):'Meio da manhã, num dia de semana')+(bom&&cedo.epoca?', e depois das '+cedo.epoca:'')+'.'+(c.tipo==='site'&&!ab?' Não sei o horário de abertura: se você colocar em "Editar", eu ajusto.':'')};
+  porque:zap?(ab?'Meia hora depois de abrir, no meio da semana, quando costuma ser mais calmo':'No meio da manhã e no meio da semana')+(bom&&cedo.epoca?', e depois das '+cedo.epoca:'')+'. Serve para WhatsApp e ligação. É um palpite, não uma regra.':(c.tipo==='site'?(ab?'Chega antes de abrir, quando ainda não tem cliente na frente':'Chega no começo da manhã'):'Meio da manhã, num dia de semana')+(bom&&cedo.epoca?', e depois das '+cedo.epoca:'')+'.'+(c.tipo==='site'&&!ab?' Não sei o horário de abertura: se você colocar em "Editar", eu ajusto.':'')};
 }
 const hm=(q,fuso)=>new Date(q).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',...(fuso&&{timeZone:fuso})}),diaHora=q=>new Date(q).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'')+', '+hm(q);
 const comLa=(q,fuso)=>diaHora(q)+(fuso&&hm(q)!==hm(q,fuso)?' ('+hm(q,fuso)+' lá)':'');
@@ -527,7 +570,7 @@ function sobre(c){
  if(!n.startsWith('Lead do caçador'))return '<details class="bloco"'+(c.etapa==='pronto'?' open':'')+'><summary>Anotações</summary><p class="notas">'+esc(n)+'</p></details>';
  const m={},i=n.indexOf('Rascunho:\n');if(i>=0)m.r=n.slice(i+10).trim();
  const livres=[];for(const b of (i>=0?n.slice(0,i):n).split(/\n\n+/).slice(1)){const x=b.match(/^(Problema|Ideia|Outros contatos|Assunto sugerido): ([\s\S]*)/);if(x)m[x[1]]=x[2].trim();else if(b.trim())livres.push(b.trim())}
- return '<section class="sobre"><h3>Por que chamar</h3><dl>'+[['O problema',m.Problema],['O que oferecer',m.Ideia]].filter(x=>x[1]).map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>').join('')+'</dl>'+(livres.length?'<details class="bloco"><summary>O que o caçador achou</summary><p class="notas">'+esc(livres.join('\n\n'))+'</p></details>':'')+(m.r?'<details class="bloco"><summary>Rascunho antigo do caçador</summary><p class="notas">'+esc(m.r)+'</p></details>':'')+'</section>';
+ return '<section class="sobre"><h3>Por que chamar</h3><dl>'+[['O problema',!c.problemas?.length&&m.Problema],['O que oferecer',m.Ideia]].filter(x=>x[1]).map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>').join('')+'</dl>'+(livres.length?'<details class="bloco"><summary>O que o caçador achou</summary><p class="notas">'+esc(livres.join('\n\n'))+'</p></details>':'')+(m.r?'<details class="bloco"><summary>Rascunho antigo do caçador</summary><p class="notas">'+esc(m.r)+'</p></details>':'')+'</section>';
 }
 function visitasDe(c){
  const v=dele(c);if(!c.prototipo||!c.visitas.length&&c.etapa==='pronto')return '';
@@ -539,7 +582,7 @@ function ficha(){
  const wa=c.whatsapp.replace(/\D/g,''),ig=c.instagram.replace(/^@/,'');
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['WhatsApp',wa&&'+'+wa],['Instagram',ig&&'@'+ig],['Link',c.link],['Abre',c.abre],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button><div class="ficha-corpo"><header class="quem-ct"><div class="mini">'+capa(c)+'</div><div><h2>'+esc(c.nome)+'</h2><p class="tipo">'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+(sinal(c)?'<p class="estado">'+esc(sinal(c))+'</p>':'')+'</div></header>'+
- atalhos(c)+deNovo(c)+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+visitasDe(c)+sobre(c)+
+ atalhos(c)+deNovo(c)+(c.etapa==='pronto'?problemas(c)+quandoChamar(c):'')+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+(c.etapa==='pronto'?'':quandoChamar(c)+problemas(c))+visitasDe(c)+sobre(c)+
  '<details class="bloco"><summary>Dados e ajustes</summary><div class="ajustes"><dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  '<label><b>Etapa</b><select data-etapa>'+ETAPAS.map(([i,n])=>'<option value="'+i+'"'+(i===c.etapa?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<div class="acoes">'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+(c.prototipo?'<button class="botao" data-copia="'+SITE+esc(c.prototipo)+'">Copiar link do protótipo</button>':'')+(url(c.email_link)?'<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>':'')+'<button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';previa();
@@ -645,6 +688,7 @@ $('#ficha').addEventListener('click',async e=>{
   else if(b.dataset.canal){canalDe.set(c.id,b.dataset.canal);ficha();$('#ficha .seg [aria-pressed=true]')?.focus()}
   else if('colar' in b.dataset){const x=$('#colar');x.open=true;$('#novoZap').focus()}
   else if(b.dataset.insta){await copiaTexto($('#texto').value);open('https://ig.me/m/'+encodeURIComponent(b.dataset.insta),'_blank','noopener')}
+  else if('guardahora' in b.dataset){const v=b.previousElementSibling.value.trim();if(!horario(v))return avisa('Escreve os dias e as horas. Ex.: ter a sex 9 às 19');b.disabled=true;await salva(c.id,{abre:v,abre_fonte:'Você colocou, em '+new Date().toLocaleDateString('pt-BR')+'.'},'Horário guardado');ficha()}
   else if(b.dataset.guardazap){const n=b.dataset.guardazap;if(!n)return avisa('Esse número não parece completo');b.disabled=true;await salva(c.id,{whatsapp:n},'WhatsApp guardado');ficha()}
   else if(b.dataset.link)poeLink(b.dataset.link);
   else if('copiatexto' in b.dataset)copiaTexto($('#texto').value);
