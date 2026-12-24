@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://portfolio-ricky-mangini.vercel.app/torino-dietista/capa.webp">
 <title>Torino Dietista, prototipo di Ricky Mangini</title>
 <link rel="preload" href="/torino-dietista/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/torino-dietista/dott.webp" as="image">
+<link rel="preload" href="/torino-dietista/martina.webp" as="image">
 <style>
 @font-face{font-family:SC;src:url(/torino-dietista/sofia-sans-condensed.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:SS;src:url(/torino-dietista/sofia-sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}
@@ -40,17 +40,20 @@ h1,h2,h3{font-family:SC,sans-serif;font-weight:800;line-height:.96;letter-spacin
 .apri[aria-expanded=true] span{transform:translateY(4px) rotate(45deg)}.apri[aria-expanded=true] span+span{transform:translateY(-4px) rotate(-45deg)}
 
 /* apertura */
-.apre{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:calc(100svh - var(--testa));background:var(--blu);overflow:hidden}
-.apre .t{padding:clamp(28px,5vh,64px) clamp(20px,4vw,64px) 116px var(--lato);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,34px);align-items:flex-start}
-h1{font-size:clamp(54px,min(8.500vw,16.500vh),168px);line-height:.88;letter-spacing:-.025em;font-weight:850}
-h1 .r{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.1em}h1 .r>span{display:block;animation:sale 1.1s calc(.12s*var(--i)) var(--dolce) backwards}
+.apre{position:relative;min-height:calc(100svh - var(--testa));background:var(--blu);overflow:hidden;--h:min(calc(100svh - var(--testa)),62vw)}
+.apre .t{position:relative;z-index:2;min-height:calc(100svh - var(--testa));padding:clamp(24px,4vh,56px) 0 112px var(--lato);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.200vh,32px);align-items:flex-start;pointer-events:none}.apre .t a{pointer-events:auto}
+h1{font-size:clamp(54px,min(9.800vw,18.500vh),190px);line-height:.86;letter-spacing:-.028em;font-weight:850}
+h1 .r{display:block;overflow:hidden;padding:.04em .04em .12em 0;margin-bottom:-.12em}h1 .r>span{display:block;animation:sale 1.1s calc(.12s*var(--i)) var(--dolce) backwards}
 h1 .b{color:#fff}
 @keyframes sale{from{transform:translateY(110%)}}
-.apre p{font-size:clamp(18px,1.5vw,22px);line-height:1.4;font-weight:550}
+.apre p{font-size:clamp(18px,1.5vw,23px);line-height:1.4;font-weight:550}
 .apre .az{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
-.foto{height:calc(100svh - var(--testa));min-height:560px;aspect-ratio:676/960;max-width:44vw;overflow:hidden;animation:apri 1.3s .15s var(--dolce) backwards}
-.foto img{width:100%;height:112%;object-fit:cover;object-position:50% 0;transform:translateY(calc(var(--p,0)*-9%));animation:zoom 1.9s .15s var(--dolce) backwards}
-@keyframes apri{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes zoom{from{scale:1.18}}
+.scena{isolation:isolate;z-index:1;position:absolute;right:0;bottom:0;width:var(--h);height:var(--h);--cx:62%}
+.piatto{position:absolute;left:var(--cx);top:54%;width:104%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(#93d3e4 0 59%,#7cc7db 59.300% 61%,#86cde0 61.300% 100%);animation:piatto 1.2s .1s var(--dolce) backwards}
+@keyframes piatto{from{scale:0}}
+.lei{position:absolute;z-index:5;right:-1%;bottom:0;height:97%;width:auto;max-width:none;transform:translateY(calc(var(--s,0)*7%));animation:lei 1.300s .35s var(--dolce) backwards}
+@keyframes lei{from{translate:0 60%;opacity:0}30%{opacity:1}}
+.cibo{position:absolute;left:0;top:0;width:calc(var(--h)*var(--w));will-change:transform}
 
 /* citazione */
 .cita{padding:clamp(90px,17vh,190px) var(--lato);text-align:center}
@@ -68,7 +71,10 @@ h1 .b{color:#fff}
 .due .t{display:grid;gap:clamp(18px,3.500vh,36px)}.due p{max-width:23em}
 .due img{mix-blend-mode:multiply;max-height:calc(var(--alt)*.82);margin:auto;will-change:transform}
 .i1{background:var(--c1)}.i1 img{width:min(100%,680px);transform:translateY(calc((1 - var(--p,1))*18%)) rotate(calc((1 - var(--p,1))*-16deg)) scale(calc(.82 + var(--p,1)*.18))}
-.i2{background:var(--c2)}.i2 img{width:auto;transform-origin:50% 100%;transform:translateY(calc((1 - var(--p,1))*46%)) scale(calc(.72 + var(--p,1)*.28))}
+.i1 .t,.i1 img,.i2 .t{position:relative}.i2 .t{z-index:2}.i1 .t{padding-bottom:17vh}.nastro{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.nastro path{fill:none}.nastro text{font:750 27px SC;fill:#2c3437}
+.pausa{height:80svh}.i2+.pausa{height:130svh}
+.i2{background:var(--c2)}.piram{position:relative;justify-self:center;height:calc(var(--alt)*.86);aspect-ratio:714/840;max-width:100%}
+.piram i{position:absolute;background:url(/torino-dietista/piramide.webp);will-change:transform}.piram img{position:absolute;inset:0;width:100%;height:100%;max-height:none;mix-blend-mode:normal;opacity:0}.piram.fatta img{opacity:1}
 .i3{background:var(--c3)}
 .i3 .t{padding-top:clamp(32px,7.500vh,88px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:start}
 .i3 p{padding-top:.4em}
@@ -164,13 +170,13 @@ dialog[open]{animation:su .5s var(--dolce)}@keyframes su{from{opacity:0;transfor
 .firma.fine{opacity:1;visibility:visible}.firma .chi{gap:10px;flex:1}.firma img{width:42px;height:42px;border-radius:9px}.firma .barra{margin-top:3px;width:150px}.firma b{font-size:15.5px;line-height:1.15}.scrivi{width:44px;height:44px}
 body{padding-top:var(--firma)}
 .logo{font-size:29px}.testa .btn{padding:0 17px}
-.apre{grid-template-columns:1fr;min-height:0}.apre .t{padding:34px var(--lato) 30px;gap:20px}
+.apre{--h:min(112vw,820px);padding-bottom:calc(var(--h)*.99)}.apre .t{min-height:0;padding:34px var(--lato) 22px;gap:20px}
 h1{font-size:clamp(46px,16vw,124px)}
-.foto{width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:1/1.12}.foto img{object-position:50% 0}
+.scena{width:100%;--cx:58%}.piatto{width:calc(var(--h)*.98)}
 .cita{padding:84px var(--lato)}
 .idea{border-radius:32px 32px 0 0}
 .due{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:14px;padding-top:34px;padding-bottom:20px}.due .t{gap:14px}
-.due img{max-height:100%;max-width:100%;width:auto!important;height:100%;object-fit:contain}
+.due img{max-height:100%;max-width:100%;width:auto!important;height:100%;object-fit:contain}.i1{padding-bottom:118px!important}.i1 .t{padding-bottom:0}.due{grid-template-rows:auto minmax(0,1fr)}.piram{height:100%;max-height:calc((100vw - 2*var(--lato))*1.176);align-self:end}.piram img{height:100%!important}
 .idea h2{font-size:clamp(42px,13.200vw,92px)}.idea p{font-size:clamp(19px,5.100vw,28px)}
 .i3 .t{grid-template-columns:1fr;padding-top:34px;gap:10px}.strada{bottom:clamp(30px,7vh,64px)}.strada img{height:min(calc(var(--alt)*.42),64vw)}
 .mangia{height:250svh}
@@ -184,7 +190,7 @@ h1{font-size:clamp(46px,16vw,124px)}
 .pagine{grid-template-columns:1fr 1fr}.pagine button{min-height:132px;padding:18px}
 .resto .su{grid-template-columns:1fr}.autore{grid-template-columns:1fr}.autore .btn{flex:1 0 auto}.coda{padding-bottom:40px}
 }
-@media(max-height:560px){.pila::after{display:none}.idea{position:relative;top:0;height:auto;padding-bottom:40px}.idea img{height:260px!important;transform:none!important}.i3{padding-bottom:360px}.mangia,.mangia .fermo{height:auto;position:static}.mangia .fermo{padding-block:60px}.pista{height:560px}.foto{aspect-ratio:1.6}}
+@media(max-height:560px){.pila::after,.pausa,.nastro{display:none}.piram{height:353px}.idea{position:relative;top:0;height:auto;padding-bottom:40px}.idea>img{height:260px!important;transform:none!important}.i3{padding-bottom:360px}.mangia,.mangia .fermo{height:auto;position:static}.mangia .fermo{padding-block:60px}.pista{height:560px}}
 @media(max-width:350px){.logo{font-size:25px}.testa .btn{padding:0 13px}}
 @media(max-width:420px){.mod{grid-template-columns:1fr}.date{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}.sale{opacity:1;transform:none}}
@@ -198,13 +204,13 @@ h1{font-size:clamp(46px,16vw,124px)}
 <a class="btn" href="#prenota">Prenota</a><button class="apri" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button></header>
 <main>
 <section class="apre"><div class="t"><h1 aria-label="La tua salute dipende in gran parte dalle tue scelte"><span class="r" style="--i:0" aria-hidden="true"><span>La tua salute</span></span><span class="r" style="--i:1" aria-hidden="true"><span>dipende in</span></span><span class="r" style="--i:2" aria-hidden="true"><span>gran parte dalle</span></span><span class="r b" style="--i:3" aria-hidden="true"><span>tue scelte</span></span></h1><p>Dott.ssa in Dietistica Mangino Martina</p><div class="az"><a class="btn" href="#prenota">Prenota una visita</a><a class="lin" href="tel:+393664901272">366 4901272</a></div></div>
-<div class="foto"><img src="/torino-dietista/dott.webp" width="676" height="1012" alt="La Dott.ssa Martina Mangino sorride in camice bianco"></div></section>
+<div class="scena"><div class="piatto"></div><img class="cibo" style="--w:0.2" src="/torino-dietista/torre.webp" alt=""><img class="cibo" style="--w:0.16" src="/torino-dietista/kiwi.webp" alt=""><img class="cibo" style="--w:0.085" src="/torino-dietista/mora.webp" alt=""><img class="cibo" style="--w:0.17" src="/torino-dietista/fetta.webp" alt=""><img class="cibo" style="--w:0.11" src="/torino-dietista/lime3.webp" alt=""><img class="cibo" style="--w:0.065" src="/torino-dietista/mirtillo.webp" alt=""><img class="cibo" style="--w:0.1" src="/torino-dietista/lime1.webp" alt=""><img class="lei" src="/torino-dietista/martina.webp" width="676" height="1064" alt="La Dott.ssa Martina Mangino sorride in camice bianco"></div></section>
 
 <section class="cita"><blockquote>“In tutti gli uomini è la mente che dirige il corpo verso la salute o verso la malattia, come verso tutto il resto”</blockquote><cite>Antifonte</cite></section>
 
 <div class="pila">
-<section class="idea due i1"><div class="t"><h2>Servizio dietetico personalizzato</h2><p>per chiunque desideri intervenire positivamente sul proprio comportamento alimentare, senza stravolgere le proprie abitudini</p></div><img src="/torino-dietista/mela.webp" width="796" height="677" alt="Una mela verde avvolta da un metro da sarta"></section>
-<section class="idea due i2"><div class="t"><h2>L’uomo è ciò che mangia<small>Feuerbach</small></h2><p>adotta un’alimentazione corretta per il tuo stile di vita, così potrai raggiungere i tuoi obiettivi in modo più semplice e duraturo</p></div><img src="/torino-dietista/pir.webp" width="714" height="840" alt="Una piramide di pane, pasta, verdura, frutta, pesce e formaggio"></section>
+<section class="idea due i1"><svg class="nastro" aria-hidden="true"><defs><mask id="vis" maskUnits="userSpaceOnUse" x="-200" y="-200" width="4000" height="4000"><path stroke="#fff" stroke-width="60"/></mask><linearGradient id="oro" x2="0" y2="1"><stop stop-color="#e9cf7c"/><stop offset=".5" stop-color="#b8923a"/><stop offset="1" stop-color="#e2c56b"/></linearGradient></defs><g mask="url(#vis)"><path class="omb" stroke="#0b334018" stroke-width="54" transform="translate(0 7)"/><path stroke="#fffefa" stroke-width="54"/><path class="tac" stroke="#2c3437" stroke-width="54" stroke-dasharray="2 10"/><path stroke="#fffefa" stroke-width="35"/><g class="num"></g></g><rect class="punta" x="-3" y="-28" width="30" height="56" rx="4" fill="url(#oro)"/></svg><div class="t"><h2>Servizio dietetico personalizzato</h2><p>per chiunque desideri intervenire positivamente sul proprio comportamento alimentare, senza stravolgere le proprie abitudini</p></div><img src="/torino-dietista/mela.webp" width="796" height="677" alt="Una mela verde avvolta da un metro da sarta"></section><div class="pausa"></div>
+<section class="idea due i2"><div class="t"><h2>L’uomo è ciò che mangia<small>Feuerbach</small></h2><p>adotta un’alimentazione corretta per il tuo stile di vita, così potrai raggiungere i tuoi obiettivi in modo più semplice e duraturo</p></div><div class="piram" role="img" aria-label="Una piramide di pane, pasta, verdura, frutta, pesce e formaggio"><img src="/torino-dietista/piramide.webp" alt="" width="714" height="840"></div></section><div class="pausa"></div>
 <section class="idea i3"><div class="t"><h2>Dieta significa corretto stile di vita</h2><p>prendersi cura di se stessi è il primo passo per la prevenzione e la tutela della salute e dell’armonia fisica. Rispetta il tuo corpo</p></div><div class="strada"><img src="/torino-dietista/bici.webp" width="936" height="708" alt="Una bicicletta fatta di verdure, con due pomodori come ruote"></div></section>
 </div>
 
@@ -242,20 +248,38 @@ new IntersectionObserver(l=>$('.firma').classList.toggle('fine',l[0].isIntersect
 /* citazione parola per parola */
 const bq=$('.cita blockquote');bq.innerHTML=bq.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');const par=$$('span',bq);
 const verbi=$$('.verbi li');
-if(fermo){verbi.forEach(v=>v.classList.add('on'));$('.mangia').style.height='auto';$('.mangia .fermo').style.cssText='position:static;height:auto;padding-block:80px'}
+/* piramide a pezzi: ogni pezzo e' un ritaglio della stessa immagine */
+const pir=$('.piram'),pezzi=["1 87,4 87,60 88,62 91,57 95,15 97,1 95", "1 84,5 74,10 66,16 60,20 61,22 65,25 68,31 67,33 68,30 78,26 82,25 87.5,3 87", "65 82,67 76,74 72,86 73,94 84,94 90,82 97,70 91,65 88", "30 74,33 69,37 67.5,42 71,58 79.5,60 84,56 89,50 89", "37 64,48 68,58 66,66 66,70 69,76 68,80 67,89 73,84 74,75 72.5,67 77,64 84,66 91,62 91,59 86,57 79,45 71", "26 84,28 76,33 76,39 84,37 87,29 88.5", "19 55,22 53,28 49.5,31 51,35 60,30 62,30 66,25 68", "61 58,62 52,70 52,78 54,86 60,84 66,76 66,75 68.5,68 68,66 63,61 62", "30 61,35 60,34 57,42 56.5,43 61,38 64,37 67,33 68.5,30 66", "39 64,43 56,44 50,47 50,53 55,56 60,61 61,59 67,45 68", "51 47,54 45,57 47,59 43,62 43,64 50,64 59,59 62,54 58", "29 50,33 46,38 45.5,43 50,44 56,35 57.5", "63 43,66 42,73 45,71 53,65 52", "23 49,25 38,30 32.5,35 34,31 46,29 50,25 51", "32 47,33 38,42 36,44 37,44 35,50 36,53 41,58 40,59 44,57 47,54 45,52 49,44 50.5,39 46", "31 33,38 29,46 33,46 37,35 37", "37 23,43 22.5,57 29,62 30.5,72 31,75 37,72 42,60 41,55 39,40 33", "27 26,30 22,40 24,41 26,33 32,30 33", "45 21,48 17,56 18,68 30,62 30.5,50 26", "37 22,38 13,41 4,47 3,47 9,51 8,59 12,55 19,48 17,45 23"].map((t,i)=>{const p=t.split(',').map(a=>a.split(' ').map(Number)),X=p.map(a=>a[0]),Y=p.map(a=>a[1]),x=Math.min(...X),y=Math.min(...Y),w=Math.max(...X)-x,h=Math.max(...Y)-y,el=document.createElement('i');
+el.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-size:${1e4/w}% ${1e4/h}%;background-position:${x/(100-w)*100}% ${y/(100-h)*100}%;clip-path:polygon(${p.map(a=>(a[0]-x)/w*100+'% '+(a[1]-y)/h*100+'%').join()})`;pir.prepend(el);const v=i*2.4;return{el,dx:Math.cos(v)*.9,dy:-.75-.35*Math.abs(Math.sin(v)),r:(i%2?1:-1)*(50+i*17%70)}});
+/* i cibi girano intorno a lei: dietro in alto, davanti in basso */
+const cibi=$$('.cibo'),scena=$('.scena'),gira=(t,ap,sc,mx,my)=>{const W=scena.offsetWidth,H=scena.offsetHeight,h=H,st=W<H*.98||innerWidth<=820,cx=W*(st?.56:.62),cy=h*.5,rx=(st?Math.min(W*.43,h*.46):h*.47)*ap*(1+sc*.7),ry=h*.27*ap;
+cibi.forEach((c,i)=>{const a=t*.00022+i*Math.PI*2/cibi.length,z=Math.sin(a),k=.86+z*.2,w=c.offsetWidth,q=c.offsetHeight;c.style.zIndex=z>0?6:3;c.style.transform=`translate(${cx+Math.cos(a)*rx-w/2+mx*(18+z*22)}px,${cy+z*ry+Math.sin(t*.0011+i*2)*h*.012-q/2+my*(10+z*14)-sc*h*.25*(1+i%3*.5)}px) scale(${k*Math.min(1,ap*1.3)}) rotate(${Math.sin(t*.0005+i)*16+sc*(i%2?90:-90)}deg)`})};
+if(fermo){$('.nastro').remove();pir.classList.add('fatta');gira(2600,1,0,0,0);addEventListener('resize',()=>gira(2600,1,0,0,0));$$('.pausa').forEach(x=>x.style.display='none');verbi.forEach(v=>v.classList.add('on'));$('.mangia').style.height='auto';$('.mangia .fermo').style.cssText='position:static;height:auto;padding-block:80px'}
 else{
-const foto=$('.foto img'),i1=$('.i1'),i2=$('.i2'),pila=$('.pila'),i3=$('.i3'),str=$('.strada img'),man=$('.mangia'),pista=$('.pista'),ara=$('.ara'),lime=$$('.lime');let att=0;
+const lei=$('.lei'),[pa1,pa2]=$$('.pausa'),nas=$('.nastro'),vie=$$('path',nas),vis=$('mask path',nas),tac=$('.tac'),num=$('.num'),punta=$('.punta'),mela=$('.i1>img'),i1=$('.i1'),i2=$('.i2'),pila=$('.pila'),i3=$('.i3'),str=$('.strada img'),man=$('.mangia'),pista=$('.pista'),ara=$('.ara'),lime=$$('.lime');let att=0,L1=0;
+const NS='http://www.w3.org/2000/svg',cifre=[];tac.id='via';for(let k=0;k<40;k++){const t=document.createElementNS(NS,'text'),p=document.createElementNS(NS,'textPath');p.setAttribute('href','#via');p.textContent=k+1;t.setAttribute('dy','9');t.setAttribute('text-anchor','middle');t.append(p);num.append(t);cifre.push([t,p])}
+const traccia=()=>{const W=i1.clientWidth,H=i1.clientHeight,x=mela.offsetLeft,y=mela.offsetTop,w=mela.offsetWidth,h=mela.offsetHeight,st=matchMedia('(max-width:820px),(max-width:1100px) and (orientation:portrait)').matches,ey=y+h*.8;
+const d=st?`M-70 ${H-96} C${W*.22} ${H-20} ${W*.42} ${H-120} ${W*.66} ${H-58} S${W+10} ${H-60} ${W+70} ${H-130}`:`M-90 ${ey+60} C${W*.12} ${ey+4} ${W*.22} ${ey+160} ${W*.36} ${ey+78} S${x-60} ${ey-6} ${x+w*.13} ${ey+4}`;vie.forEach(p=>p.setAttribute('d',d));L1=tac.getTotalLength()};
+const nastro=p=>{const s=L1*p,a=L1-s;vis.setAttribute('stroke-dasharray','0 '+a+' '+(s+1)+' 9999');tac.setAttribute('stroke-dashoffset',-a);const q=tac.getPointAtLength(a),r=tac.getPointAtLength(Math.min(L1,a+3));punta.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(r.y-q.y,r.x-q.x)*57.3})`);punta.style.opacity=p>.004?1:0;cifre.forEach(([t,e],k)=>{const o=a+84+k*96;t.style.display=o<L1-14?'':'none';e.setAttribute('startOffset',o)})};
+/* apertura: gira da sola solo quando si vede */
+let vede=true,t0=performance.now(),mx=0,my=0,tx=0,ty=0;const ora=t=>{if(!vede)return;mx+=(tx-mx)*.05;my+=(ty-my)*.05;const e=cl((t-t0-650)/1500);gira(t,1-Math.pow(1-e,3)+Math.sin(e*Math.PI)*.1,cl(scrollY/innerHeight),mx,my);requestAnimationFrame(ora)};
+new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v&&!vede){vede=true;requestAnimationFrame(ora)}else vede=v}).observe(scena);requestAnimationFrame(ora);
+if(matchMedia('(hover:hover)').matches)$('.apre').addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
 const muovi=()=>{att=0;const h=innerHeight,top=parseFloat(getComputedStyle(i1).top)||0;
-foto.style.setProperty('--p',cl(scrollY/h));
+lei.style.setProperty('--s',cl(scrollY/h));
 const r=bq.getBoundingClientRect(),q=cl((h*.86-r.top)/(h*.5+r.height*.35));par.forEach((s,i)=>s.style.setProperty('--o',cl(q*(par.length+5)-i,0,5)/5));
 for(const x of[i1,i2])x.style.setProperty('--p',1-Math.pow(1-cl((h-x.getBoundingClientRect().top)/(h-top)),2));
+const alto=i1.offsetHeight,pinna=x=>x.offsetHeight?cl((top+alto-x.getBoundingClientRect().top)/x.offsetHeight):1;
+nastro(1-Math.pow(1-cl(pinna(pa1)*1.15),1.6));
+const e2=cl((h-i2.getBoundingClientRect().top)/(h-top)),qp=pa2.offsetHeight?.22*e2+.78*cl(pinna(pa2)*1.2):1;pir.classList.toggle('fatta',qp>.985);const G2=pir.offsetWidth;
+pezzi.forEach((z,i)=>{const u=cl((qp-i/pezzi.length*.76)/.22),v=1-Math.pow(1-u,3),f=1-v+Math.sin(u*Math.PI)*-.035;z.el.style.transform=`translate(${z.dx*G2*f}px,${z.dy*G2*1.35*f}px) rotate(${z.r*f}deg)`;z.el.style.opacity=cl(u*5)});
 const fine=pila.getBoundingClientRect().bottom,t3=i3.getBoundingClientRect().top,corsa=h*.7,pin=cl((top+i3.offsetHeight+corsa-fine)/corsa);
 str.style.setProperty('--q',.16*cl((h-t3)/(h-top))+pin*.98);
 const m=man.getBoundingClientRect(),pr=cl((top-m.top)/(m.height-h+top)),ver=pista.offsetWidth<200,L=ver?pista.offsetHeight:pista.offsetWidth,x0=ver?0:0,pos=x0+(L*.97-x0)*cl(pr*1.12);
 ara.style.setProperty('--x',pos+'px');let vic=1;
 lime.forEach((l,i)=>{const c=L*(i+.5)/4,R=ara.offsetWidth/2,d=c-pos,via=d<R*.32;l.classList.toggle('via',via);verbi[i].classList.toggle('on',via);if(d<R*.32&&d>-R*.75)vic=Math.min(vic,Math.abs(d+R*.2)/(R*.55))});
 ara.style.setProperty('--m',cl(1-vic))};
-const chiama=()=>{att||(att=requestAnimationFrame(muovi))};addEventListener('scroll',chiama,{passive:true});addEventListener('resize',chiama);muovi()}
+const chiama=()=>{att||(att=requestAnimationFrame(muovi))};addEventListener('scroll',chiama,{passive:true});addEventListener('resize',()=>{traccia();chiama()});traccia();muovi();document.fonts.ready.then(()=>{traccia();chiama()});addEventListener('load',()=>{traccia();chiama()})}
 /* prenotazione: il giorno decide lo studio */
 const D=$('.date'),li=$('.li'),mod=$('.mod'),err=$('.err'),G=['','Lun','Mar','Mer','Gio','Ven'],ME=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],FE=['1-1','6-1','25-4','1-5','2-6','24-6','15-8','1-11','8-12','25-12','26-12'];let data=null;
 const g=new Date();g.setHours(12,0,0,0);g.setDate(g.getDate()+(g.getDay()===0?1:g.getDay()===6?2:1-g.getDay()));
