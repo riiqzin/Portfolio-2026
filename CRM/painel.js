@@ -23,7 +23,7 @@ const TRACO={
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+TRACO[k]+'</svg>';
 const icone=(k,x='')=>'<span class="ic ic-'+k+' '+x+'">'+svg(k)+'</span>';
 const DA_ETAPA={conversa:'respondeu',pronto:'mandou',enviado:'mandou',fechado:'fechado',nao:'nao'};
-const DA_TAREFA={preparar:'site',followup:'followup',mandar:'mandou',responder:'respondeu'};
+const DA_TAREFA={voltou:'nao',preparar:'site',followup:'followup',mandar:'mandou',responder:'respondeu'};
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
 let senha=guarda.ler(SENHA),lista=[],tipo='',aberto=null,editando=false,vistos=(()=>{try{return JSON.parse(guarda.ler(VISTO))||{}}catch{return {}}})();
 
@@ -31,11 +31,11 @@ async function rpc(nome,dados={}){
  let r;
  try{r=await fetch(API+nome,{method:'POST',headers:{apikey:CHAVE,'Content-Type':'application/json'},body:JSON.stringify({p_key:senha,...dados}),signal:AbortSignal.timeout(20000)})}
  catch{throw Error('fora')}
- if(r.ok)return r.json();
+ if(r.ok)return r.text().then(t=>t?JSON.parse(t):null);
  const e=await r.json().catch(()=>({}));
- throw Error(e.message==='unauthorized'?'senha':e.code==='23505'?'repetido':r.status>=500?'fora':'dados');
+ throw Error(e.message==='unauthorized'?'senha':e.code==='23505'?'repetido':ERROS[e.message]?e.message:r.status>=500?'fora':'dados');
 }
-const ERROS={senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.'};
+const ERROS={senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.',ja_saiu:'Esse texto já saiu ou mudou. Atualize a página.',saindo:'O e-mail está saindo agora. Espera um minuto.',sem_correio:'Falta ligar o Gmail. Clica em "Ligações", no fim da página.',falta_preencher:'Falta preencher o que está entre colchetes.',chave_invalida:'Essa chave não parece do GitHub. Ela começa com github_pat_'};
 const erro=e=>ERROS[e.message]||'Algo deu errado. Atualize a página.';
 let relogio;const avisa=t=>{const a=$('#aviso');a.textContent=t;try{if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}catch{}a.classList.add('on');clearTimeout(relogio);relogio=setTimeout(()=>a.classList.remove('on'),3500)};
 
@@ -258,13 +258,12 @@ function pedido(tipoP,cs){
  return oque+'\n'+cs.map(linha).join('\n')+'\n\nAntes de escrever, lê o núcleo de copy (nucleo-copy/LEIA.md, no repositório cacador-negocios-italia) e segue o processo de lá.\n\nFaz assim:\n'+faz.map((f,i)=>(i+1)+'. '+f).join('\n')+'\n\n(CRM: tabela crm3_clientes no Supabase, projeto PORTFOLIO 2026 LINKS. Instruções no CLAUDE.md do repositório portfolio-2026.)';
 }
 function tarefas(){
- const h=hoje(),l=[],fu=lista.filter(c=>c.followup&&c.followup<=h);
- const resp=lista.filter(c=>c.etapa==='conversa'&&c.respondeu_em&&Date.now()-Date.parse(c.respondeu_em)<5*864e5);
- if(resp.length)l.push({t:'responder',cs:resp,h:nomes(resp)+(resp.length===1?' respondeu':' responderam'),p:'Quanto antes você responder, melhor.'});
- for(const [tp,um,vs] of [['site','negócio local','negócios locais'],['thumb','canal','canais']]){
-  const g=fu.filter(c=>c.tipo===tp);if(!g.length)continue;const ab=g.filter(c=>dele(c).length);
-  l.push({t:'followup',cs:g,h:'Já dá pra mandar follow-up',p:(g.length===1?g[0].nome:plural(g.length,um,vs)+': '+g.map(c=>c.nome).join(', '))+'. Ninguém respondeu ainda'+(ab.length?', mas abriram o site de '+nomes(ab):'')+'.'});
- }
+ const h=hoje(),l=[],pronto=c=>c.texto&&['pronto','erro'].includes(c.texto.estado);
+ const ult=c=>(c.mensagens||[]).find(m=>m.lado==='dele'&&!m.auto),falta=c=>{const m=(c.mensagens||[]).find(m=>m.lado!=='erro'&&!m.auto);return c.etapa==='conversa'&&(m?m.lado==='dele':c.respondeu_em&&Date.now()-Date.parse(c.respondeu_em)<5*864e5)&&!['aprovado','saindo'].includes(c.texto?.estado)};
+ for(const c of lista.filter(falta).sort((a,b)=>Date.parse(b.respondeu_em)-Date.parse(a.respondeu_em))){const m=ult(c);l.push({t:'responder',cs:[c],h:c.nome+' respondeu',fala:m?.texto,p:pronto(c)?'Já tem uma sugestão de resposta pra você ler.':c.texto?'Estou escrevendo uma sugestão.':'Quanto antes você responder, melhor.',b:pronto(c)?'Ver a resposta':'Abrir a conversa'})}
+ for(const c of lista.filter(c=>c.texto?.tipo==='resposta'&&c.texto.estado==='erro'&&!falta(c)))l.push({t:'responder',cs:[c],h:'A resposta pra '+c.nome+' não saiu',p:c.texto.erro,b:'Ver'});
+ for(const c of lista.filter(c=>vence(c)||c.texto?.tipo==='followup'&&pronto(c))){if(['aprovado','saindo'].includes(c.texto?.estado))continue;const v=dele(c).length;l.push({t:'followup',cs:[c],h:'Follow-up: '+c.nome,p:(pronto(c)?'O texto está pronto. Lê e clica em enviar.':c.texto?'Estou escrevendo o texto.':'Não respondeu ainda.')+(v?' Abriram o protótipo '+plural(v,'vez','vezes')+'.':''),b:pronto(c)?'Ler e enviar':'Abrir'})}
+ for(const c of lista.filter(c=>c.etapa==='enviado'&&(c.mensagens||[]).some(m=>m.lado==='erro')&&!(vistos[c.id]>Math.max(...c.mensagens.filter(m=>m.lado==='erro').map(m=>Date.parse(m.quando))))))l.push({t:'voltou',cs:[c],h:'O e-mail pra '+c.nome+' voltou',p:'O endereço pode estar errado ou a caixa cheia.',b:'Ver'});
  const pr=lista.filter(c=>c.etapa==='pronto'&&(!c.proximo_em||c.proximo_em<=h)),m=pr.filter(c=>!semIdeia(c)),si=pr.filter(semIdeia);
  if(si.length)l.push({t:'preparar',cs:si,h:'Preparar a ideia: '+nomes(si),p:'Você escolheu. Falta o protótipo e o texto.'});
  if(m.length)l.push({t:'mandar',cs:m,h:'Pronto pra mandar: '+nomes(m),p:'A primeira mensagem ainda não foi.'});
@@ -303,7 +302,8 @@ function desenha(){
  if(n){const v=dele(n)[0];
   $('#resumo').innerHTML='<button class="abriu" data-abre="'+n.id+'"><span>'+icone('viu','grande')+'<small>Abriram o site</small><strong>'+esc(n.nome.replace(/-/g,'\u2011'))+'</strong><small>'+esc(quando(v.criado_em))+(v.aparelho?', no '+v.aparelho:'')+'. Ficou '+tempo(v.segundos)+' olhando'+(dele(n).some(x=>x.contato)?' e clicou pra falar com você':'')+'.</small>'+(novos.length>1?'<small>Também abriram: '+esc(novos.slice(1).map(c=>c.nome).join(', '))+'.</small>':'')+'<em>Ver detalhes</em></span>'+(foto(n.foto)?'<img src="'+esc(foto(n.foto))+'" alt="">':'')+'</button><div class="foi-eu"><span>Foi você que abriu?</span><button class="botao" data-visita="'+v.id+'" data-minha="true">Fui eu, não contar</button><button class="botao" data-apaga="'+v.id+'">Apagar visita</button></div><p>'+esc(geral)+'.</p>';
  }else $('#resumo').innerHTML='<h1>'+esc(feitas.length?feitas[0].h:ineditos().length?'Chegou lead novo':'Nada de novo por enquanto')+'</h1><p>'+esc(geral?geral[0].toUpperCase()+geral.slice(1)+'.':'')+(feitas.length||ineditos().length?'':' Você não precisa fazer nada hoje.')+'</p>';
- $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa">'+icone(DA_TAREFA[t.t],'grande')+'<h3>'+esc(t.h)+'</h3><p>'+esc(t.p)+'</p><div class="acoes"><button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>'+(t.t==='responder'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma">'+icone('calma','grande')+'<h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
+ $('#semGmail').hidden=!!ligacoes.correio_em;
+ $('#agora').innerHTML=feitas.length?feitas.map((t,i)=>'<article class="tarefa">'+icone(DA_TAREFA[t.t],'grande')+'<h3>'+esc(t.h)+'</h3>'+(t.fala?'<p class="fala">'+esc(t.fala.length>220?t.fala.slice(0,220)+'…':t.fala)+'</p>':'')+'<p>'+esc(t.p)+'</p><div class="acoes">'+(t.b?'<button class="botao cheio" data-abre="'+t.cs[0].id+'">'+t.b+'</button>':'<button class="botao cheio" data-pedido="'+i+'">Copiar pedido pro Claude</button>')+(t.t==='responder'||t.t==='voltou'||t.cs[0].texto&&t.t==='followup'?'':'<button class="botao" data-adia="'+i+'">Agora não</button>')+'</div></article>').join(''):'<div class="calma">'+icone('calma','grande')+'<h3>Nada por hoje</h3><p>'+(prox.length?'O próximo passo é '+esc(diaSemana(prox[0].d))+'. Aparece aqui no dia.':'Quando tiver algo pra fazer, aparece aqui.')+'</p></div>';
  $('#feed').innerHTML=acontecimentos().map(x=>'<li class="'+(x.v==='viu'||x.v==='respondeu'?'viu':'')+'"><button '+(x.cs.length===1?'data-abre="'+x.cs[0].id+'"':'data-rola')+'>'+icone(x.v)+'<span>'+(x.v==='viu'&&nova(x.cs[0])&&Date.parse(x.q)>(vistos[x.cs[0].id]||0)?'<span class="marca-nova">Novo</span>':'')+'<b>'+esc(x.txt)+'</b><small>'+esc(quando(x.q,x.cs.length===1))+'</small></span></button></li>').join('')||'<li><small>Ainda não aconteceu nada.</small></li>';
  $('#depois').innerHTML=prox.slice(0,4).map(x=>'<li>'+icone(x.k,'falta')+'<span><b>'+esc(x.txt)+'</b><small>'+esc(diaSemana(x.d))+'</small></span></li>').join('')||'<li><small>Nada marcado.</small></li>';
  const q=$('#busca').value.trim().toLowerCase(),itens=lista.filter(c=>(!tipo||c.tipo===tipo)&&(!q||[c.nome,c.descricao,c.cidade,c.contato,c.email].join(' ').toLowerCase().includes(q)));
@@ -320,6 +320,62 @@ function contador(){
  try{total?navigator.setAppBadge?.(total):navigator.clearAppBadge?.()}catch{}
 }
 
+/* ---- Textos (follow-up e resposta) e conversa. O escritor deixa pronto; so sai com o clique do Ricky ---- */
+let ligacoes={correio:false,correio_em:null,github:false};const mexidos=new Map();
+const gmailVivo=()=>!!ligacoes.correio_em&&Date.now()-Date.parse(ligacoes.correio_em)<36e5;
+const vence=c=>!!c.followup&&c.followup<=hoje();
+const dizEstado=t=>({pedido:'Escrevendo',escrevendo:'Escrevendo',pronto:'Texto pronto pra você ler',aprovado:'Saindo em até 5 minutos',saindo:'Saindo agora',erro:'Não saiu'}[t.estado]);
+function cartaoTexto(c){
+ const t=c.texto,zap=c.whatsapp.replace(/\D/g,''),tit=t&&(t.tipo==='followup'?'Follow-up':'Sua resposta');
+ if(!t){
+  const k=c.etapa==='conversa'?'resposta':vence(c)?'followup':'';if(!k)return '';
+  return '<section class="tarefa"><h3>'+(k==='resposta'?'Quer ajuda pra responder?':'Já dá pra mandar follow-up')+'</h3><p>Eu preparo um texto e você decide.</p><div class="acoes"><button class="botao cheio" data-pedetexto="'+k+'">'+(k==='resposta'?'Sugerir resposta':'Escrever follow-up')+'</button></div></section>';
+ }
+ if(t.estado==='pedido'||t.estado==='escrevendo')return '<section class="tarefa"><h3>'+tit+': escrevendo</h3><p>'+(ligacoes.github?'Fica pronto em uns 3 minutos. Pode fechar, eu guardo aqui.':'Fica pronto nas próximas horas. Pra sair na hora, termina o passo 2 em "Ligações", no fim da página.')+'</p></section>';
+ if(t.estado==='aprovado')return '<section class="tarefa"><h3>Sai em até 5 minutos</h3><p>Vai para '+esc(t.para)+', na mesma conversa.'+(gmailVivo()?'':' O Gmail não dá sinal há um tempo. Confere em "Ligações".')+'</p><p class="notas fala">'+esc(t.texto_final)+'</p><div class="acoes"><button class="botao" data-texto="cancelar">Cancelar o envio</button></div></section>';
+ if(t.estado==='saindo')return '<section class="tarefa"><h3>Saindo agora</h3><p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'Está demorando. Olha nos Enviados do Gmail se já foi.':'O Gmail está enviando.')+'</p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'<div class="acoes"><button class="botao cheio" data-texto="mandei">Já foi</button></div>':'')+'</section>';
+ const email=t.canal==='email';
+ return '<section class="texto-pronto"><h3>'+tit+'</h3>'+(t.erro?'<p class="erro">'+esc(t.erro)+'</p>':'')+(t.nota?'<p class="recado">'+esc(t.nota)+'</p>':'')+
+  '<textarea id="texto" aria-label="'+tit+'" maxlength="6000">'+esc(mexidos.get(t.id)??t.texto_final)+'</textarea>'+
+  '<p class="sub">'+(email?'Vai para '+esc(t.para)+', na mesma conversa do Gmail.':'É pra mandar no WhatsApp.')+' Pode mudar à vontade: eu aprendo com o que você muda.</p>'+
+  '<div class="acoes">'+(email?'<button class="botao cheio" data-texto="aprovar">'+svg('mandou')+'Enviar</button>':(zap?'<button class="botao cheio" data-zap="'+zap+'">Abrir no WhatsApp</button>':'')+'<button class="botao '+(zap?'':'cheio')+'" data-texto="mandei">Já mandei</button>')+'<button class="botao" data-copiatexto>Copiar</button><button class="botao" data-texto="descartar">'+(t.tipo==='followup'?'Agora não':'Descartar')+'</button></div>'+
+  (t.traducao?'<details><summary>Ver em português</summary><p class="notas">'+esc(t.traducao)+'</p></details>':'')+
+  (t.parecer?'<details><summary>O que o leitor no papel do dono achou do primeiro rascunho</summary><p>'+esc(t.parecer)+'</p><p class="sub">O texto acima já foi corrigido depois disso.</p></details>':'')+
+  '<details><summary>Pedir outra versão</summary><div class="refaz"><input id="refaz" maxlength="500" aria-label="O que mudar" placeholder="Ex.: mais curto, falar do agendamento"><button class="botao" data-pedetexto="'+t.tipo+'">Refazer</button></div></details></section>';
+}
+function conversa(c){
+ const ms=c.mensagens||[];
+ return (ms.length?'<section><h3>Conversa</h3><ol class="conversa">'+[...ms].reverse().map((m,i)=>{const longo=m.texto.length>420&&i<ms.length-1;return '<li class="'+m.lado+(m.auto?' auto':'')+'"><small>'+(m.lado==='meu'?'Você':m.lado==='erro'?'O e-mail voltou':m.auto?'Resposta automática':esc(c.nome))+', '+esc(quando(m.quando))+(m.canal==='whatsapp'?', no WhatsApp':'')+'</small>'+(longo?'<details><summary>'+esc(m.texto.slice(0,160))+'…</summary><p>'+esc(m.texto)+'</p></details>':'<p>'+esc(m.texto)+'</p>')+'</li>'}).join('')+'</ol></section>':'')+
+  (c.etapa==='pronto'&&!c.enviado_em?'':'<details class="zap"><summary>Respondeu no WhatsApp?</summary><div><textarea id="zap" maxlength="8000" aria-label="Mensagem do WhatsApp" placeholder="Cola aqui o que a pessoa escreveu"></textarea><button class="botao" data-colazap>Marcar que respondeu</button><p class="sub">Com a mensagem colada, eu já preparo uma sugestão. Sem ela, só marco.</p></div></details>');
+}
+let depressa;
+function apressa(){clearTimeout(depressa);if(lista.some(c=>c.texto&&['pedido','escrevendo','aprovado','saindo'].includes(c.texto.estado)))depressa=setTimeout(()=>{if(senha&&document.visibilityState==='visible')atualiza().catch(()=>{})},20000)}
+
+/* Passo a passo para ligar o Gmail e o GitHub */
+async function painelLigacoes(){
+ try{ligacoes=await rpc('crm3_ligacoes')||ligacoes}catch(x){return avisa(erro(x))}
+ const d=$('#ajuda'),g=ligacoes,vivo=gmailVivo();
+ d.innerHTML='<h2>Ligações</h2><section class="liga"><h3>1. Gmail '+(vivo?'<span class="ok">Ligado</span>':g.correio_em?'<span class="falta">Sem sinal desde '+esc(quando(g.correio_em))+'</span>':'<span class="falta">Falta ligar</span>')+'</h3><p>Marca sozinho o que você mandou, mostra as respostas e envia quando você clica.</p>'+
+  '<details'+(vivo?'':' open')+'><summary>'+(vivo?'Ligar de novo':'Como ligar, uma vez só')+'</summary><ol><li>'+(vivo?'Isto desliga o código atual. ':'')+'<button class="botao" data-liga="script">Copiar o código</button></li><li>Abre <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> com a conta do Gmail que manda os e-mails</li><li>Apaga o que estiver lá, cola o código e salva (Ctrl+S)</li><li>Na esquerda, em <b>Serviços</b>, clica no <b>+</b>, escolhe <b>Gmail API</b> e <b>Adicionar</b></li><li>Em cima, escolhe <b>ligar</b> na lista de funções e clica em <b>Executar</b></li><li>Autoriza com a sua conta. O Google avisa que o app não foi verificado, porque é um código seu: <b>Avançado</b> e depois <b>Acessar</b></li></ol><p class="sub">Não mostre o código a ninguém: ele tem uma chave só sua.</p></details></section>'+
+  '<section class="liga"><h3>2. Textos na hora '+(g.github?'<span class="ok">Ligado</span>':g.github_testando?'<span class="falta">Testando</span>':'<span class="falta">Opcional</span>')+'</h3><p>Sem isto, os textos ficam prontos algumas vezes por dia. Com isto, em uns 3 minutos.</p>'+
+  '<details><summary>'+(g.github?'Trocar a chave':'Como ligar')+'</summary><ol><li>Abre a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">página de chaves do GitHub</a></li><li>Nome: <b>CRM</b>. Validade: 1 ano</li><li>Em <b>Repository access</b>, só o <b>cacador-negocios-italia</b></li><li>Em <b>Permissions</b>, adiciona <b>Actions</b> com <b>Read and write</b></li><li>Gera, copia e cola aqui:</li></ol><form id="formChave"><input id="chaveGit" type="password" autocomplete="off" aria-label="Chave do GitHub" placeholder="github_pat_..."><button class="botao">Salvar</button></form><p class="erro" role="alert">'+(g.github_resposta&&!g.github?'O GitHub recusou a chave. Confere o repositório e a permissão Actions.':'')+'</p></details></section><button class="botao cheio" data-liga="fecha">Fechar</button>';
+ if(!d.open)d.showModal();
+}
+$('#ajuda').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-liga]');if(!b)return;
+ if(b.dataset.liga==='fecha')return $('#ajuda').close();
+ if(ligacoes.correio_em&&gmailVivo()&&!confirm('O Gmail já está ligado. Copiar de novo desliga o código atual. Continuar?'))return;
+ b.disabled=true;
+ try{const t=await fetch('/CRM/correio.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('fora');return r.text()}),k=await rpc('crm3_correio_chave');ligacoes.correio_em=null;await copia(t.replace('COLE_A_CHAVE',k),'Código copiado');b.textContent='Copiado! Agora o passo 2'}
+ catch(x){avisa(erro(x))}finally{b.disabled=false}
+});
+$('#ajuda').addEventListener('submit',async e=>{
+ e.preventDefault();const b=e.target.querySelector('button'),er=$('#ajuda .erro');b.disabled=true;er.textContent='';
+ try{await rpc('crm3_github',{p_token:$('#chaveGit').value.trim()});$('#chaveGit').value='';er.textContent='Testando a chave...';await new Promise(f=>setTimeout(f,5000));await painelLigacoes()}
+ catch(x){er.textContent=erro(x)}finally{b.disabled=false}
+});
+$('#ligacoes').onclick=$('#semGmail').onclick=painelLigacoes;
+
 function ficha(){
  const c=lista.find(x=>x.id===aberto);if(!c)return;
  const v=dele(c),ig=c.instagram.replace(/^@/,''),wa=c.whatsapp.replace(/\D/g,'');
@@ -332,7 +388,7 @@ function ficha(){
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
- (c.etapa==='fechado'||c.etapa==='nao'?'':'<section class="tarefa"><h3>'+esc(c.etapa==='pronto'||c.etapa==='conversa'?sinal(c):c.followup?(c.followup<=hoje()?'Já dá pra mandar follow-up':'Follow-up em '+dataCurta(c.followup)):'Sem mais follow-up por agora')+'</h3><p>'+(c.followups?'Você já mandou '+plural(c.followups,'follow-up','follow-ups')+'. ':'')+'Copia o pedido e cola na conversa com o Claude.</p><div class="acoes"><button class="botao cheio" data-pedir="'+(semIdeia(c)?'preparar':c.etapa==='pronto'?'mandar':c.etapa==='conversa'?'responder':'followup')+'">Copiar pedido pro Claude</button></div></section>')+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
+ (c.etapa==='pronto'?'<section class="tarefa"><h3>'+esc(sinal(c))+'</h3><p>'+(ligacoes.correio_em&&c.email&&!semIdeia(c)?'Quando você mandar pelo Gmail, eu marco sozinho.':'Copia o pedido e cola na conversa com o Claude.')+'</p><div class="acoes"><button class="botao cheio" data-pedir="'+(semIdeia(c)?'preparar':'mandar')+'">Copiar pedido pro Claude</button></div></section>':cartaoTexto(c))+conversa(c)+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
  '<dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  (c.notas?'<section><h3>Anotações</h3><p class="notas">'+esc(c.notas)+'</p></section>':'')+
  '<details><summary>Mexer à mão</summary><div>'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+
@@ -385,10 +441,10 @@ $('#ligar').onclick=async e=>{
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(!senha)return;atualiza().then(()=>{if(e.data&&e.data.abre)abre(e.data.abre)}).catch(()=>{})});
 
 async function atualiza(){
- const [a,b,g]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads),rpc('crm3_agenda_lista').catch(()=>agenda)]);lista=a;leads=b;agenda=g;
+ const [a,b,g,k]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads),rpc('crm3_agenda_lista').catch(()=>agenda),rpc('crm3_ligacoes').catch(()=>ligacoes)]);lista=a;leads=b;agenda=g;ligacoes=k||ligacoes;
  guarda.por(MEU,'1');
  $('#estado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
- desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select')))ficha();
+ desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select,textarea,input'))&&!$('#zap')?.value&&!$('#refaz')?.value)ficha();apressa();
 }
 async function salva(id,dados,msg){lista=await rpc('crm3_salvar',{p_id:id,p_dados:dados});desenha();if(msg)avisa(msg)}
 function mostraEntrada(t=''){$('#app').hidden=true;$('#entrada').hidden=false;$('#erroEntrada').textContent=t}
@@ -430,6 +486,13 @@ $('#ficha').addEventListener('click',async e=>{
   else if('volta' in b.dataset){editando=false;ficha()}
   else if('edita' in b.dataset){formulario(c);d.scrollTop=0}
   else if(b.dataset.copia)copia(b.dataset.copia,'Link copiado');
+  else if(b.dataset.pedetexto){b.disabled=true;const i=$('#refaz')?.value.trim()||'',t=c.texto;lista=await rpc('crm3_texto_pedir',{p_cliente:c.id,p_tipo:b.dataset.pedetexto,p_canal:t?.canal||(c.mensagens?.[0]?.canal||'email'),p_instrucao:i});if(t)mexidos.delete(t.id);desenha();ficha();avisa('Pedido feito')}
+  else if(b.dataset.texto){const a=b.dataset.texto,t=c.texto,v=$('#texto')?.value??t.texto_final;
+   if((a==='aprovar'||a==='mandei')&&/\[PREENCHER/i.test(v)){avisa(ERROS.falta_preencher);$('#texto')?.focus();return}
+   b.disabled=true;lista=await rpc('crm3_texto_decidir',{p_id:t.id,p_acao:a,p_texto:v});mexidos.delete(t.id);if(a==='cancelar')mexidos.set(t.id,t.texto_final);desenha();ficha();avisa({aprovar:'Sai em até 5 minutos. Dá pra cancelar',cancelar:'Envio cancelado',descartar:'Texto descartado',mandei:'Anotado'}[a])}
+  else if('copiatexto' in b.dataset)copia($('#texto').value,'Texto copiado');
+  else if(b.dataset.zap)open('https://wa.me/'+b.dataset.zap+'?text='+encodeURIComponent($('#texto').value),'_blank','noopener');
+  else if('colazap' in b.dataset){b.disabled=true;const v=$('#zap').value.trim();lista=await rpc('crm3_zap',{p_cliente:c.id,p_texto:v});desenha();ficha();avisa(v?'Marcado. Já estou preparando a resposta':'Marcado como respondeu')}
   else if(b.dataset.pedir)copia(pedido(b.dataset.pedir,[c]),'Copiado! Agora cola na conversa com o Claude');
   else if('followei' in b.dataset){b.disabled=true;await salva(c.id,{followups:Math.min(c.followups+1,5),followup_em:new Date().toISOString(),followup_adiado:null},'Follow-up marcado');ficha()}
   else if('mandei' in b.dataset){b.disabled=true;await salva(c.id,{etapa:'enviado',enviado_em:new Date().toISOString(),proximo:'',proximo_em:null},'Marcado como mandado');ficha()}
@@ -437,6 +500,7 @@ $('#ficha').addEventListener('click',async e=>{
   else if('arquiva' in b.dataset&&confirm('Arquivar '+c.nome+'? O contato sai da tela, mas continua guardado.')){await salva(c.id,{arquivado:true},'Arquivado');d.close()}
  }catch(x){b.disabled=false;avisa(erro(x))}
 });
+$('#ficha').addEventListener('input',e=>{if(e.target.id==='texto'){const t=lista.find(x=>x.id===aberto)?.texto;if(t)mexidos.set(t.id,e.target.value)}});
 $('#ficha').addEventListener('change',async e=>{
  if(!('etapa' in e.target.dataset))return;const c=lista.find(x=>x.id===aberto),et=e.target.value,p={etapa:et},agora=new Date().toISOString();
  if(et==='enviado'&&!c.enviado_em)p.enviado_em=agora;if(et==='conversa'&&!c.respondeu_em)p.respondeu_em=agora;

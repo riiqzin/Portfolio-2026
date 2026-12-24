@@ -27,10 +27,17 @@ Três abas (`#inicio`, `#leads`, `#acessos`). Leads abre em "Um por um" (arrasta
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
 
-Quando ele colar o pedido: conferir respostas no Gmail, mostrar os textos, **esperar o ok** e só então mandar na mesma conversa. Depois gravar `{"followups":<atual+1>,"followup_em":"...","followup_adiado":null}`.
+Só contatos **com protótipo** têm follow-up (pedido do Ricky, 24/12/2026).
+
+## Correio e textos prontos
+- `CRM/correio.txt` é o código que o Ricky cola no script.google.com. Roda no Gmail dele a cada 5 minutos com chave própria (só o hash fica em `crm3_privado`): grava envios, respostas e erros de entrega em `crm3_mensagens` e muda a etapa sozinho. Mudou o arquivo? Ele precisa copiar de novo em "Ligações".
+- `crm3_textos` é a fila: pedido, escrevendo, pronto, aprovado, saindo, enviado (ou descartado, erro). O `pg_cron` pede os follow-ups do dia às 6h07 UTC; uma resposta nova pede a sugestão na hora. Quem escreve é o workflow `mensagens.yml` do `cacador-negocios-italia` (escritor, leitor no papel do dono, correção), pela função `crm3-textos`.
+- **Nada sai sem o clique "Enviar" do Ricky.** Nunca pôr um texto em `aprovado` por SQL. Cada texto é entregue ao Gmail uma única vez; se falhar, ele confere nos Enviados.
+- Textos que ele muda antes de enviar voltam como exemplo para o escritor.
+- WhatsApp é manual: ele cola a mensagem na ficha.
 
 ## Avisos no aparelho
-Visita nova ou resposta dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. Não há lembrete diário (o Ricky pediu para tirar em 24/12/2026).
+Visita nova, resposta ou e-mail que voltou dispara `crm3_avisar`, que chama a função `crm3-avisos` do Supabase. Não há lembrete diário (o Ricky pediu para tirar em 24/12/2026).
 
 ## Escrever para clientes
 Antes de qualquer mensagem (primeira, follow-up ou resposta), ler `nucleo-copy/LEIA.md` no repositório privado `riiqzin/cacador-negocios-italia` e seguir o processo. Sem acesso a ele, pedir ao Ricky para adicionar o repositório à conversa.

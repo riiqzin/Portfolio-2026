@@ -1,0 +1,115 @@
+/* Correio do Ricky CRM. Roda dentro do seu Gmail, a cada 5 minutos.
+   - Vê o que você mandou e o que responderam, só dos contatos que estão no CRM.
+   - Envia somente o texto em que você clicou "Enviar" no CRM.
+   Não mostre este código a ninguém: a chave abaixo é só sua. Para desligar, rode a função "desligar". */
+var CHAVE = 'COLE_A_CHAVE';
+var API = 'https://crjnawbtlwtruwwzbkzk.supabase.co/rest/v1/rpc/';
+var PUBLICA = 'sb_publishable_jI_JTaDvip_9t9qCTNqzqQ_eGH03OiR';
+/* provedores comuns: neles só vale o endereço exato, nunca "qualquer pessoa do mesmo domínio" */
+var COMUNS = /^(gmail|googlemail|hotmail|outlook|live|msn|yahoo|ymail|icloud|me|mac|aol|proton|protonmail|gmx|libero|virgilio|tiscali|alice|tin|fastwebnet|inwind|iol|email|mail|comcast|att|sbcglobal|verizon|bellsouth|cox|uol|bol|terra)\./;
+
+function ligar() {
+  if (typeof Gmail === 'undefined') throw new Error('Falta um passo: em "Serviços", à esquerda, clique no + e adicione "Gmail API". Depois rode "ligar" de novo.');
+  desligar();
+  ScriptApp.newTrigger('correio').timeBased().everyMinutes(5).create();
+  PropertiesService.getScriptProperties().deleteAllProperties();
+  correio();
+  Logger.log('Pronto! O Gmail está ligado ao CRM.');
+}
+
+function desligar() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'correio') ScriptApp.deleteTrigger(t); });
+}
+
+function correio() {
+  var trava = LockService.getScriptLock();
+  if (!trava.tryLock(1000)) return;
+  try {
+    var r = chama('crm3_correio_lista', {});
+    procura(r.contatos);
+    r.enviar.forEach(envia);
+  } finally { trava.releaseLock(); }
+}
+
+function chama(nome, dados) {
+  dados.p_token = CHAVE;
+  var r = UrlFetchApp.fetch(API + nome, { method: 'post', contentType: 'application/json', headers: { apikey: PUBLICA }, payload: JSON.stringify(dados), muteHttpExceptions: true });
+  if (r.getResponseCode() >= 300) throw new Error('O CRM não respondeu (' + r.getResponseCode() + '). Se persistir, copie o código de novo no CRM.');
+  var t = r.getContentText();
+  return t ? JSON.parse(t) : null;
+}
+
+/* Olha tudo dos últimos 40 dias na primeira vez, uma vez por dia e quando entra contato novo. No resto, só o que mudou. */
+function procura(contatos) {
+  if (!contatos.length) return;
+  var p = PropertiesService.getScriptProperties(), agora = Date.now(), ultima = Number(p.getProperty('ultima') || 0), completa = Number(p.getProperty('completa') || 0);
+  var quais = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, JSON.stringify(contatos)));
+  var tudo = quais !== p.getProperty('contatos') || agora - completa > 864e5;
+  var desde = tudo ? agora - 40 * 864e5 : ultima - 15 * 6e4, eu = [Session.getEffectiveUser().getEmail()].concat(GmailApp.getAliases()).map(function (x) { return x.toLowerCase(); });
+  var vistas = {}, achadas = [];
+  for (var i = 0; i < contatos.length; i += 15) {
+    var parte = contatos.slice(i, i + 15), termos = [];
+    parte.forEach(function (c) { var a = alvo(c.email); termos.push('from:' + a, 'to:' + a); });
+    var conversas = GmailApp.search('in:anywhere -in:drafts newer_than:' + (tudo ? 40 : 3) + 'd {' + termos.join(' ') + '}', 0, 100);
+    conversas.forEach(function (t) {
+      if (vistas[t.getId()] || t.getLastMessageDate().getTime() < desde) return;
+      vistas[t.getId()] = 1;
+      var ms = t.getMessages().filter(function (m) { return !m.isDraft(); }), dono = null;
+      ms.forEach(function (m) { if (!dono) dono = acha(contatos, m.getFrom() + ',' + m.getTo()); });
+      if (!dono) return;
+      var pessoas = {};
+      ms.forEach(function (m) {
+        var de = endereco(m.getFrom()), meu = eu.indexOf(de) >= 0, sistema = /^(mailer-daemon|postmaster)@/.test(de);
+        if (!meu && !sistema) pessoas[de] = 1;
+        if (m.getDate().getTime() < desde) return;
+        /* encaminhei para outra pessoa: não é mensagem para o cliente */
+        var para = (m.getTo() + ',' + m.getCc()).toLowerCase();
+        if (meu && !acha([dono], para) && !Object.keys(pessoas).some(function (x) { return para.indexOf(x) >= 0; })) return;
+        var auto = !meu && !sistema && (/auto-(replied|generated)/i.test(m.getHeader('Auto-Submitted')) || !!m.getHeader('X-Autoreply') || /auto_reply|bulk|junk/i.test(m.getHeader('Precedence')));
+        achadas.push({ cliente: dono.id, lado: meu ? 'meu' : sistema ? 'erro' : 'dele', auto: auto, gmail_id: m.getId(), thread: t.getId(), rfc_id: m.getHeader('Message-ID') || '', de: de, assunto: m.getSubject(), texto: limpa(m.getPlainBody()), quando: m.getDate().toISOString() });
+      });
+    });
+  }
+  achadas.sort(function (a, b) { return a.quando < b.quando ? -1 : 1; });
+  for (var k = 0; k < achadas.length; k += 50) chama('crm3_correio_recebe', { p: achadas.slice(k, k + 50) });
+  p.setProperty('ultima', String(agora)); p.setProperty('contatos', quais);
+  if (tudo) p.setProperty('completa', String(agora));
+}
+
+function alvo(email) { var d = email.split('@')[1]; return COMUNS.test(d) ? email : d; }
+function endereco(x) { var m = /<([^>]+)>/.exec(x); return (m ? m[1] : x).trim().toLowerCase(); }
+function acha(contatos, texto) {
+  var es = (String(texto).toLowerCase().match(/[^\s<>,;"']+@[^\s<>,;"']+/g) || []);
+  function busca(f) { return contatos.filter(function (c) { return es.some(function (e) { return f(c, e); }); })[0]; }
+  return busca(function (c, e) { return e === c.email; }) || busca(function (c, e) { var a = alvo(c.email); return a !== c.email && e.split('@')[1] === a; }) || null;
+}
+/* tira a mensagem antiga citada embaixo da resposta */
+function limpa(t) {
+  var linhas = String(t || '').replace(/\r/g, '').split('\n'), fim = linhas.length;
+  for (var i = 0; i < linhas.length; i++) {
+    var duas = (linhas[i] + ' ' + (linhas[i + 1] || '')).trim();
+    if (/^(il|on|em|el|le|am)\s.{5,200}(ha scritto|wrote|escreveu|escribió|a écrit|schrieb)\s*:\s*$/i.test(linhas[i].trim()) || /^(il|on|em)\s.{5,200}(ha scritto|wrote|escreveu)\s*:\s*$/i.test(duas) || /^-{2,}\s*(original message|messaggio originale|mensagem original)/i.test(linhas[i]) || (i > 0 && /^>/.test(linhas[i]))) { fim = i; break; }
+  }
+  return linhas.slice(0, fim).join('\n').trim().slice(0, 8000);
+}
+
+/* O CRM entrega cada texto uma única vez. Se algo falhar no meio, ele não tenta de novo sozinho. */
+function envia(id) {
+  var m = chama('crm3_correio_pega', { p_id: id });
+  if (!m) return;
+  var r, erro = '', assunto = umaLinha(m.assunto).replace(/^\s*((re|r|fwd|fw)\s*:\s*)+/i, '');
+  if (!m.thread) erro = 'Não achei a conversa original no Gmail. Copie o texto e mande por lá.';
+  else try {
+    var limite = 'ricky' + Utilities.getUuid().replace(/-/g, ''), b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8).replace(/(.{76})/g, '$1\r\n'); };
+    var cab = ['To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode('Re: ' + assunto, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
+    if (m.rfc_id) cab.push('In-Reply-To: ' + umaLinha(m.rfc_id), 'References: ' + umaLinha(m.rfc_id));
+    var corpo = cab.join('\r\n') + '\r\n\r\n' + [['plain', m.texto], ['html', html(m.texto)]].map(function (x) { return '--' + limite + '\r\nContent-Type: text/' + x[0] + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + b64(x[1]) + '\r\n'; }).join('') + '--' + limite + '--';
+    r = Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(corpo, Utilities.Charset.UTF_8), threadId: m.thread }, 'me');
+  } catch (e) { erro = 'O Gmail não confirmou o envio. Olhe nos Enviados antes de tentar de novo.'; console.error(e); }
+  chama('crm3_correio_enviado', { p_id: id, p_gmail: r ? r.id : null, p_thread: r ? r.threadId : null, p_assunto: 'Re: ' + assunto, p_erro: erro });
+}
+function umaLinha(x) { return String(x || '').replace(/[\r\n]+/g, ' ').trim(); }
+function html(t) {
+  var s = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, function (u) { return '<a href="' + u + '">' + u + '</a>'; });
+  return '<div dir="ltr">' + s.replace(/\r?\n/g, '<br>') + '</div>';
+}
