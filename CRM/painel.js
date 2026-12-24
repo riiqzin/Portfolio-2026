@@ -95,12 +95,13 @@ function resumoLeads(){
 /* cada problema tem um desenho e duas ou tres palavras */
 const PROBLEMA={
  sem_titulo:['Sem título','titulo'],texto_pequeno:['Texto pequeno','titulo'],texto_demais:['Texto demais','lista'],sem_rosto:['Sem rosto','pessoa'],capas_iguais:['Capas parecidas','copias'],pouco_contraste:['Pouco contraste','contraste'],frame_solto:['Print do vídeo','imagem'],poluida:['Muita coisa junta','grade'],
- sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Não adaptado pro celular','celular'],vaza_tela:['Sai da tela no celular','celular'],sem_agendamento:['Sem agendamento online','agenda'],agendamento_fraco:['Agendamento fraco','agenda'],telefone_sem_toque:['Telefone não é botão','fone'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
+ sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Não adaptado pro celular','celular'],vaza_tela:['Sai da tela no celular','celular'],codigo_visivel:['Texto de erro no site','lista'],links_quebrados:['Páginas que dão erro','elo'],imagens_quebradas:['Imagens quebradas','imagem'],sem_agendamento:['Sem agendamento online','agenda'],agendamento_fraco:['Agendamento fraco','agenda'],telefone_sem_toque:['Telefone não é botão','fone'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
  falta_precos:['Sem preços','preco'],falta_trabalhos:['Sem fotos dos trabalhos','imagem'],falta_equipe:['Não mostra a equipe','pessoa'],falta_servicos:['Sem lista de serviços','lista'],falta_primeiro_passo:['Não explica como começa','lista'],falta_online:['Não diz se atende online','globo'],falta_horarios:['Sem horários','relogio'],falta_teste:['Sem aula de teste','agenda'],falta_orcamento:['Sem pedido de orçamento','preco'],falta_cardapio:['Sem cardápio','lista'],falta_urgencia:['Sem aviso de urgência','relogio']};
 /* o que cada problema causa a quem visita: possibilidade, nunca certeza */
 const EFEITO={
  sem_site:'Quem procura no Google não acha uma página deles, só redes sociais ou diretórios.',site_fora:'Quem clica no endereço dá de cara com um erro.',site_vazio:'Quem entra não acha nenhuma informação.',
  sem_https:'O aviso pode assustar quem entra, ainda mais se tiver que deixar nome e telefone.',sem_celular:'Quem abre pelo telefone precisa ampliar com os dedos para ler.',vaza_tela:'No telefone, a pessoa precisa arrastar a página para os lados.',
+ codigo_visivel:'Passa a impressão de site abandonado.',links_quebrados:'A pessoa clica e cai numa página de erro.',imagens_quebradas:'A página parece quebrada para quem visita.',
  sem_agendamento:'Para marcar, a pessoa tem que ligar ou escrever e esperar resposta. Fora do horário, pode desistir.',agendamento_fraco:'A pessoa manda o pedido e fica sem saber se o horário existe.',lento:'Quem está no telefone pode sair antes de abrir.',antigo:'Quem visita pode achar que o lugar fechou ou que as informações são velhas.',sem_contato:'Quem quer escrever não sabe por onde.',telefone_sem_toque:'A pessoa precisa decorar ou copiar o número para ligar.',
  falta_precos:'Quem compara opções não tem ideia de quanto custa.',falta_trabalhos:'Quem não conhece não consegue ver a qualidade do trabalho.',falta_equipe:'A pessoa não sabe quem vai atender.',falta_servicos:'A pessoa não sabe se eles fazem o que ela precisa.',falta_primeiro_passo:'Quem nunca foi não sabe o que esperar.',falta_online:'Quem mora longe não sabe se pode ser atendido.',falta_horarios:'A pessoa pode chegar e encontrar fechado.',falta_teste:'Quem quer experimentar não sabe como.',falta_orcamento:'Quem tem uma ideia não tem por onde contar e pedir o preço.',falta_cardapio:'Quem quer escolher onde comer não vê os pratos.',falta_urgencia:'Numa urgência, a pessoa não sabe o que fazer.'};
 const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Problema',i:PROBLEMA[p.k]?.[1]||'imagem',d:p.d||'',e:EFEITO[p.k]||''}));
@@ -126,22 +127,22 @@ function vitrine(l){
   dentro=!im.length?'<span class="sem-imagem">'+svg(l.tipo==='thumb'?'thumb':(l.sinais||[]).some(x=>/^(sem_site|site_)/.test(x))?'globo':'site')+'</span>':l.tipo==='thumb'?'<span class="mosaico m'+im.length+'">'+im.map(u=>'<span>'+img(u)+'</span>').join('')+'</span>':'<span class="aparelho">'+img(im[0])+'</span>';
  return (lk?'<a class="vitrine '+l.tipo+'" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+(l.tipo==='thumb'?'o canal ':'o site ')+esc(l.nome)+'">':'<div class="vitrine '+l.tipo+'">')+dentro+selo+(ehNovo(l)?'<span class="e-novo">Novo</span>':'')+(lk?'</a>':'</div>');
 }
-/* WhatsApp: numero achado no site = certo. Celular italiano (comeca com 3) = provavel; so abrindo a conversa da pra saber. Fixo e EUA: nao da pra supor. */
+/* WhatsApp: numero achado no site = certo. Celular italiano (comeca com 3) ou portugues (+351 9) = provavel; so abrindo a conversa da pra saber. Fixo e EUA: nao da pra supor. */
 function zapDe(x){
  const w=(x.whatsapp||'').replace(/\D/g,'');if(w)return {n:w,certo:true};
- const t=(x.telefone||'').replace(/[^\d+]/g,'').replace(/^00/,'+'),m=t.match(/^(?:\+39)?(3\d{8,9})$/);
- return m?{n:'39'+m[1],certo:false}:null;
+ const t=(x.telefone||'').replace(/[^\d+]/g,'').replace(/^00/,'+'),m=t.match(/^(?:\+39)?(3\d{8,9})$/),pt=t.match(/^\+351(9[1236]\d{7})$/);
+ return m?{n:'39'+m[1],certo:false}:pt?{n:'351'+pt[1],certo:false}:null;
 }
 function numeroZap(v){
  let n=(v.match(/(?:wa\.me\/|phone=)(?:\+|%2B)?(\d+)/i)?.[1]||v).replace(/\D/g,'').replace(/^00/,'');
- if(/^3\d{8,9}$/.test(n))n='39'+n;return n.length>=10&&n.length<=15?n:'';
+ if(/^3\d{8,9}$/.test(n))n='39'+n;else if(/^9[1236]\d{7}$/.test(n))n='351'+n;return n.length>=10&&n.length<=15?n:'';
 }
 /* O que ele colou: numero ou link do WhatsApp, ou link/@ do Instagram */
 function achado(v){
  v=v.trim();try{v=decodeURIComponent(v)}catch{}
  if(/wa\.me|whatsapp\.com|phone=/i.test(v)||/^[\d\s+().-]{8,}$/.test(v)){const n=numeroZap(v);return n?['whatsapp',n]:null}
  const m=v.match(/instagram\.com\/(?:_u\/|stories\/)?([A-Za-z0-9._]{1,30})(?![A-Za-z0-9._])/i)||v.match(/^@?([A-Za-z0-9._]{1,30})$/);
- return m&&!/^(p|reel|reels|tv|explore|accounts|direct|stories|share|popular|www\..*|.*\.(com|it|net|org))$/i.test(m[1])?['instagram',m[1]]:null;
+ return m&&!/^(p|reel|reels|tv|explore|accounts|direct|stories|share|popular|www\..*|.*\.(com|it|pt|net|org))$/i.test(m[1])?['instagram',m[1]]:null;
 }
 /* Campo unico de colar, no contato e no lead. Colou, guardou. */
 const campoColar=(id,lead,dica)=>'<div class="refaz"><input class="achado" '+(lead?'data-dolead="'+id+'"':'id="novoZap" data-doct="'+id+'"')+' maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+dica+'" placeholder="Cola aqui"><button class="botao" data-guardaachado>Guardar</button></div>';
@@ -384,7 +385,7 @@ const DIAS=['dom','seg','ter','qua','qui','sex','sab'],FUSO_US={AZ:'America/Phoe
 for(const e of 'TX TN MN MO WI IL LA OK KS IA AL MS AR NE ND SD'.split(' '))FUSO_US[e]='America/Chicago';
 function lugar(c){
  const e=c.cidade.match(/,\s*([A-Z]{2})(?:,\s*EUA)?$/)?.[1];
- return e?{pais:'us',fuso:FUSO_US[e]||'America/New_York'}:/s[aã]o paulo|brasil/i.test(c.cidade)?{pais:'br',fuso:'America/Sao_Paulo'}:{pais:'it',fuso:'Europe/Rome'};
+ return e?{pais:'us',fuso:FUSO_US[e]||'America/New_York'}:/s[aã]o paulo|brasil/i.test(c.cidade)?{pais:'br',fuso:'America/Sao_Paulo'}:/portugal/i.test(c.cidade)?{pais:'pt',fuso:'Europe/Lisbon'}:{pais:'it',fuso:'Europe/Rome'};
 }
 /* "ter-sex 9:00-19:00, sab 8:00-16:00" => {2:540,...} minutos da abertura; null = nao sei */
 /* "seg-sex 9:00-13:00, seg-sex 15:00-19:00" (ou "ter a sex 9 às 19") => {1:[[540,780],[900,1140]],...}; null = nao sei */
@@ -407,7 +408,7 @@ function emDias(h){
 function quandoChamar(c){
  if(c.tipo!=='site')return '';
  const l=lugar(c),h=horario(c.abre),agora=Date.now(),hj=diaLa(agora,l.fuso),dia=new Date(hj+'T00:00:00Z').getUTCDay(),min=Math.floor((agora-instante(hj,0,l.fuso))/6e4),fer=FERIADOS[l.pais].split(' ').includes(hj.slice(5).replace('-',''));
- const campo='<div class="refaz"><input class="hora-nova" maxlength="200" autocomplete="off" aria-label="Horário de abertura" placeholder="Ex.: ter a sex 9 às 19, sáb 9 às 13" value="'+esc(c.abre)+'"><button class="botao" data-guardahora>Guardar</button></div>',google='<a class="botao" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(c.nome+' '+c.cidade.replace(', EUA','')+(l.pais==='us'?' hours':' orari'))+'">Ver no Google</a>';
+ const campo='<div class="refaz"><input class="hora-nova" maxlength="200" autocomplete="off" aria-label="Horário de abertura" placeholder="Ex.: ter a sex 9 às 19, sáb 9 às 13" value="'+esc(c.abre)+'"><button class="botao" data-guardahora>Guardar</button></div>',google='<a class="botao" target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q='+encodeURIComponent(c.nome+' '+c.cidade.replace(', EUA','')+(l.pais==='us'?' hours':l.pais==='pt'||l.pais==='br'?' horário':' orari'))+'">Ver no Google</a>';
  const m=c.etapa==='pronto'?melhorHora(c,{tipo:'primeira',canal:'whatsapp'}):null,melhor=m?'<div class="melhor"><b>Melhor hora: '+esc(comLa(m.q,m.fuso))+'</b><p>'+esc(m.porque)+'</p></div>':'';
  if(!h)return '<section class="quando"><h3>Quando chamar</h3><p>Ainda não achei o horário deles.</p>'+google+'<p class="sub">Achou? Escreve aqui e eu calculo a melhor hora.</p>'+campo+melhor+'</section>';
  const ag=(h[dia]||[]).find(([a,b])=>min>=a&&min<b),dep=(h[dia]||[]).find(([a])=>a>min),fecha=[1,2,3,4,5,6,0].filter(d=>!h[d]).map(d=>SEMANA[d]);
@@ -429,13 +430,13 @@ function instante(d,min,fuso){
  let t=alvo;for(let i=0;i<2;i++)t+=alvo-la(t);return new Date(t);
 }
 const diaLa=(t,fuso)=>new Intl.DateTimeFormat('en-CA',{timeZone:fuso}).format(t),soma=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
-const FERIADOS={it:'0101 0106 0425 0501 0602 0815 1004 1101 1208 1224 1225 1226 1231',us:'0101 0619 0704 1224 1225 1231',br:'0101 0421 0501 0907 1012 1102 1115 1120 1224 1225 1231'};
+const FERIADOS={it:'0101 0106 0425 0501 0602 0815 1004 1101 1208 1224 1225 1226 1231',pt:'0101 0425 0501 0610 0815 1005 1101 1201 1208 1224 1225 1231',us:'0101 0619 0704 1224 1225 1231',br:'0101 0421 0501 0907 1012 1102 1115 1120 1224 1225 1231'};
 function diaEnvio(d,c,l,ab,zap){
  const w=new Date(d+'T00:00:00Z').getUTCDay(),md=d.slice(5).replace('-',''),n=+d.slice(8);
  if(!w||w===6||FERIADOS[l.pais].split(' ').includes(md)||l.pais==='us'&&md.startsWith('11')&&(w===4&&n>21&&n<29||w===5&&n>22&&n<30))return null;
- const loja=c.tipo==='site';if(loja&&ab&&ab[w]==null)return null;if(loja&&!ab&&w===1&&l.pais==='it')return null;
- const epoca=loja&&(l.pais==='it'?md>='1210'||md<='0106'||md>='0808'&&md<='0823':md>='1218'||md<='0102');
- return {bom:w>1&&w<5&&!epoca,epoca:epoca&&(l.pais==='it'&&md>='0808'&&md<='0823'?'férias de agosto':'festas de fim de ano'),min:!loja?600:zap?(ab?Math.max(540,ab[w]+30):600):ab?Math.max(450,Math.min(600,ab[w]-30)):520};
+ const loja=c.tipo==='site';if(loja&&ab&&ab[w]==null)return null;if(loja&&!ab&&w===1&&(l.pais==='it'||l.pais==='pt'))return null;
+ const epoca=loja&&(l.pais==='it'||l.pais==='pt'?md>='1210'||md<='0106'||md>='0808'&&md<='0823':md>='1218'||md<='0102');
+ return {bom:w>1&&w<5&&!epoca,epoca:epoca&&((l.pais==='it'||l.pais==='pt')&&md>='0808'&&md<='0823'?'férias de agosto':'festas de fim de ano'),min:!loja?600:zap?(ab?Math.max(540,ab[w]+30):600):ab?Math.max(450,Math.min(600,ab[w]-30)):520};
 }
 function melhorHora(c,t,agora=Date.now()){
  const l=lugar(c),ab=aberturas(c.abre),d0=diaLa(agora,l.fuso),zap=c.tipo==='site'&&t.canal==='whatsapp'&&t.tipo==='primeira';
