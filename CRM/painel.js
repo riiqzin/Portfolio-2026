@@ -111,14 +111,26 @@ function vitrine(l){
   dentro=!im.length?'<span class="sem-imagem">'+svg(l.tipo==='thumb'?'thumb':(l.sinais||[]).some(x=>/^(sem_site|site_)/.test(x))?'globo':'site')+'</span>':l.tipo==='thumb'?'<span class="mosaico m'+im.length+'">'+im.map(u=>'<span>'+img(u)+'</span>').join('')+'</span>':'<span class="aparelho">'+img(im[0])+'</span>';
  return (lk?'<a class="vitrine '+l.tipo+'" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+(l.tipo==='thumb'?'o canal ':'o site ')+esc(l.nome)+'">':'<div class="vitrine '+l.tipo+'">')+dentro+selo+(ehNovo(l)?'<span class="e-novo">Novo</span>':'')+(lk?'</a>':'</div>');
 }
-/* Instagram vem primeiro: e onde o Ricky ve se o lugar esta ativo. Sem perfil achado, abre uma busca pronta. */
+/* WhatsApp: numero achado no site = certo. Celular italiano (comeca com 3) = provavel; so abrindo a conversa da pra saber. Fixo e EUA: nao da pra supor. */
+function zapDe(x){
+ const w=(x.whatsapp||'').replace(/\D/g,'');if(w)return {n:w,certo:true};
+ const t=(x.telefone||'').replace(/[^\d+]/g,'').replace(/^00/,'+'),m=t.match(/^(?:\+39)?(3\d{8,9})$/);
+ return m?{n:'39'+m[1],certo:false}:null;
+}
+function numeroZap(v){
+ let n=(v.match(/(?:wa\.me\/|phone=)(?:\+|%2B)?(\d+)/i)?.[1]||v).replace(/\D/g,'').replace(/^00/,'');
+ if(/^3\d{8,9}$/.test(n))n='39'+n;return n.length>=10&&n.length<=15?n:'';
+}
+const buscaInsta=x=>'https://www.google.com/search?q='+encodeURIComponent(x.nome+' '+x.cidade.replace(', EUA','')+' instagram');
+/* WhatsApp primeiro (e por onde ele prefere falar), depois Instagram: e onde o Ricky ve se o lugar esta ativo. Sem perfil achado, abre uma busca pronta. */
 function contatos(l){
- const o=l.outros.split(/\s+/).filter(url),b=[],ig=l.instagram;
- b.push(ig?'<a class="toque insta" href="https://www.instagram.com/'+encodeURIComponent(ig)+'/" target="_blank" rel="noopener noreferrer">'+svg('insta')+'@'+esc(ig)+'</a>':'<a class="toque sem" href="https://www.google.com/search?q='+encodeURIComponent(l.nome+' '+l.cidade.replace(', EUA','')+' instagram')+'" target="_blank" rel="noopener noreferrer">'+svg('insta')+'Procurar Instagram</a>');
+ const o=l.outros.split(/\s+/).filter(url),b=[],ig=l.instagram,z=zapDe(l);
+ if(z)b.push('<a class="toque insta" href="https://wa.me/'+z.n+'" target="_blank" rel="noopener noreferrer">'+svg('respondeu')+(z.certo?'WhatsApp':'Deve ter WhatsApp')+'</a>');
+ b.push(ig?'<a class="toque insta" href="https://www.instagram.com/'+encodeURIComponent(ig)+'/" target="_blank" rel="noopener noreferrer">'+svg('insta')+'@'+esc(ig)+'</a>':'<a class="toque sem" href="'+buscaInsta(l)+'" target="_blank" rel="noopener noreferrer">'+svg('insta')+'Procurar Instagram</a>');
  if(l.email)b.push('<button class="toque" data-copialead="'+esc(l.email)+'" title="Copiar">'+svg('carta')+esc(l.email)+'</button>');
  if(l.telefone)b.push('<a class="toque" href="tel:'+esc(l.telefone.replace(/[^+\d]/g,''))+'">'+svg('fone')+esc(l.telefone)+'</a>');
- for(const u of o){const k=/instagram\.com/i.test(u)?['insta','Instagram']:/(facebook|fb)\.com/i.test(u)?['face','Facebook']:['elo',u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0].slice(0,22)];b.push('<a class="toque" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+svg(k[0])+esc(k[1])+'</a>')}
- if(!l.email)b.splice(1,0,'<span class="toque sem">'+svg('carta')+'Sem e-mail</span>');
+ for(const u of o){if(/(facebook|fb)\.com/i.test(u))continue;const k=/instagram\.com/i.test(u)?['insta','Instagram']:['elo',u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0].slice(0,22)];b.push('<a class="toque" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+svg(k[0])+esc(k[1])+'</a>')}
+ if(!l.email&&!z)b.splice(1,0,'<span class="toque sem">'+svg('carta')+'Sem e-mail</span>');
  return '<div class="toques">'+b.join('')+'</div>';
 }
 /* ---- Um por um: uma carta de cada vez, para escolher rapido ---- */
@@ -250,11 +262,11 @@ function passos(c){
 }
 /* Texto pronto pra colar na conversa com o Claude */
 function pedido(tipoP,cs){
- const linha=c=>'- '+c.nome+(c.contato?' ('+c.contato+')':'')+(c.email?', '+c.email:'')+(c.instagram?', Instagram @'+c.instagram:'')+(c.enviado_em?'. Mandei em '+new Date(c.enviado_em).toLocaleDateString('pt-BR')+(c.assunto?', assunto "'+c.assunto+'"':''):'')+(c.followups?', já teve '+plural(c.followups,'follow-up','follow-ups'):'')+(c.prototipo?'. Protótipo: '+SITE+c.prototipo+(c.etapa==='pronto'?'':', '+(dele(c).length?'abriram '+plural(dele(c).length,'vez','vezes'):'ainda não abriram')):'')+'.';
+ const linha=c=>'- '+c.nome+(c.contato?' ('+c.contato+')':'')+(c.email?', '+c.email:'')+(zapDe(c)?', WhatsApp '+(zapDe(c).certo?'':'provável ')+'+'+zapDe(c).n:'')+(c.instagram?', Instagram @'+c.instagram:'')+(c.enviado_em?'. Mandei em '+new Date(c.enviado_em).toLocaleDateString('pt-BR')+(c.assunto?', assunto "'+c.assunto+'"':''):'')+(c.followups?', já teve '+plural(c.followups,'follow-up','follow-ups'):'')+(c.prototipo?'. Protótipo: '+SITE+c.prototipo+(c.etapa==='pronto'?'':', '+(dele(c).length?'abriram '+plural(dele(c).length,'vez','vezes'):'ainda não abriram')):'')+'.';
  const oque={followup:'Quero mandar um follow-up pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',preparar:'Escolhi '+(cs.length===1?'este lead':'estes leads')+' no meu CRM e quero preparar a ideia:',mandar:'Quero mandar a primeira mensagem pra '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:',responder:'Me ajuda a responder '+(cs.length===1?'este contato':'estes contatos')+' do meu CRM:'}[tipoP];
  const faz={followup:['Confere no Gmail se ninguém respondeu nem deu erro de entrega.','Escreve um follow-up curto pra cada um, na língua da conversa, simples e simpático, diferente um do outro. Sem cara de IA nem de vendedor, e sem dizer que eu sei quem abriu o site.','Me mostra os textos e espera o meu ok. Não manda nada antes.','Com o meu ok, responde na mesma conversa do Gmail e confere se foi.','Atualiza o CRM: soma 1 em followups e grava followup_em.'],
   preparar:['Lê as anotações do contato no CRM: lá estão o problema, a ideia e um rascunho.','Abre o site atual e confere se o problema existe mesmo.','Faz o protótipo e me mostra antes de publicar.','Com o meu ok, publica com rastreamento, escreve a mensagem e coloca o protótipo no CRM.'],
-  mandar:['Vê qual é o melhor caminho: e-mail ou Instagram.','Escreve a mensagem, simples e simpática, sem cara de IA nem de vendedor, com o link do protótipo certo.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Com o meu ok, manda por e-mail e confere se o link saiu inteiro. Se for Instagram, me passa o texto pra eu colar.','Atualiza o CRM: etapa enviado, com data e assunto.'],
+  mandar:['Vê qual é o melhor caminho, nesta ordem: WhatsApp, Instagram, telefone, e-mail.','Escreve a mensagem, curta e simpática, sem cara de IA nem de vendedor e sem link: conta que fiz uma ideia e pergunta se posso mandar.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Com o meu ok, se for WhatsApp ou Instagram, me passa o texto pra eu colar. Se for e-mail, põe no CRM pra eu programar.','Atualiza o CRM: etapa enviado, com data e assunto.'],
   responder:['Lê a conversa inteira no Gmail e me conta em português o que disseram.','Escreve uma resposta simples e simpática, na língua deles.','Me mostra o texto e espera o meu ok. Não manda nada antes.','Depois atualiza o CRM.']}[tipoP];
  return oque+'\n'+cs.map(linha).join('\n')+'\n\nAntes de escrever, lê o núcleo de copy (nucleo-copy/LEIA.md, no repositório cacador-negocios-italia) e segue o processo de lá.\n\nFaz assim:\n'+faz.map((f,i)=>(i+1)+'. '+f).join('\n')+'\n\n(CRM: tabela crm3_clientes no Supabase, projeto PORTFOLIO 2026 LINKS. Instruções no CLAUDE.md do repositório portfolio-2026.)';
 }
@@ -331,7 +343,7 @@ const dizEstado=t=>({pedido:'Escrevendo',escrevendo:'Escrevendo',pronto:'Texto p
 const DIAS=['dom','seg','ter','qua','qui','sex','sab'],FUSO_US={AZ:'America/Phoenix',ID:'America/Boise',CA:'America/Los_Angeles',OR:'America/Los_Angeles',WA:'America/Los_Angeles',NV:'America/Los_Angeles',CO:'America/Denver',UT:'America/Denver',NM:'America/Denver',MT:'America/Denver',WY:'America/Denver',AK:'America/Anchorage',HI:'Pacific/Honolulu'};
 for(const e of 'TX TN MN MO WI IL LA OK KS IA AL MS AR NE ND SD'.split(' '))FUSO_US[e]='America/Chicago';
 function lugar(c){
- const e=c.cidade.match(/,\s*([A-Z]{2})$/)?.[1];
+ const e=c.cidade.match(/,\s*([A-Z]{2})(?:,\s*EUA)?$/)?.[1];
  return e?{pais:'us',fuso:FUSO_US[e]||'America/New_York'}:/s[aã]o paulo|brasil/i.test(c.cidade)?{pais:'br',fuso:'America/Sao_Paulo'}:{pais:'it',fuso:'Europe/Rome'};
 }
 /* "ter-sex 9:00-19:00, sab 8:00-16:00" => {2:540,...} minutos da abertura; null = nao sei */
@@ -408,8 +420,8 @@ function cartaoTexto(c){
  if(t.estado==='saindo')return '<section class="tarefa"><h3>Saindo agora</h3><p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'Está demorando. Olha nos Enviados do Gmail se já foi.':'O Gmail está enviando.')+'</p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'<div class="acoes"><button class="botao cheio" data-texto="mandei">Já foi</button></div>':'')+'</section>';
  const email=t.canal==='email';
  return '<section class="texto-pronto"><h3>'+tit+'</h3>'+(t.erro?'<p class="erro">'+esc(t.erro)+'</p>':'')+(t.nota?'<p class="recado">'+esc(t.nota)+'</p>':'')+
-  (t.tipo==='primeira'&&lugar(c).pais==='us'?'<p class="recado">Nos EUA, e-mail de venda precisa ter um endereço postal seu no fim. Confere antes de mandar.</p>':'')+
-  (t.tipo==='primeira'?'<label class="assunto">Assunto<input id="assunto" maxlength="200" value="'+esc(mexidos.get(t.id+'a')??t.assunto)+'"></label>':'')+
+  (email&&t.tipo==='primeira'&&lugar(c).pais==='us'?'<p class="recado">Nos EUA, e-mail de venda precisa ter um endereço postal seu no fim. Confere antes de mandar.</p>':'')+
+  (email&&t.tipo==='primeira'?'<label class="assunto">Assunto<input id="assunto" maxlength="200" value="'+esc(mexidos.get(t.id+'a')??t.assunto)+'"></label>':'')+
   '<textarea id="texto" aria-label="'+tit+'" maxlength="6000">'+esc(mexidos.get(t.id)??t.texto_final)+'</textarea>'+
   (email?'<div class="por-link"><span>Virar link:</span>'+(c.prototipo?'<button class="botao" data-link="prototipo">Protótipo</button>':'')+'<button class="botao" data-link="portfolio">Portfólio</button><button class="botao" data-link="outro">Outro</button></div><div class="previa" hidden><b>Como vai chegar</b><p id="previa" class="notas"></p></div>':'')+
   '<p class="sub">'+(email?'Vai para '+esc(t.para)+onde+'.':'É pra mandar no WhatsApp.')+' Pode mudar à vontade: eu aprendo com o que você muda.</p>'+
@@ -451,6 +463,14 @@ $('#ajuda').addEventListener('submit',async e=>{
 });
 $('#ligacoes').onclick=$('#semGmail').onclick=painelLigacoes;
 
+/* Enquanto nao ha WhatsApp guardado: testar o celular, olhar o Instagram e colar o numero achado */
+function achaZap(c){
+ if(c.whatsapp||c.tipo!=='site'||!['pronto','enviado'].includes(c.etapa))return '';
+ const z=zapDe(c),ig=c.instagram.replace(/^@/,'');
+ return '<section class="acha"><h3>'+(z?'Será que tem WhatsApp?':'Achar o WhatsApp')+'</h3><p>'+(z?'O telefone é um celular, então deve ter. Abre a conversa pra ver: se aparecer o nome ou a foto do negócio, guarda.':'O telefone que eu achei não é celular italiano. Olha a bio ou o botão de contato do Instagram.')+'</p><div class="acoes">'+
+ (z?'<a class="botao cheio" target="_blank" rel="noopener" href="https://wa.me/'+z.n+'">Abrir no WhatsApp</a><button class="botao" data-guardazap="'+z.n+'">Tem, guardar</button>':'')+(ig?'':'<a class="botao" target="_blank" rel="noopener" href="'+buscaInsta(c)+'">Procurar Instagram</a>')+'</div>'+
+ '<div class="refaz"><input id="novoZap" inputmode="tel" maxlength="200" aria-label="Número ou link do WhatsApp" placeholder="'+(z?'Achou outro número? Cola aqui':'Cola aqui o número ou o link')+'"><button class="botao" data-guardazap="campo">Guardar</button></div></section>';
+}
 function ficha(){
  const c=lista.find(x=>x.id===aberto);if(!c)return;
  const v=dele(c),ig=c.instagram.replace(/^@/,''),wa=c.whatsapp.replace(/\D/g,'');
@@ -460,10 +480,10 @@ function ficha(){
  if(ig)bts.push('<a class="botao" target="_blank" rel="noopener" href="https://ig.me/m/'+encodeURIComponent(ig)+'">Instagram</a>');
  if(url(c.email_link))bts.push('<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>');
  const placar=!c.prototipo?'':'<section class="placar '+(v.length?'viu':'')+'">'+icone('viu','grande'+(v.length?'':' falta'))+'<strong>'+(v.length?'Abriu '+(v.length===1?'1 vez':v.length+' vezes'):'Ainda não abriu')+'</strong><p>'+(v.length?'Última vez '+esc(quando(v[0].criado_em))+(v.some(x=>x.contato)?'. Clicou pra falar com você!':'.'):c.etapa==='pronto'?'Começa a valer quando você mandar o link.':'Nenhuma visita até agora.')+'</p>'+(c.visitas.length?'<ul class="visitas">'+c.visitas.slice(0,20).map(x=>'<li class="'+(x.minha?'minha':'')+'"><span>'+esc(quando(x.criado_em))+(x.aparelho?', '+x.aparelho:'')+', '+tempo(x.segundos)+(x.minha?' (você, ignorado)':'')+'</span><button data-visita="'+x.id+'" data-minha="'+!x.minha+'">'+(x.minha?'Não fui eu':'Fui eu')+'</button><button data-apaga="'+x.id+'" aria-label="Apagar a visita de '+esc(quando(x.criado_em))+'">Apagar</button></li>').join('')+'</ul><p class="dica">O site não mostra o nome de quem abriu. Compare o horário e o aparelho com os seus.</p>':'')+'</section>';
- const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['Instagram',ig&&'@'+ig],['Link',c.link],['Abre',c.abre],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
+ const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['WhatsApp',wa&&'+'+wa],['Instagram',ig&&'@'+ig],['Link',c.link],['Abre',c.abre],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button>'+capa(c)+'<div class="ficha-corpo"><div><h2>'+esc(c.nome)+'</h2><p class="sub tipo">'+svg(c.tipo)+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p></div>'+
  passos(c).replace('passos"','passos" style="margin:0"')+placar+
- (c.etapa==='pronto'&&!c.texto?'<section class="tarefa"><h3>'+esc(sinal(c))+'</h3><p>'+(ligacoes.correio_em&&c.email&&!semIdeia(c)?'Quando você mandar pelo Gmail, eu marco sozinho.':'Copia o pedido e cola na conversa com o Claude.')+'</p><div class="acoes"><button class="botao cheio" data-pedir="'+(semIdeia(c)?'preparar':'mandar')+'">Copiar pedido pro Claude</button></div></section>':cartaoTexto(c))+conversa(c)+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
+ (c.etapa==='pronto'&&!c.texto?'<section class="tarefa"><h3>'+esc(sinal(c))+'</h3><p>'+(ligacoes.correio_em&&c.email&&!semIdeia(c)?'Quando você mandar pelo Gmail, eu marco sozinho.':'Copia o pedido e cola na conversa com o Claude.')+'</p><div class="acoes"><button class="botao cheio" data-pedir="'+(semIdeia(c)?'preparar':'mandar')+'">Copiar pedido pro Claude</button></div></section>':cartaoTexto(c))+achaZap(c)+conversa(c)+(bts.length?'<div class="acoes">'+bts.join('')+'</div>':'')+
  '<dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  (c.notas?'<section><h3>Anotações</h3><p class="notas">'+esc(c.notas)+'</p></section>':'')+
  '<details><summary>Mexer à mão</summary><div>'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+
@@ -519,7 +539,7 @@ async function atualiza(){
  const [a,b,g,k]=await Promise.all([rpc('crm3_lista'),rpc('crm3_leads_lista').catch(()=>leads),rpc('crm3_agenda_lista').catch(()=>agenda),rpc('crm3_ligacoes').catch(()=>ligacoes)]);lista=a;leads=b;agenda=g;ligacoes=k||ligacoes;
  guarda.por(MEU,'1');
  $('#estado').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
- desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select,textarea,input'))&&!$('#zap')?.value&&!$('#refaz')?.value)ficha();apressa();
+ desenha();if(aberto&&!editando&&$('#ficha').open&&!$('#ficha').contains(document.activeElement?.closest('select,textarea,input'))&&!$('#zap')?.value&&!$('#novoZap')?.value&&!$('#refaz')?.value)ficha();apressa();
 }
 async function salva(id,dados,msg){lista=await rpc('crm3_salvar',{p_id:id,p_dados:dados});desenha();if(msg)avisa(msg)}
 function mostraEntrada(t=''){$('#app').hidden=true;$('#entrada').hidden=false;$('#erroEntrada').textContent=t}
@@ -568,6 +588,7 @@ $('#ficha').addEventListener('click',async e=>{
    if(q==='campo'){q=$('#quando').value;if(!q||new Date(q)<Date.now())return avisa('Escolhe um dia e uma hora que ainda vão chegar');q=new Date(q).toISOString()}
    if(a==='aprovar'&&as==='')return avisa(ERROS.falta_assunto);
    b.disabled=true;lista=await rpc('crm3_texto_decidir',{p_id:t.id,p_acao:a,p_texto:v,p_quando:q,p_assunto:as});mexidos.delete(t.id);mexidos.delete(t.id+'a');if(a==='cancelar')mexidos.set(t.id,t.texto_final);desenha();ficha();avisa({aprovar:q?'Programado pra '+diaHora(q):'Sai em até 5 minutos. Dá pra cancelar',cancelar:'Envio cancelado',descartar:'Texto descartado',mandei:'Anotado'}[a])}
+  else if(b.dataset.guardazap){const n=b.dataset.guardazap==='campo'?numeroZap($('#novoZap').value):b.dataset.guardazap;if(!n)return avisa('Esse número não parece completo');b.disabled=true;await salva(c.id,{whatsapp:n},'WhatsApp guardado');ficha()}
   else if(b.dataset.link)poeLink(b.dataset.link);
   else if('copiatexto' in b.dataset)copiaTexto($('#texto').value);
   else if(b.dataset.zap)open('https://wa.me/'+b.dataset.zap+'?text='+encodeURIComponent(semLink($('#texto').value)),'_blank','noopener');

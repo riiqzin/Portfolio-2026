@@ -142,3 +142,4 @@ dialog[open]{animation:entra .28s cubic-bezier(.2,.8,.2,1)}@keyframes entra{from
 .segredo{-webkit-text-security:disc}
 .por-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--fraca)}.por-link .botao{min-height:44px;padding:0 14px;color:var(--tinta);font-weight:500}.previa{padding:14px 16px;border-radius:14px;background:var(--fundo)}.previa a,.fala a,.conversa a{color:#1a56c4;overflow-wrap:anywhere}.fala a{color:#a9d0ff}.previa p{margin-top:6px;overflow-wrap:anywhere}
 .hora{padding:14px 16px;border-radius:14px;background:#d9ecdf}.hora h4{margin:0;font-size:1.05rem;font-weight:600}.hora p{margin-top:6px}.assunto{display:grid;gap:6px;font-weight:500}.assunto input{width:100%;min-width:0}
+.acha{padding:20px;border-radius:var(--raio);background:#d9ecdf}.acha h3{margin:0;font-size:1.15rem;font-weight:600}.acha p{margin-top:6px}.acha .acoes{margin-top:14px}.acha input{background:#fff}
