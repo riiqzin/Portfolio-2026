@@ -121,6 +121,29 @@ function numeroZap(v){
  let n=(v.match(/(?:wa\.me\/|phone=)(?:\+|%2B)?(\d+)/i)?.[1]||v).replace(/\D/g,'').replace(/^00/,'');
  if(/^3\d{8,9}$/.test(n))n='39'+n;return n.length>=10&&n.length<=15?n:'';
 }
+/* O que ele colou: numero ou link do WhatsApp, ou link/@ do Instagram */
+function achado(v){
+ v=v.trim();try{v=decodeURIComponent(v)}catch{}
+ if(/wa\.me|whatsapp\.com|phone=/i.test(v)||/^[\d\s+().-]{8,}$/.test(v)){const n=numeroZap(v);return n?['whatsapp',n]:null}
+ const m=v.match(/instagram\.com\/(?:_u\/|stories\/)?([A-Za-z0-9._]{1,30})(?![A-Za-z0-9._])/i)||v.match(/^@?([A-Za-z0-9._]{1,30})$/);
+ return m&&!/^(p|reel|reels|tv|explore|accounts|direct|stories|share|popular|www\..*|.*\.(com|it|net|org))$/i.test(m[1])?['instagram',m[1]]:null;
+}
+/* Campo unico de colar, no contato e no lead. Colou, guardou. */
+const campoColar=(id,lead,dica)=>'<div class="refaz"><input class="achado" '+(lead?'data-dolead="'+id+'"':'id="novoZap" data-doct="'+id+'"')+' maxlength="400" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+dica+'" placeholder="Cola aqui"><button class="botao" data-guardaachado>Guardar</button></div>';
+async function guardaAchado(i){
+ if(i.disabled)return;const a=achado(i.value),l=i.dataset.dolead,nome=a&&(a[0]==='instagram'?'Instagram @'+a[1]:'WhatsApp +'+a[1])+' guardado';
+ if(!a)return avisa(/instagram\.com/i.test(i.value)?'Esse link é de um post. Abre o perfil e copia de lá':'Não reconheci. Cola o link do perfil ou o número');
+ i.disabled=true;
+ try{if(l){leads=await rpc('crm3_lead_contato',{p_lead:l,p_campo:a[0],p_valor:a[1]});desenha();avisa(nome)}else{await salva(i.dataset.doct,{[a[0]]:a[1]},nome);if(aberto===i.dataset.doct)ficha()}}
+ catch(x){i.disabled=false;avisa(erro(x))}
+}
+document.addEventListener('paste',e=>{const i=e.target.closest?.('.achado');if(i)setTimeout(()=>guardaAchado(i))});
+document.addEventListener('keydown',e=>{const i=e.target.closest?.('.achado');if(i&&e.key==='Enter'){e.preventDefault();guardaAchado(i)}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-guardaachado]');if(b)return guardaAchado(b.previousElementSibling);
+ /* foi procurar: deixa o campo aberto e pronto pra quando voltar */
+ const q=e.target.closest?.('a[href^="https://www.google.com/search"]');if(!q)return;const d=q.closest('#ficha,.lead-corpo')?.querySelector('details.colar');if(d){d.open=true;d.querySelector('.achado')?.focus({preventScroll:true})}
+});
 const buscaInsta=x=>'https://www.google.com/search?q='+encodeURIComponent(x.nome+' '+x.cidade.replace(', EUA','')+' instagram');
 /* WhatsApp primeiro (e por onde ele prefere falar), depois Instagram: e onde o Ricky ve se o lugar esta ativo. Sem perfil achado, abre uma busca pronta. */
 function contatos(l){
@@ -131,7 +154,7 @@ function contatos(l){
  if(l.telefone)b.push('<a class="toque" href="tel:'+esc(l.telefone.replace(/[^+\d]/g,''))+'">'+svg('fone')+esc(l.telefone)+'</a>');
  for(const u of o){if(/(facebook|fb)\.com/i.test(u))continue;const k=/instagram\.com/i.test(u)?['insta','Instagram']:['elo',u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0].slice(0,22)];b.push('<a class="toque" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+svg(k[0])+esc(k[1])+'</a>')}
  if(!l.email&&!z)b.splice(1,0,'<span class="toque sem">'+svg('carta')+'Sem e-mail</span>');
- return '<div class="toques">'+b.join('')+'</div>';
+ return '<div class="toques">'+b.join('')+'</div>'+(ig?'':'<details class="colar"><summary>Achou? Cola aqui e eu guardo</summary><div>'+campoColar(l.id,true,'Link do Instagram ou WhatsApp')+'</div></details>');
 }
 /* ---- Um por um: uma carta de cada vez, para escolher rapido ---- */
 let modo=guarda.ler('ricky_crm_modo')==='lista'?'lista':'cartas',fila=[],cartaNaTela='',ultima=null,seguida=Promise.resolve();const saiu=new Set();
@@ -160,7 +183,7 @@ function decideCarta(estado){
  const l=leads.find(x=>x.id===id);c.classList.add('indo',estado);viu(id);
  setTimeout(()=>{saiu.add(id);ultima={id,estado};fila.shift();desenhaCartas();$('#cartas').querySelector('[data-decide='+estado+']')?.focus({preventScroll:true})},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);
  seguida=seguida.then(async()=>{
-  try{recebeLeads(await rpc('crm3_lead_decidir',{p_lead:id,p_estado:estado}));avisa(estado==='quero'?l.nome+' está em "Pra mandar"':l.nome+' saiu da lista')}
+  try{recebeLeads(await rpc('crm3_lead_decidir',{p_lead:id,p_estado:estado}));avisa(estado==='quero'?l.nome+' está em Escolhidos':l.nome+' saiu da lista')}
   catch(x){saiu.delete(id);if(ultima?.id===id)ultima=null;fila.unshift(id);desenhaCartas();avisa(erro(x))}
  });
 }
@@ -174,7 +197,7 @@ function desfaz(){
 function recebeLeads(r){leads=r.leads;lista=r.lista;desenha()}
 /* arrastar: segue o dedo e decide passando de um quarto da carta */
 let puxa=null;
-$('#cartas').addEventListener('pointerdown',e=>{const c=e.target.closest('.carta');if(!c||e.button||e.target.closest('summary,.rascunho,button'))return;puxa={c,x:e.clientX,y:e.clientY,d:0,id:e.pointerId}});
+$('#cartas').addEventListener('pointerdown',e=>{const c=e.target.closest('.carta');if(!c||e.button||e.target.closest('summary,.rascunho,button,input'))return;puxa={c,x:e.clientX,y:e.clientY,d:0,id:e.pointerId}});
 addEventListener('pointermove',e=>{
  if(!puxa||e.pointerId!==puxa.id)return;const dx=e.clientX-puxa.x,dy=e.clientY-puxa.y;
  if(!puxa.on){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy))return;puxa.on=true;puxa.c.classList.add('puxando');getSelection()?.removeAllRanges()}
@@ -230,7 +253,7 @@ function desenhaLeads(){
 async function decideLead(b){
  const {lead,estado}=b.dataset;b.disabled=true;
  const r=await rpc('crm3_lead_decidir',{p_lead:lead,p_estado:estado});if(estado==='novo')saiu.delete(lead);if(ultima?.id===lead)ultima=null;recebeLeads(r);
- avisa(estado==='quero'?'Boa! Agora está em "Pra mandar"':estado==='nao'?'Tudo bem, saiu da lista':'Voltou para os leads');
+ avisa(estado==='quero'?'Boa! Agora está em Escolhidos':estado==='nao'?'Tudo bem, saiu da lista':'Voltou para os leads');
  if(estado==='quero'&&r.cliente)abre(r.cliente);
 }
 /* site escolhido que ainda nao tem prototipo */
@@ -480,7 +503,7 @@ function atalhos(c){
  if(c.email)p('carta','E-mail',c.email,`data-copia="${esc(c.email)}" data-oque="E-mail copiado"`);
  if(lk&&!ehFace(lk))p(c.tipo==='thumb'?'thumb':'site',c.tipo==='thumb'?'Canal':'Site atual',lk.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''),`href="${esc(lk)}"`);
  if(c.prototipo)p('viu','Protótipo','Ver o seu',`href="/${esc(c.prototipo)}?eu"`,'tem');
- const colar=c.whatsapp||c.tipo!=='site'?'':'<details class="colar" id="colar"'+(abertas.has('z'+c.id)?' open':'')+'><summary>'+(z?'Abriu e era o negócio certo?':'Achou o WhatsApp deles?')+'</summary><div>'+(z?'<button class="botao" data-guardazap="'+z.n+'">Sim, guardar '+esc('+'+z.n)+'</button>':'')+'<div class="refaz"><input id="novoZap" inputmode="tel" maxlength="200" aria-label="Número ou link do WhatsApp" placeholder="'+(z?'Ou cola outro número':'Cola o número ou o link')+'"><button class="botao" data-guardazap="campo">Guardar</button></div></div></details>';
+ const semZ=!c.whatsapp&&c.tipo==='site',certo=z&&semZ,colar=!semZ&&ig?'':'<details class="colar" id="colar"'+(abertas.has('z'+c.id)?' open':'')+'><summary>'+(!ig?'Achou? Cola aqui e eu guardo':certo?'Abriu e era o negócio certo?':'Achou o WhatsApp deles?')+'</summary><div>'+(certo?'<button class="botao" data-guardazap="'+z.n+'">'+(ig?'Sim, guardar ':'WhatsApp certo, guardar ')+esc('+'+z.n)+'</button>':'')+campoColar(c.id,false,!ig&&semZ?'Link do Instagram ou WhatsApp':!ig?'Link ou @ do Instagram':'Número ou link do WhatsApp')+'</div></details>';
  return '<nav class="atalhos" aria-label="Falar com '+esc(c.nome)+'">'+l.join('')+'</nav>'+colar;
 }
 /* Escolhido e ainda sem texto: ele decide o canal e se faz prototipo ou nao */
@@ -616,7 +639,7 @@ $('#ficha').addEventListener('click',async e=>{
   else if(b.dataset.canal){canalDe.set(c.id,b.dataset.canal);ficha();$('#ficha .seg [aria-pressed=true]')?.focus()}
   else if('colar' in b.dataset){const x=$('#colar');x.open=true;$('#novoZap').focus()}
   else if(b.dataset.insta){await copiaTexto($('#texto').value);open('https://ig.me/m/'+encodeURIComponent(b.dataset.insta),'_blank','noopener')}
-  else if(b.dataset.guardazap){const n=b.dataset.guardazap==='campo'?numeroZap($('#novoZap').value):b.dataset.guardazap;if(!n)return avisa('Esse número não parece completo');b.disabled=true;await salva(c.id,{whatsapp:n},'WhatsApp guardado');ficha()}
+  else if(b.dataset.guardazap){const n=b.dataset.guardazap;if(!n)return avisa('Esse número não parece completo');b.disabled=true;await salva(c.id,{whatsapp:n},'WhatsApp guardado');ficha()}
   else if(b.dataset.link)poeLink(b.dataset.link);
   else if('copiatexto' in b.dataset)copiaTexto($('#texto').value);
   else if(b.dataset.zap)open('https://wa.me/'+b.dataset.zap+'?text='+encodeURIComponent(semLink($('#texto').value)),'_blank','noopener');
