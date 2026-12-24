@@ -30,7 +30,7 @@ O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negóci
 Só contatos **com protótipo** têm follow-up (pedido do Ricky, 24/12/2026).
 
 ## Correio e textos prontos
-- `CRM/correio.txt` é o código que o Ricky cola no script.google.com. Roda no Gmail dele a cada 5 minutos com chave própria (só o hash fica em `crm3_privado`): grava envios, respostas e erros de entrega em `crm3_mensagens` e muda a etapa sozinho. Mudou o arquivo? Ele precisa copiar de novo em "Ligações".
+- `CRM/correio.txt` é o código que o Ricky cola no script.google.com. Roda no Gmail dele a cada 5 minutos com chave própria (só o hash fica em `crm3_privado`): grava envios, respostas e erros de entrega em `crm3_mensagens` e muda a etapa sozinho. Mudou o arquivo? Ele precisa copiar de novo em "Ligações". Mudança que o código antigo não entende: subir `p_versao` e travar em `crm3_texto_decidir`. Link embutido é `[palavras](https://endereço)`; a regra está igual em `painel.js` e `correio.txt`.
 - `crm3_textos` é a fila: pedido, escrevendo, pronto, aprovado, saindo, enviado (ou descartado, erro). O `pg_cron` pede os follow-ups do dia às 6h07 UTC; uma resposta nova pede a sugestão na hora. Quem escreve é o workflow `mensagens.yml` do `cacador-negocios-italia` (escritor, leitor no papel do dono, correção), pela função `crm3-textos`.
 - **Nada sai sem o clique "Enviar" do Ricky.** Nunca pôr um texto em `aprovado` por SQL. Cada texto é entregue ao Gmail uma única vez; se falhar, ele confere nos Enviados.
 - Textos que ele muda antes de enviar voltam como exemplo para o escritor.

@@ -25,7 +25,7 @@ function correio() {
   var trava = LockService.getScriptLock();
   if (!trava.tryLock(1000)) return;
   try {
-    var r = chama('crm3_correio_lista', {});
+    var r = chama('crm3_correio_lista', { p_versao: 2 });
     procura(r.contatos);
     r.enviar.forEach(envia);
   } finally { trava.releaseLock(); }
@@ -103,13 +103,22 @@ function envia(id) {
     var limite = 'ricky' + Utilities.getUuid().replace(/-/g, ''), b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8).replace(/(.{76})/g, '$1\r\n'); };
     var cab = ['To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode('Re: ' + assunto, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
     if (m.rfc_id) cab.push('In-Reply-To: ' + umaLinha(m.rfc_id), 'References: ' + umaLinha(m.rfc_id));
-    var corpo = cab.join('\r\n') + '\r\n\r\n' + [['plain', m.texto], ['html', html(m.texto)]].map(function (x) { return '--' + limite + '\r\nContent-Type: text/' + x[0] + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + b64(x[1]) + '\r\n'; }).join('') + '--' + limite + '--';
+    var corpo = cab.join('\r\n') + '\r\n\r\n' + [['plain', simples(m.texto)], ['html', html(m.texto)]].map(function (x) { return '--' + limite + '\r\nContent-Type: text/' + x[0] + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + b64(x[1]) + '\r\n'; }).join('') + '--' + limite + '--';
     r = Gmail.Users.Messages.send({ raw: Utilities.base64EncodeWebSafe(corpo, Utilities.Charset.UTF_8), threadId: m.thread }, 'me');
   } catch (e) { erro = 'O Gmail não confirmou o envio. Olhe nos Enviados antes de tentar de novo.'; console.error(e); }
   chama('crm3_correio_enviado', { p_id: id, p_gmail: r ? r.id : null, p_thread: r ? r.threadId : null, p_assunto: 'Re: ' + assunto, p_erro: erro });
 }
 function umaLinha(x) { return String(x || '').replace(/[\r\n]+/g, ' ').trim(); }
+/* [palavras](https://endereco) vira link nas palavras; endereço solto também fica clicável */
+var LINK = /\[([^\[\]\n]{1,200})\]\((https?:\/\/[^\s()<>"]+)\)|https?:\/\/[^\s<>"]*[^\s<>".,;:!?)]/g;
+function simples(t) { return t.replace(LINK, function (tudo, nome, url) { return url ? nome + ': ' + url : tudo; }); }
 function html(t) {
-  var s = t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, function (u) { return '<a href="' + u + '">' + u + '</a>'; });
-  return '<div dir="ltr">' + s.replace(/\r?\n/g, '<br>') + '</div>';
+  function limpo(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var s = '', fim = 0;
+  t.replace(LINK, function (tudo, nome, url, onde) {
+    s += limpo(t.slice(fim, onde)) + '<a href="' + limpo(url || tudo) + '">' + limpo(nome || tudo) + '</a>';
+    fim = onde + tudo.length;
+    return '';
+  });
+  return '<div dir="ltr">' + (s + limpo(t.slice(fim))).replace(/\r?\n/g, '<br>') + '</div>';
 }

@@ -35,7 +35,7 @@ async function rpc(nome,dados={}){
  const e=await r.json().catch(()=>({}));
  throw Error(e.message==='unauthorized'?'senha':e.code==='23505'?'repetido':ERROS[e.message]?e.message:r.status>=500?'fora':'dados');
 }
-const ERROS={senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.',ja_saiu:'Esse texto já saiu ou mudou. Atualize a página.',saindo:'O e-mail está saindo agora. Espera um minuto.',sem_correio:'Falta ligar o Gmail. Clica em "Ligações", no fim da página.',falta_preencher:'Falta preencher o que está entre colchetes.',chave_invalida:'Essa chave não parece do GitHub. Ela começa com github_pat_'};
+const ERROS={senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.',ja_saiu:'Esse texto já saiu ou mudou. Atualize a página.',saindo:'O e-mail está saindo agora. Espera um minuto.',gmail_antigo:'Pra mandar link embutido, atualiza o código do Gmail em "Ligações", no fim da página.',sem_correio:'Falta ligar o Gmail. Clica em "Ligações", no fim da página.',falta_preencher:'Falta preencher o que está entre colchetes.',chave_invalida:'Essa chave não parece do GitHub. Ela começa com github_pat_'};
 const erro=e=>ERROS[e.message]||'Algo deu errado. Atualize a página.';
 let relogio;const avisa=t=>{const a=$('#aviso');a.textContent=t;try{if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}catch{}a.classList.add('on');clearTimeout(relogio);relogio=setTimeout(()=>a.classList.remove('on'),3500)};
 
@@ -325,6 +325,23 @@ let ligacoes={correio:false,correio_em:null,github:false};const mexidos=new Map(
 const gmailVivo=()=>!!ligacoes.correio_em&&Date.now()-Date.parse(ligacoes.correio_em)<36e5;
 const vence=c=>!!c.followup&&c.followup<=hoje();
 const dizEstado=t=>({pedido:'Escrevendo',escrevendo:'Escrevendo',pronto:'Texto pronto pra você ler',aprovado:'Saindo em até 5 minutos',saindo:'Saindo agora',erro:'Não saiu'}[t.estado]);
+/* [palavras](https://endereco) = link nas palavras. A mesma regra esta em correio.txt */
+const LINK=/\[([^\[\]\n]{1,200})\]\((https?:\/\/[^\s()<>"]+)\)|https?:\/\/[^\s<>"]*[^\s<>".,;:!?)]/g;
+const semLink=t=>t.replace(LINK,(tudo,nome,u)=>u?nome+': '+u:tudo);
+function comLinks(t){let s='',fim=0;for(const m of t.matchAll(LINK)){s+=esc(t.slice(fim,m.index))+'<a href="'+esc(m[2]||m[0])+'" target="_blank" rel="noopener noreferrer">'+esc(m[1]||m[0])+'</a>';fim=m.index+m[0].length}return s+esc(t.slice(fim))}
+function previa(){const t=$('#texto'),p=$('#previa');if(!t||!p)return;p.innerHTML=comLinks(t.value);p.closest('div').hidden=!/\]\(https?:/.test(t.value)}
+function poeLink(qual){
+ const t=$('#texto'),c=lista.find(x=>x.id===aberto),a=t.selectionStart,b=t.selectionEnd,sel=t.value.slice(a,b),nome=sel.trim();
+ if(!nome||/[\[\]\n]/.test(nome)){avisa('Primeiro seleciona, no texto, as palavras que vão virar link');return t.focus()}
+ let u=qual==='prototipo'?SITE+c.prototipo:qual==='portfolio'?SITE:(prompt('Cola o endereço do link:')||'').trim();if(!u)return;
+ if(!/^https?:\/\//i.test(u))u='https://'+u;
+ try{u=new URL(u).href.replace(/\(/g,'%28').replace(/\)/g,'%29')}catch{return avisa('Esse endereço não parece certo')}
+ t.setRangeText(sel.replace(nome,()=>'['+nome+']('+u+')'),a,b,'end');t.dispatchEvent(new Event('input',{bubbles:true}));t.focus();
+}
+async function copiaTexto(t){
+ try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([semLink(t)],{type:'text/plain'}),'text/html':new Blob([comLinks(t).replace(/ target="_blank" rel="noopener noreferrer"/g,'').replace(/\n/g,'<br>')],{type:'text/html'})})]);avisa('Texto copiado, com os links')}
+ catch{copia(semLink(t),'Texto copiado')}
+}
 function cartaoTexto(c){
  const t=c.texto,zap=c.whatsapp.replace(/\D/g,''),tit=t&&(t.tipo==='followup'?'Follow-up':'Sua resposta');
  if(!t){
@@ -332,11 +349,12 @@ function cartaoTexto(c){
   return '<section class="tarefa"><h3>'+(k==='resposta'?'Quer ajuda pra responder?':'Já dá pra mandar follow-up')+'</h3><p>Eu preparo um texto e você decide.</p><div class="acoes"><button class="botao cheio" data-pedetexto="'+k+'">'+(k==='resposta'?'Sugerir resposta':'Escrever follow-up')+'</button></div></section>';
  }
  if(t.estado==='pedido'||t.estado==='escrevendo')return '<section class="tarefa"><h3>'+tit+': escrevendo</h3><p>'+(ligacoes.github?'Fica pronto em uns 3 minutos. Pode fechar, eu guardo aqui.':'Fica pronto nas próximas horas. Pra sair na hora, termina o passo 2 em "Ligações", no fim da página.')+'</p></section>';
- if(t.estado==='aprovado')return '<section class="tarefa"><h3>Sai em até 5 minutos</h3><p>Vai para '+esc(t.para)+', na mesma conversa.'+(gmailVivo()?'':' O Gmail não dá sinal há um tempo. Confere em "Ligações".')+'</p><p class="notas fala">'+esc(t.texto_final)+'</p><div class="acoes"><button class="botao" data-texto="cancelar">Cancelar o envio</button></div></section>';
+ if(t.estado==='aprovado')return '<section class="tarefa"><h3>Sai em até 5 minutos</h3><p>Vai para '+esc(t.para)+', na mesma conversa.'+(gmailVivo()?'':' O Gmail não dá sinal há um tempo. Confere em "Ligações".')+'</p><p class="notas fala">'+comLinks(t.texto_final)+'</p><div class="acoes"><button class="botao" data-texto="cancelar">Cancelar o envio</button></div></section>';
  if(t.estado==='saindo')return '<section class="tarefa"><h3>Saindo agora</h3><p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'Está demorando. Olha nos Enviados do Gmail se já foi.':'O Gmail está enviando.')+'</p>'+(Date.now()-Date.parse(t.atualizado_em)>9e5?'<div class="acoes"><button class="botao cheio" data-texto="mandei">Já foi</button></div>':'')+'</section>';
  const email=t.canal==='email';
  return '<section class="texto-pronto"><h3>'+tit+'</h3>'+(t.erro?'<p class="erro">'+esc(t.erro)+'</p>':'')+(t.nota?'<p class="recado">'+esc(t.nota)+'</p>':'')+
   '<textarea id="texto" aria-label="'+tit+'" maxlength="6000">'+esc(mexidos.get(t.id)??t.texto_final)+'</textarea>'+
+  (email?'<div class="por-link"><span>Virar link:</span>'+(c.prototipo?'<button class="botao" data-link="prototipo">Protótipo</button>':'')+'<button class="botao" data-link="portfolio">Portfólio</button><button class="botao" data-link="outro">Outro</button></div><div class="previa" hidden><b>Como vai chegar</b><p id="previa" class="notas"></p></div>':'')+
   '<p class="sub">'+(email?'Vai para '+esc(t.para)+', na mesma conversa do Gmail.':'É pra mandar no WhatsApp.')+' Pode mudar à vontade: eu aprendo com o que você muda.</p>'+
   '<div class="acoes">'+(email?'<button class="botao cheio" data-texto="aprovar">'+svg('mandou')+'Enviar</button>':(zap?'<button class="botao cheio" data-zap="'+zap+'">Abrir no WhatsApp</button>':'')+'<button class="botao '+(zap?'':'cheio')+'" data-texto="mandei">Já mandei</button>')+'<button class="botao" data-copiatexto>Copiar</button><button class="botao" data-texto="descartar">'+(t.tipo==='followup'?'Agora não':'Descartar')+'</button></div>'+
   (t.traducao?'<details><summary>Ver em português</summary><p class="notas">'+esc(t.traducao)+'</p></details>':'')+
@@ -345,7 +363,7 @@ function cartaoTexto(c){
 }
 function conversa(c){
  const ms=c.mensagens||[];
- return (ms.length?'<section><h3>Conversa</h3><ol class="conversa">'+[...ms].reverse().map((m,i)=>{const longo=m.texto.length>420&&i<ms.length-1;return '<li class="'+m.lado+(m.auto?' auto':'')+'"><small>'+(m.lado==='meu'?'Você':m.lado==='erro'?'O e-mail voltou':m.auto?'Resposta automática':esc(c.nome))+', '+esc(quando(m.quando))+(m.canal==='whatsapp'?', no WhatsApp':'')+'</small>'+(longo?'<details><summary>'+esc(m.texto.slice(0,160))+'…</summary><p>'+esc(m.texto)+'</p></details>':'<p>'+esc(m.texto)+'</p>')+'</li>'}).join('')+'</ol></section>':'')+
+ return (ms.length?'<section><h3>Conversa</h3><ol class="conversa">'+[...ms].reverse().map((m,i)=>{const longo=m.texto.length>420&&i<ms.length-1;return '<li class="'+m.lado+(m.auto?' auto':'')+'"><small>'+(m.lado==='meu'?'Você':m.lado==='erro'?'O e-mail voltou':m.auto?'Resposta automática':esc(c.nome))+', '+esc(quando(m.quando))+(m.canal==='whatsapp'?', no WhatsApp':'')+'</small>'+(longo?'<details><summary>'+esc(m.texto.slice(0,160))+'…</summary><p>'+(m.lado==='meu'?comLinks(m.texto):esc(m.texto))+'</p></details>':'<p>'+(m.lado==='meu'?comLinks(m.texto):esc(m.texto))+'</p>')+'</li>'}).join('')+'</ol></section>':'')+
   (c.etapa==='pronto'&&!c.enviado_em?'':'<details class="zap"><summary>Respondeu no WhatsApp?</summary><div><textarea id="zap" maxlength="8000" aria-label="Mensagem do WhatsApp" placeholder="Cola aqui o que a pessoa escreveu"></textarea><button class="botao" data-colazap>Marcar que respondeu</button><p class="sub">Com a mensagem colada, eu já preparo uma sugestão. Sem ela, só marco.</p></div></details>');
 }
 let depressa;
@@ -355,8 +373,8 @@ function apressa(){clearTimeout(depressa);if(lista.some(c=>c.texto&&['pedido','e
 async function painelLigacoes(){
  try{ligacoes=await rpc('crm3_ligacoes')||ligacoes}catch(x){return avisa(erro(x))}
  const d=$('#ajuda'),g=ligacoes,vivo=gmailVivo();
- d.innerHTML='<h2>Ligações</h2><section class="liga"><h3>1. Gmail '+(vivo?'<span class="ok">Ligado</span>':g.correio_em?'<span class="falta">Sem sinal desde '+esc(quando(g.correio_em))+'</span>':'<span class="falta">Falta ligar</span>')+'</h3><p>Marca sozinho o que você mandou, mostra as respostas e envia quando você clica.</p>'+
-  '<details'+(vivo?'':' open')+'><summary>'+(vivo?'Ligar de novo':'Como ligar, uma vez só')+'</summary><ol><li>'+(vivo?'Isto desliga o código atual. ':'')+'<button class="botao" data-liga="script">Copiar o código</button></li><li>Abre <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> com a conta do Gmail que manda os e-mails</li><li>Apaga o que estiver lá, cola o código e salva (Ctrl+S)</li><li>Na esquerda, em <b>Serviços</b>, clica no <b>+</b>, escolhe <b>Gmail API</b> e <b>Adicionar</b></li><li>Em cima, escolhe <b>ligar</b> na lista de funções e clica em <b>Executar</b></li><li>Autoriza com a sua conta. O Google avisa que o app não foi verificado, porque é um código seu: <b>Avançado</b> e depois <b>Acessar</b></li></ol><p class="sub">Não mostre o código a ninguém: ele tem uma chave só sua.</p></details></section>'+
+ d.innerHTML='<h2>Ligações</h2><section class="liga"><h3>1. Gmail '+(vivo&&g.correio_versao<2?'<span class="falta">Atualizar o código</span>':vivo?'<span class="ok">Ligado</span>':g.correio_em?'<span class="falta">Sem sinal desde '+esc(quando(g.correio_em))+'</span>':'<span class="falta">Falta ligar</span>')+'</h3><p>Marca sozinho o que você mandou, mostra as respostas e envia quando você clica.</p>'+
+  '<details'+(vivo?'':' open')+'><summary>'+(vivo?'Atualizar ou ligar de novo':'Como ligar, uma vez só')+'</summary><ol><li>'+(vivo?'Isto desliga o código atual. ':'')+'<button class="botao" data-liga="script">Copiar o código</button></li><li>Abre <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> com a conta do Gmail que manda os e-mails</li><li>Apaga o que estiver lá, cola o código e salva (Ctrl+S)</li><li>Na esquerda, em <b>Serviços</b>, clica no <b>+</b>, escolhe <b>Gmail API</b> e <b>Adicionar</b></li><li>Em cima, escolhe <b>ligar</b> na lista de funções e clica em <b>Executar</b></li><li>Autoriza com a sua conta. O Google avisa que o app não foi verificado, porque é um código seu: <b>Avançado</b> e depois <b>Acessar</b></li></ol><p class="sub">Não mostre o código a ninguém: ele tem uma chave só sua.</p></details></section>'+
   '<section class="liga"><h3>2. Textos na hora '+(g.github?'<span class="ok">Ligado</span>':g.github_testando?'<span class="falta">Testando</span>':'<span class="falta">Opcional</span>')+'</h3><p>Sem isto, os textos ficam prontos algumas vezes por dia. Com isto, em uns 3 minutos.</p>'+
   '<details><summary>'+(g.github?'Trocar a chave':'Como ligar')+'</summary><ol><li>Abre a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">página de chaves do GitHub</a></li><li>Nome: <b>CRM</b>. Validade: 1 ano</li><li>Em <b>Repository access</b>, só o <b>cacador-negocios-italia</b></li><li>Em <b>Permissions</b>, adiciona <b>Actions</b> com <b>Read and write</b></li><li>Gera, copia e cola aqui:</li></ol><form id="formChave"><input id="chaveGit" type="text" class="segredo" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" aria-label="Chave do GitHub" placeholder="github_pat_..."><button class="botao">Salvar</button></form><p class="erro" role="alert">'+(g.github_resposta&&!g.github?'O GitHub recusou a chave. Confere o repositório e a permissão Actions.':'')+'</p></details></section><button class="botao cheio" data-liga="fecha">Fechar</button>';
  if(!d.open)d.showModal();
@@ -393,7 +411,7 @@ function ficha(){
  (c.notas?'<section><h3>Anotações</h3><p class="notas">'+esc(c.notas)+'</p></section>':'')+
  '<details><summary>Mexer à mão</summary><div>'+(c.etapa==='pronto'?'<button class="botao" data-mandei>Já mandei</button>':c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+
  '<label><h3>Etapa</h3><select data-etapa>'+ETAPAS.map(([i,n])=>'<option value="'+i+'"'+(i===c.etapa?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
- '<div class="acoes"><button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';
+ '<div class="acoes"><button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';previa();
 }
 function formulario(c){
  editando=true;
@@ -490,8 +508,9 @@ $('#ficha').addEventListener('click',async e=>{
   else if(b.dataset.texto){const a=b.dataset.texto,t=c.texto,v=$('#texto')?.value??t.texto_final;
    if((a==='aprovar'||a==='mandei')&&/\[PREENCHER/i.test(v)){avisa(ERROS.falta_preencher);$('#texto')?.focus();return}
    b.disabled=true;lista=await rpc('crm3_texto_decidir',{p_id:t.id,p_acao:a,p_texto:v});mexidos.delete(t.id);if(a==='cancelar')mexidos.set(t.id,t.texto_final);desenha();ficha();avisa({aprovar:'Sai em até 5 minutos. Dá pra cancelar',cancelar:'Envio cancelado',descartar:'Texto descartado',mandei:'Anotado'}[a])}
-  else if('copiatexto' in b.dataset)copia($('#texto').value,'Texto copiado');
-  else if(b.dataset.zap)open('https://wa.me/'+b.dataset.zap+'?text='+encodeURIComponent($('#texto').value),'_blank','noopener');
+  else if(b.dataset.link)poeLink(b.dataset.link);
+  else if('copiatexto' in b.dataset)copiaTexto($('#texto').value);
+  else if(b.dataset.zap)open('https://wa.me/'+b.dataset.zap+'?text='+encodeURIComponent(semLink($('#texto').value)),'_blank','noopener');
   else if('colazap' in b.dataset){b.disabled=true;const v=$('#zap').value.trim();lista=await rpc('crm3_zap',{p_cliente:c.id,p_texto:v});desenha();ficha();avisa(v?'Marcado. Já estou preparando a resposta':'Marcado como respondeu')}
   else if(b.dataset.pedir)copia(pedido(b.dataset.pedir,[c]),'Copiado! Agora cola na conversa com o Claude');
   else if('followei' in b.dataset){b.disabled=true;await salva(c.id,{followups:Math.min(c.followups+1,5),followup_em:new Date().toISOString(),followup_adiado:null},'Follow-up marcado');ficha()}
@@ -500,7 +519,7 @@ $('#ficha').addEventListener('click',async e=>{
   else if('arquiva' in b.dataset&&confirm('Arquivar '+c.nome+'? O contato sai da tela, mas continua guardado.')){await salva(c.id,{arquivado:true},'Arquivado');d.close()}
  }catch(x){b.disabled=false;avisa(erro(x))}
 });
-$('#ficha').addEventListener('input',e=>{if(e.target.id==='texto'){const t=lista.find(x=>x.id===aberto)?.texto;if(t)mexidos.set(t.id,e.target.value)}});
+$('#ficha').addEventListener('input',e=>{if(e.target.id==='texto'){const t=lista.find(x=>x.id===aberto)?.texto;if(t)mexidos.set(t.id,e.target.value);previa()}});
 $('#ficha').addEventListener('change',async e=>{
  if(!('etapa' in e.target.dataset))return;const c=lista.find(x=>x.id===aberto),et=e.target.value,p={etapa:et},agora=new Date().toISOString();
  if(et==='enviado'&&!c.enviado_em)p.enviado_em=agora;if(et==='conversa'&&!c.respondeu_em)p.respondeu_em=agora;
