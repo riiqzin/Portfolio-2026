@@ -3,6 +3,8 @@
    - Envia somente o texto em que você clicou "Enviar" no CRM.
    Não mostre este código a ninguém: a chave abaixo é só sua. Para desligar, rode a função "desligar". */
 var CHAVE = 'COLE_A_CHAVE';
+/* o nome que aparece para quem recebe, seja qual for o nome da conta */
+var NOME = 'Ricky Mangini';
 var API = 'https://crjnawbtlwtruwwzbkzk.supabase.co/rest/v1/rpc/';
 var PUBLICA = 'sb_publishable_jI_JTaDvip_9t9qCTNqzqQ_eGH03OiR';
 /* provedores comuns: neles só vale o endereço exato, nunca "qualquer pessoa do mesmo domínio" */
@@ -25,7 +27,7 @@ function correio() {
   var trava = LockService.getScriptLock();
   if (!trava.tryLock(1000)) return;
   try {
-    var r = chama('crm3_correio_lista', { p_versao: 3 });
+    var r = chama('crm3_correio_lista', { p_versao: 4, p_conta: Session.getEffectiveUser().getEmail() });
     procura(r.contatos);
     r.enviar.forEach(envia);
   } finally { trava.releaseLock(); }
@@ -102,7 +104,7 @@ function envia(id) {
   if (!m.novo && !m.thread) erro = 'Não achei a conversa original no Gmail. Copie o texto e mande por lá.';
   else try {
     var limite = 'ricky' + Utilities.getUuid().replace(/-/g, ''), b64 = function (x) { return Utilities.base64Encode(x, Utilities.Charset.UTF_8).replace(/(.{76})/g, '$1\r\n'); };
-    var cab = ['To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode(titulo, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
+    var cab = ['From: "' + NOME + '" <' + Session.getEffectiveUser().getEmail() + '>', 'To: ' + umaLinha(m.para), 'Subject: =?UTF-8?B?' + Utilities.base64Encode(titulo, Utilities.Charset.UTF_8) + '?=', 'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="' + limite + '"'];
     if (m.rfc_id) cab.push('In-Reply-To: ' + umaLinha(m.rfc_id), 'References: ' + umaLinha(m.rfc_id));
     var corpo = cab.join('\r\n') + '\r\n\r\n' + [['plain', simples(m.texto)], ['html', html(m.texto)]].map(function (x) { return '--' + limite + '\r\nContent-Type: text/' + x[0] + '; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n' + b64(x[1]) + '\r\n'; }).join('') + '--' + limite + '--';
     var pacote = { raw: Utilities.base64EncodeWebSafe(corpo, Utilities.Charset.UTF_8) };

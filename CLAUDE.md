@@ -40,6 +40,7 @@ Só contatos **com protótipo** têm follow-up (pedido do Ricky, 24/12/2026).
 - **Ficha:** ordem fixa: quem é, atalhos de contato, o que fazer agora, conversa, por que chamar; o resto dobrado. Mensagem pronta aparece resumida, não aberta.
 - **Colar contato:** campo único (`achado` no `painel.js`) na ficha e na carta do lead; reconhece Instagram ou WhatsApp e salva ao colar. No lead usa `crm3_lead_contato` e vai junto quando ele diz "quero".
 - **Imagem de abertura de e-mail:** só teste entre e-mails do próprio Ricky (`crm3-imagem`, `crm3_rastros`). Não ligar para clientes: o Garante italiano em regra exige consentimento (linhas-guia de 17/04/2026) e o número engana (Apple e filtros carregam sozinhos).
+- O código do Gmail (versão 4) põe o remetente "Ricky Mangini" e conta ao CRM em que conta está (`crm3_privado.correio_conta`, só no banco). Trocar de conta = copiar o código de novo em Ligações e colar na conta nova; a chave antiga para de valer.
 - `crm3_textos` é a fila: pedido, escrevendo, pronto, aprovado, saindo, enviado (ou descartado, erro). O `pg_cron` pede os follow-ups do dia às 6h07 UTC; uma resposta nova pede a sugestão na hora. Quem escreve é o workflow `mensagens.yml` do `cacador-negocios-italia` (escritor, leitor no papel do dono, correção), pela função `crm3-textos`.
 - **Nada sai sem o clique "Enviar" do Ricky.** Nunca pôr um texto em `aprovado` por SQL. Cada texto é entregue ao Gmail uma única vez; se falhar, ele confere nos Enviados.
 - Textos que ele muda antes de enviar voltam como exemplo para o escritor.
