@@ -24,6 +24,8 @@ Três abas (`#inicio`, `#leads`, `#acessos`). Leads abre em "Um por um" (arrasta
 
 `visto_em` marca quando ele viu o lead (a carta ficou uns 2 s na tela); até lá é "Novo". `crm3_agenda` guarda o horário de cada busca automática e quando terminou da última vez: a tela usa isso para prever a próxima, porque o GitHub atrasa horas. Mudou um `cron` nos caçadores? Mudar a linha em `crm3_agenda` também.
 
+**Pausa:** o botão da aba Leads (`crm3_buscas_pausar`) grava `crm3_privado.buscas_pausadas_em`. Os dois caçadores perguntam à função `crm3-leads` (GET) antes de começar e param se estiver pausado, também quando disparados à mão; `crm3_agenda.pulada` guarda a rodada pulada. A pausa não mexe nas mensagens, respostas nem visitas.
+
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
 
