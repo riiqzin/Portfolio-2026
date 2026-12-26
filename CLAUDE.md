@@ -17,6 +17,14 @@ Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabela
 
 Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, entram no "Histórico de acessos" como "você" e não contam, assim como visitas da mesma internet usada no CRM nos últimos 3 dias (`motivo`: navegador, internet ou mao). No CRM, "Fui eu" tira a visita da conta (`minha`) e "Apagar" some com ela de tudo (`apagada`; a linha continua no banco e dá para voltar).
 
+## Créditos do Ricky ("coloca meus créditos")
+Padrão escolhido por ele em 26/12/2026. Vale para todo protótipo novo; os antigos ficam como estão. Modelo a copiar: `dom-felipe/index.html` (classes `.firma`, `.autor`, `.coda`; o CSS e o `IntersectionObserver` que esconde o cartão). Cores e fontes podem acompanhar o site; a estrutura não muda. Textos na língua e no tratamento do cliente (versão italiana: `torino-dietista/index.html`, `.firma`, `#autore`).
+
+1. **Cartão flutuante `.firma`** (branco, canto inferior direito): foto `ricky.webp` (copiar para a pasta do protótipo), "Ricky Mangini", "Protótipo, pronto a 10%" com barrinha em 10%, e botão redondo de WhatsApp. Tocar na foto ou no nome leva ao bloco final. No celular vira uma faixa fixa no topo (deixar espaço para ela). Some quando o bloco final aparece na tela do computador.
+2. **Bloco final `#autor`**: foto, "Isto é só uma primeira ideia", quem é ele e de onde veio o material (só o que for verdade), que é cerca de 10% do site e o resto ele quer construir com o cliente, sem compromisso. Botões: WhatsApp, e-mail (rickymanginidev@gmail.com, assunto com o nome do cliente) e portfólio.
+3. **Rodapé `.coda`**: "Protótipo não oficial", de onde vieram logotipo, textos e fotos, e "Design e desenvolvimento de Ricky Mangini" com link para https://portfolio-ricky-mangini.vercel.app/
+4. **WhatsApp:** usar o mesmo número e o texto já preenchido ("Olá Ricky! Vi o protótipo da …") do modelo.
+
 ## Leads novos
 Os caçadores (`riiqzin/cacador-de-leads` e `riiqzin/cacador-negocios-italia`, no GitHub Actions) mandam cada lead para a função `crm3-leads` do Supabase, que confere o token OIDC do GitHub (sem senha guardada) e grava em `crm3_leads`, com as capas do canal ou a foto da tela do site (bucket público `crm3-leads`) e os `sinais`, que viram ícones pela tabela `PROBLEMA` do `painel.js`. Na tela, "Quero esse" cria o contato na etapa `pronto`, com o problema e o rascunho nas anotações; "Não quero" tira da lista (dá para trazer de volta por 30 dias).
 
