@@ -144,13 +144,13 @@ h1 i{font-style:normal}.anima h1 span{display:inline-block;overflow:hidden;paddi
 dialog{border:0;padding:0;margin:auto;width:min(440px,calc(100% - 32px));border-radius:16px;color:#12181a;background:#fff;color-scheme:light}
 dialog::backdrop{background:#0009}
 .dia{padding:32px;display:grid;gap:14px}.dia h2{font-size:34px}.dia p{color:#4a5659}.dia .btn{background:#0f1213;color:#fff}.dia .lin{text-decoration-color:#0006}
-
+.dez{height:8px;border-radius:9px;background:#dbe8e6;overflow:hidden}.dez i{display:block;height:100%;width:10%;background:#2c8f89}.dia small{font-weight:600;font-size:15px;color:#246f6a}
 
 /* assinatura do Ricky */
 .firma{position:fixed;z-index:60;right:22px;bottom:22px;display:flex;align-items:center;gap:13px;background:#fff;color:#12181a;padding:9px 12px 9px 9px;border-radius:14px;box-shadow:0 10px 30px #0006;transition:opacity .3s,visibility .3s}
 .firma .chi{display:flex;align-items:center;gap:12px;text-decoration:none}.firma img{width:50px;height:50px;border-radius:9px;flex:none}
 .firma b{display:block;font-size:16px;line-height:1.2}.firma small{display:block;font-size:14px;line-height:1.3;color:#4a5659}
-
+.firma .barra{display:block;height:5px;margin-top:5px;border-radius:9px;background:#dbe5e6;overflow:hidden}.firma .barra i{display:block;height:100%;width:10%;background:#2c8f89}
 .scrivi{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;background:#25d366;color:#08250f}
 .firma.some{opacity:0;visibility:hidden}
 .autor{margin:0 var(--lado);padding:clamp(50px,6vw,90px) 0;border-top:1px solid var(--fio);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
@@ -172,7 +172,7 @@ dialog::backdrop{background:#0009}
  :root{--firma:58px}
  body{font-size:17.5px;padding-top:var(--firma)}
  .firma{inset:0 0 auto;height:var(--firma);border-radius:0;padding:0 8px;box-shadow:none;justify-content:space-between}
- .firma.some{opacity:1;visibility:visible}.firma .chi{gap:10px;flex:1}.firma img{width:42px;height:42px}.firma b{font-size:15.5px;line-height:1.15}
+ .firma.some{opacity:1;visibility:visible}.firma .chi{gap:10px;flex:1}.firma img{width:42px;height:42px}.firma .barra{margin-top:3px;width:150px}.firma b{font-size:15.5px;line-height:1.15}
  .testa{height:78px}.marca{width:154px}
  .apre{min-height:min(calc(100svh - var(--firma)),800px);padding-bottom:26px}
  .apre .foto{inset:0 0 150px;-webkit-mask:linear-gradient(#000 56%,transparent);mask:linear-gradient(#000 56%,transparent)}.apre .foto{--px:.86;--py:0}.apre .foto img{object-position:86% 0}
@@ -198,7 +198,7 @@ dialog::backdrop{background:#0009}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a9.900 9.900 0 0 0-8.500 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.100c-1.500 0-3-.4-4.200-1.200l-.3-.2-3.100.8.8-3-.2-.3A8.100 8.100 0 1 1 12 20.100Zm4.500-6c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100-1.300-.6-2.300-1.300-3.200-2.800-.2-.4.200-.4.600-1.200.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.8.900-1.100 1.800-.8 3 .4 1.500 1.400 2.900 3.300 4.500 2.300 1.900 4 2.100 5 1.900.7-.1 1.500-.7 1.700-1.300.2-.7.2-1.200.1-1.300l-.5-.3Z"/></symbol></svg>
-<div class="firma"><a class="chi" href="#autor"><img src="/dom-felipe/ricky.webp" alt="" width="54" height="54"><span><b>Ricky Mangini</b><small>Web designer</small></span></a><a class="scrivi" href="https://wa.me/393793691944?text=Ol%C3%A1%20Ricky%21%20Vi%20o%20prot%C3%B3tipo%20da%20Dom%20Felipe." target="_blank" rel="noopener" aria-label="Falar com Ricky no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg></a></div>
+<div class="firma"><a class="chi" href="#autor"><img src="/dom-felipe/ricky.webp" alt="" width="54" height="54"><span><b>Ricky Mangini</b><small>Protótipo, 10% pronto</small><span class="barra"><i></i></span></span></a><a class="scrivi" href="https://wa.me/393793691944?text=Ol%C3%A1%20Ricky%21%20Vi%20o%20prot%C3%B3tipo%20da%20Dom%20Felipe." target="_blank" rel="noopener" aria-label="Falar com Ricky no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg></a></div>
 <header class="testa"><a class="marca" href="#topo" aria-label="Dom Felipe, barbearia exclusiva"></a>
 <button class="abre" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <nav class="menu" id="menu" aria-label="Principal"><div><a href="#servicos">Serviços</a><a href="#historia">História</a><a href="#onde">Onde fica</a></div><div><button data-p="Galeria">Galeria</button><button data-p="Produtos">Produtos</button><a href="#marcar">Marcar</a></div></nav></header>
@@ -224,10 +224,10 @@ dialog::backdrop{background:#0009}
 <section class="marcar" id="marcar"><div class="t"><h2>Marque o seu horário</h2><p>Escolha aqui e envie pelo WhatsApp. O horário fica marcado quando a barbearia responder.</p></div><form onsubmit="return false"><fieldset><legend>O que vai ser?</legend><div class="op" id="opS"></div></fieldset><fieldset><legend>Em que dia?</legend><div class="op dias" id="opD"></div></fieldset><fieldset><legend>A que horas prefere?</legend><div class="op" id="opH"></div></fieldset><div class="msg"><p id="msg" aria-live="polite"></p></div><a class="btn" id="envia" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a><p class="nota">Prefere falar? <a class="lin" style="padding:0" href="tel:+351913811881">+351 913 811 881</a></p></form></section>
 </main>
 <div class="fim"><a class="lin" href="https://www.instagram.com/dombigodebarbearia/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="6.500"/><circle cx="16" cy="16" r="5"/><path d="M22.300 9.700h.1"/></svg>Instagram</a><a class="lin" href="https://www.facebook.com/dombigodebarbearia" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 32 32" aria-hidden="true"><path d="M21 5h-2.500A4.500 4.500 0 0 0 14 9.500V28M9.500 15.500H20"/></svg>Facebook</a><a class="lin" href="mailto:domfelipebarbearia@gmail.com"><svg class="i" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="2.500"/><path d="m5 9 11 8.500L27 9"/></svg>domfelipebarbearia@gmail.com</a><small>Fotografias: Livia Cavalcanti</small></div>
-<section class="autor" id="autor"><img src="/dom-felipe/ricky.webp" alt="Retrato ilustrado de Ricky Mangini" width="250" height="250" loading="lazy"><div><h2>Ricky Mangini</h2><p>Web designer. Esta é uma proposta de novo site para a Dom Felipe Barbearia.</p><div class="az"><a class="btn verde" href="https://wa.me/393793691944?text=Ol%C3%A1%20Ricky%21%20Vi%20o%20prot%C3%B3tipo%20da%20Dom%20Felipe." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="btn fio" href="mailto:rickymanginidev@gmail.com?subject=O%20site%20da%20Dom%20Felipe">E-mail</a><a class="btn fio" href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Portfólio</a></div></div></section>
+<section class="autor" id="autor"><img src="/dom-felipe/ricky.webp" alt="Retrato ilustrado de Ricky Mangini" width="250" height="250" loading="lazy"><div><h2>Esta é só uma primeira ideia</h2><p>Sou Ricky Mangini e criei este protótipo a partir das fotos e dos textos de vocês. É cerca de 10% do site: o resto eu gostaria de construir junto com vocês.</p><p>Se gostarem, a gente conversa. Sem compromisso.</p><div class="az"><a class="btn verde" href="https://wa.me/393793691944?text=Ol%C3%A1%20Ricky%21%20Vi%20o%20prot%C3%B3tipo%20da%20Dom%20Felipe." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>Me chame no WhatsApp</a><a class="btn fio" href="mailto:rickymanginidev@gmail.com?subject=O%20site%20da%20Dom%20Felipe">Me mande um e-mail</a><a class="btn fio" href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Ver meus trabalhos</a></div></div></section>
 <footer class="coda"><p>Protótipo não oficial. Logo, textos e fotos do site atual da Dom Felipe Barbearia.</p><p>Design e desenvolvimento de <a href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Ricky Mangini</a></p></footer>
 <div class="barrinha" id="barrinha"><a class="btn" href="#marcar"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg><span>Marcar horário</span></a></div>
-<dialog id="dia" aria-labelledby="diaT"><div class="dia"><h2 id="diaT"></h2><p>Esta página ainda não está disponível no protótipo.</p><div class="az"><button class="btn" data-fecha>Voltar ao início</button><a class="lin" href="#autor" data-fecha>Falar com Ricky</a></div></div></dialog>
+<dialog id="dia" aria-labelledby="diaT"><div class="dia"><div class="dez" aria-hidden="true"><i></i></div><small>Site 10% pronto</small><h2 id="diaT"></h2><p>Esta página ainda não está pronta: por enquanto criei só a página inicial.</p><div class="az"><button class="btn" data-fecha>Voltar ao início</button><a class="lin" href="#autor" data-fecha>Falar com Ricky</a></div></div></dialog>
 <script>
 (()=>{
 'use strict';
