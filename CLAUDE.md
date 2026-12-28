@@ -28,7 +28,7 @@ Padrão escolhido por ele em 26/12/2026. Vale para todo protótipo novo; os anti
 ## Leads novos
 Os caçadores (`riiqzin/cacador-de-leads` e `riiqzin/cacador-negocios-italia`, no GitHub Actions) mandam cada lead para a função `crm3-leads` do Supabase, que confere o token OIDC do GitHub (sem senha guardada) e grava em `crm3_leads`, com as capas do canal ou a foto da tela do site (bucket público `crm3-leads`) e os `sinais`, que viram ícones pela tabela `PROBLEMA` do `painel.js`. Na tela, "Quero esse" cria o contato na etapa `pronto`, com o problema e o rascunho nas anotações; "Não quero" tira da lista (dá para trazer de volta por 30 dias).
 
-Três abas (`#inicio`, `#leads`, `#acessos`). Leads abre em "Um por um" (arrastar ou setas: direita quer, esquerda não; Desfazer vale enquanto o contato não foi usado) e tem "Lista". O Instagram vem do site, do mapa ou da busca do Claude; sem perfil confirmado, a tela mostra "Procurar Instagram". Nunca deduzir o perfil.
+Quatro abas (`#inicio`, `#leads`, `#abordados`, `#acessos`). Leads abre em "Um por um" (arrastar ou setas: direita quer, esquerda não; Desfazer vale enquanto o contato não foi usado) e tem "Lista". O Instagram vem do site, do mapa ou da busca do Claude; sem perfil confirmado, a tela mostra "Procurar Instagram". Nunca deduzir o perfil.
 
 `visto_em` marca quando ele viu o lead (a carta ficou uns 2 s na tela); até lá é "Novo". `crm3_agenda` guarda o horário de cada busca automática e quando terminou da última vez: a tela usa isso para prever a próxima, porque o GitHub atrasa horas. Mudou um `cron` nos caçadores? Mudar a linha em `crm3_agenda` também.
 
@@ -38,6 +38,12 @@ Três abas (`#inicio`, `#leads`, `#acessos`). Leads abre em "Um por um" (arrasta
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
 
 Só contatos **com protótipo** têm follow-up (pedido do Ricky, 24/12/2026).
+
+## Abordados (pedido do Ricky, 28/12/2026: simples, só duas cores)
+- Na tela existem só três situações: **Falta abordar**, **Abordado (amarelo)** e **Fechado (verde)**. Não voltar a mostrar "esperando resposta", "conversando" etc. As etapas do banco continuam por baixo: `enviado`, `conversa` e `nao` aparecem como Abordado (`faseDe`).
+- A aba conta sozinha por `enviado_em`: hoje, semana, total, por dia e por tipo. E-mail entra sozinho; WhatsApp e Instagram, quando ele toca em "Já mandei" ou em "Abordado". `crm3_fase` muda a situação e desfaz; `fechado_em` guarda o dia do fechamento; arquivados continuam na conta (`crm3_abordados_arquivados`).
+- **Canal:** negócio local = WhatsApp, sem WhatsApp = e-mail. Thumbnail = Instagram, sem Instagram = e-mail.
+- `[IMAGEM]` no texto marca onde o Ricky manda o print (ele faz a imagem). A ficha manda em duas partes e tira a marca.
 
 ## Correio e textos prontos
 - `CRM/correio.txt` é o código que o Ricky cola no script.google.com. Roda no Gmail dele a cada 5 minutos com chave própria (só o hash fica em `crm3_privado`): grava envios, respostas e erros de entrega em `crm3_mensagens` e muda a etapa sozinho. Mudou o arquivo? Ele precisa copiar de novo em "Ligações". Mudança que o código antigo não entende: subir `p_versao` e travar em `crm3_texto_decidir`. Link embutido é `[palavras](https://endereço)`; a regra está igual em `painel.js` e `correio.txt`.

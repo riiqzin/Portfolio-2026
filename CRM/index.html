@@ -26,7 +26,7 @@
 <div id="app" hidden>
  <header class="topo">
   <a class="marca" href="/CRM/">ricky</a>
-  <nav class="abas" aria-label="Partes do CRM"><a href="#inicio" data-aba="inicio">Início</a><a href="#leads" data-aba="leads">Leads<span id="conta-leads" hidden></span></a><a href="#acessos" data-aba="acessos">Acessos<span id="conta-acessos" hidden></span></a></nav>
+  <nav class="abas" aria-label="Partes do CRM"><a href="#inicio" data-aba="inicio">Início</a><a href="#leads" data-aba="leads">Leads<span id="conta-leads" hidden></span></a><a href="#abordados" data-aba="abordados">Abordados</a><a href="#acessos" data-aba="acessos">Acessos<span id="conta-acessos" hidden></span></a></nav>
   <span id="estado" role="status"></span>
   <button class="botao" id="ligar" hidden>Ligar avisos</button>
  </header>
@@ -51,6 +51,12 @@
    <div id="cartas" class="cartas"></div>
    <div id="leads"></div>
    <details id="recusados" hidden><summary>Leads que você não quis</summary><ul id="listaRecusados"></ul></details>
+  </section>
+  <section class="abordados aba" id="aba-abordados" aria-labelledby="t-abordados" hidden>
+   <div class="cabeca"><h2 id="t-abordados">Abordados</h2>
+    <div class="filtros" id="quais" role="group" aria-label="Mostrar abordados"><button data-quais="" aria-pressed="true">Todos</button><button data-quais="site" aria-pressed="false">Negócios locais</button><button data-quais="thumb" aria-pressed="false">Thumbnails</button></div></div>
+   <div id="placar"></div>
+   <div id="dias"></div>
   </section>
   <section class="acessos aba" id="aba-acessos" aria-labelledby="t-acessos" hidden>
    <div class="cabeca"><h2 id="t-acessos">Histórico de acessos</h2>
