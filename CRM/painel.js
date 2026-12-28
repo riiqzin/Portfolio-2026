@@ -533,9 +533,21 @@ async function copiaTexto(t){
  catch{copia(semLink(t),'Texto copiado')}
 }
 const marcado=t=>t?.estado==='aprovado'&&t.enviar_em&&Date.parse(t.enviar_em)>Date.now();
+/* Print da primeira tela do prototipo, feito por scripts/previas.cjs. E um <img> de verdade: botao direito > copiar imagem funciona. */
+const TELA='ricky_crm_tela',telaAgora=()=>guarda.ler(TELA)==='cel'?'cel':'pc',srcPrevia=(p,t)=>'/'+encodeURIComponent(p)+'/previa-'+t+'.jpg';
+function printDe(c){
+ const t=telaAgora();
+ return '<div class="print" data-print="'+esc(c.prototipo)+'"><div class="seg" role="group" aria-label="Versão da imagem"><button data-tela="pc" aria-pressed="'+(t==='pc')+'">Computador</button><button data-tela="cel" aria-pressed="'+(t==='cel')+'">Celular</button></div><img class="'+t+'" src="'+srcPrevia(c.prototipo,t)+'" alt="Primeira tela do protótipo de '+esc(c.nome)+'"><button class="botao cheio" data-copiaprint>Copiar imagem</button></div>';
+}
+async function copiaPrint(b){
+ const img=b.closest('.print').querySelector('img');
+ const png=(async()=>{const m=await createImageBitmap(await (await fetch(img.src)).blob()),k=document.createElement('canvas');k.width=m.width;k.height=m.height;k.getContext('2d').drawImage(m,0,0);return new Promise((ok,nao)=>k.toBlob(x=>x?ok(x):nao(Error('png')),'image/png'))})();
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);avisa('Imagem copiada. É só colar na conversa')}
+ catch{png.catch(()=>{});avisa(matchMedia('(pointer:coarse)').matches?'Não deu. Segura o dedo na imagem e copia':'Não deu. Clica com o botão direito na imagem e copia')}
+}
 function emPassos(c,t,zap){
  const p=passo.get(t.id)||0;
- return '<ol class="em-passos"><li class="'+(p>0?'ok':'')+'"><span>Envia o começo.</span><button class="botao '+(p?'':'cheio')+'" data-zap="'+zap+'">Abrir no WhatsApp</button></li><li class="'+(p>1?'ok':'')+'"><span>'+(c.prototipo?'Manda o print do protótipo.':'Manda a imagem. <b>Esse ainda não tem protótipo: faz antes de mandar.</b>')+'</span></li><li class="'+(p>1?'ok':'')+'"><span>Cola o final.</span><button class="botao '+(p===1?'cheio':'')+'" data-copiafim>Copiar o final</button></li></ol>';
+ return '<ol class="em-passos"><li class="'+(p>0?'ok':'')+'"><span>Envia o começo.</span><button class="botao '+(p?'':'cheio')+'" data-zap="'+zap+'">Abrir no WhatsApp</button></li><li class="'+(p>1?'ok':'')+'"><span>'+(c.prototipo?'Cola a imagem.':'Manda a imagem. <b>Esse ainda não tem protótipo: faz antes de mandar.</b>')+'</span>'+(c.prototipo?printDe(c):'')+'</li><li class="'+(p>1?'ok':'')+'"><span>Cola o final.</span><button class="botao '+(p===1?'cheio':'')+'" data-copiafim>Copiar o final</button></li></ol>';
 }
 function cartaoTexto(c){
  const t=c.texto,zap=zapDe(c)?.n||'',insta=c.instagram.replace(/^@/,''),tit=t&&{followup:'Follow-up',primeira:'Primeira mensagem'}[t.tipo]||'Sua resposta',onde=t?.tipo==='primeira'?'':', na mesma conversa';
@@ -642,7 +654,7 @@ function ficha(){
  const wa=c.whatsapp.replace(/\D/g,''),ig=c.instagram.replace(/^@/,'');
  const linhas=[['Contato',c.contato],['E-mail',c.email],['Telefone',c.telefone],['WhatsApp',wa&&'+'+wa],['Instagram',ig&&'@'+ig],['Link',c.link],['Abre',c.abre],['Mandei',c.enviado_em&&quando(c.enviado_em)+(c.enviado_por?', por '+c.enviado_por:'')],['Assunto',c.assunto],['Último follow-up',c.followup_em&&quando(c.followup_em)],['Respondeu',c.respondeu_em&&quando(c.respondeu_em)],['Valor',c.valor],['Próximo passo',[c.proximo,c.proximo_em&&dataCurta(c.proximo_em)].filter(Boolean).join(', ')]].filter(l=>l[1]);
  $('#ficha').innerHTML='<button class="fechar" data-fecha aria-label="Fechar">'+X+'</button><div class="ficha-corpo"><header class="quem-ct"><div class="mini">'+capa(c)+'</div><div><h2>'+esc(c.nome)+'</h2><p class="tipo">'+esc([c.descricao,c.cidade].filter(Boolean).join(' · '))+'</p>'+(sinal(c)?'<p class="estado">'+esc(sinal(c))+'</p>':'')+'</div></header>'+
- '<div class="fases" role="group" aria-label="Situação">'+FASES.map(([k,n])=>'<button data-fase="'+k+'" class="'+k+'" aria-pressed="'+(faseDe(c)===k)+'">'+n+'</button>').join('')+'</div>'+atalhos(c)+deNovo(c)+(c.etapa==='pronto'?problemas(c)+quandoChamar(c):'')+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+(c.etapa==='pronto'?'':quandoChamar(c)+problemas(c))+visitasDe(c)+sobre(c)+
+ '<div class="fases" role="group" aria-label="Situação">'+FASES.map(([k,n])=>'<button data-fase="'+k+'" class="'+k+'" aria-pressed="'+(faseDe(c)===k)+'">'+n+'</button>').join('')+'</div>'+atalhos(c)+deNovo(c)+(c.etapa==='pronto'?problemas(c)+quandoChamar(c):'')+(c.etapa==='pronto'&&!c.texto?decideComo(c):cartaoTexto(c))+conversa(c)+(c.etapa==='pronto'?'':quandoChamar(c)+problemas(c))+(c.prototipo&&!(c.etapa==='pronto'&&c.texto?.tipo==='primeira'&&c.texto.estado==='pronto'&&c.texto.canal==='whatsapp'&&zapDe(c)&&MARCA.test(mexidos.get(c.texto.id)??c.texto.texto_final))?'<details class="bloco"><summary>Imagem do protótipo</summary>'+printDe(c)+'</details>':'')+visitasDe(c)+sobre(c)+
  '<details class="bloco"><summary>Dados e ajustes</summary><div class="ajustes"><dl class="dados">'+linhas.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>'+
  '<div class="acoes">'+(c.etapa==='enviado'?'<button class="botao" data-followei>Já mandei o follow-up</button>':'')+(c.prototipo?'<button class="botao" data-copia="'+SITE+esc(c.prototipo)+'">Copiar link do protótipo</button>':'')+(url(c.email_link)?'<a class="botao" target="_blank" rel="noopener" href="'+esc(url(c.email_link))+'">E-mail que mandei</a>':'')+'<button class="botao" data-edita>Editar</button><button class="botao" data-arquiva>Arquivar</button></div></div></details></div>';previa();
 }
@@ -765,6 +777,11 @@ $('#ficha').addEventListener('click',async e=>{
    for(const x of $('#ficha .fases').children)x.disabled=true;
    try{await poeFase(c.id,f)}finally{ficha();$('#ficha .fases [aria-pressed=true]')?.focus()}
   }
+  else if('copiaprint' in b.dataset)await copiaPrint(b);
+  else if(b.dataset.tela){
+   guarda.por(TELA,b.dataset.tela);const p=b.closest('.print'),i=p.querySelector('img');i.className=b.dataset.tela;i.src=srcPrevia(p.dataset.print,b.dataset.tela);
+   for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);
+  }
   else if('copiafim' in b.dataset){copia(partes()[1],'Final copiado. Cola depois da imagem');passo.set(c.texto.id,2);ficha()}
   else if(b.dataset.visita||b.dataset.apaga)await mexeVisita(b);
   else if('arquiva' in b.dataset&&confirm('Arquivar '+c.nome+'? O contato sai da tela, mas continua guardado.')){await salva(c.id,{arquivado:true},'Arquivado');d.close()}
@@ -784,5 +801,6 @@ setInterval(()=>{if(senha&&!$('#app').hidden&&document.visibilityState==='visibl
 
 if(senha)entra().catch(x=>{if(x.message==='senha'){guarda.tirar(SENHA);senha=''}else setTimeout(()=>{if($('#app').hidden&&!$('#senha').value)location.reload()},60000);mostraEntrada(erro(x))});
 else mostraEntrada();
+$('#ficha').addEventListener('error',e=>{const p=e.target.closest?.('.print');if(p)p.innerHTML='<p class="sub">Ainda não tem imagem desse protótipo. Me pede no chat que eu gero.</p>'},true);
 $('#ficha').addEventListener('toggle',e=>{const d=e.target.dataset?.dobra||(e.target.id==='colar'&&aberto&&'z'+aberto);if(d)abertas[e.target.open?'add':'delete'](d)},true);
 })();

@@ -14,6 +14,7 @@ Dados no Supabase, projeto PORTFOLIO 2026 LINKS (`crjnawbtlwtruwwzbkzk`), tabela
 1. Antes de `</body>`: `<script defer src="/analytics/visita.js" data-p="pasta"></script>`
 2. Salvar `capa.webp` (800x500) na pasta e usar `/pasta/capa.webp` em `foto`.
 3. Criar o contato no CRM com `prototipo` igual ao `data-p`.
+4. **Sempre** gerar as imagens de prévia, e de novo quando a primeira tela mudar: `node scripts/previas.cjs pasta`. Grava `previa-pc.jpg` (1600x800) e `previa-cel.jpg` sem o cartão de créditos; olhar as duas antes de publicar. O CRM mostra na ficha para o Ricky copiar e colar no WhatsApp.
 
 Aparelhos que já entraram no CRM, ou abriram um protótipo com `?eu`, entram no "Histórico de acessos" como "você" e não contam, assim como visitas da mesma internet usada no CRM nos últimos 3 dias (`motivo`: navegador, internet ou mao). No CRM, "Fui eu" tira a visita da conta (`minha`) e "Apagar" some com ela de tudo (`apagada`; a linha continua no banco e dá para voltar).
 
