@@ -32,6 +32,6 @@ setInterval(()=>{
 },1000);
 for(const e of ['pointerdown','touchstart','wheel','keydown','pointermove'])addEventListener(e,()=>{gesto=true},{passive:true,once:true});
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;if(h>0)rolagem=Math.max(rolagem,Math.min(100,Math.round(scrollY/h*100)))},{passive:true});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/wa\.me\/5511940871632|mailto:rickymanginidev/.test(a.href)){contato=true;manda()}},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/wa\.me\/393793691944|mailto:rickymanginidev/.test(a.href)){contato=true;manda()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&enviado)manda()});
 })();
