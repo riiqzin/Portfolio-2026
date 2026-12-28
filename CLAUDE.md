@@ -35,6 +35,9 @@ Quatro abas (`#inicio`, `#leads`, `#abordados`, `#acessos`). Leads abre em "Um p
 
 **Pausa:** o botão da aba Leads (`crm3_buscas_pausar`) grava `crm3_privado.buscas_pausadas_em`. Os dois caçadores perguntam à função `crm3-leads` (GET) antes de começar e param se estiver pausado, também quando disparados à mão; `crm3_agenda.pulada` guarda a rodada pulada. A pausa não mexe nas mensagens, respostas nem visitas.
 
+## "Respondeu" em O que fazer agora
+Só aparece quando há o que responder (pedido do Ricky, 28/12/2026). Some sozinho se a pessoa apenas se despediu depois de uma resposta dele (`despediu`, em `painel.js`; na dúvida mostra) ou com "Não precisa responder" (`sem_resposta_em`). Mensagem nova traz de volta.
+
 ## Follow-up
 O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negócios locais 5, ou 1 dia depois de abrirem o protótipo. Pula fins de semana e feriados; para negócios locais pula também segundas, 24/12 a 6/1 e 8 a 23/8. No máximo 2 follow-ups, com 7 dias entre eles. O CRM só avisa: quem decide mandar é o Ricky.
 
