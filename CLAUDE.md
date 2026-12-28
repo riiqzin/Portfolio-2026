@@ -40,6 +40,8 @@ O banco calcula a data (`crm3_followup`): canais 4 dias depois do envio, negóci
 
 Só contatos **com protótipo** têm follow-up (pedido do Ricky, 24/12/2026).
 
+**Follow-up só por e-mail** (pedido do Ricky, 28/12/2026): no WhatsApp e no Instagram é uma mensagem só. Sem resposta, deixar quieto; nunca sugerir insistir por lá.
+
 ## Abordados (pedido do Ricky, 28/12/2026: simples, só duas cores)
 - Na tela existem só três situações: **Falta abordar**, **Abordado (amarelo)** e **Fechado (verde)**. Não voltar a mostrar "esperando resposta", "conversando" etc. As etapas do banco continuam por baixo: `enviado`, `conversa` e `nao` aparecem como Abordado (`faseDe`).
 - A aba conta sozinha por `enviado_em`: hoje, semana, total, por dia e por tipo. E-mail entra sozinho; WhatsApp e Instagram, quando ele toca em "Já mandei" ou em "Abordado". `crm3_fase` muda a situação e desfaz; `fechado_em` guarda o dia do fechamento; arquivados continuam na conta (`crm3_abordados_arquivados`).
