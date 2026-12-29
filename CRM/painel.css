@@ -177,3 +177,8 @@ dialog[open]{animation:entra .28s cubic-bezier(.2,.8,.2,1)}@keyframes entra{from
 .em-passos li:has(.print){flex-wrap:wrap}.print{display:grid;gap:12px;width:100%;justify-items:start}.em-passos .print{padding:0 0 10px 40px}.print .seg{width:min(100%,280px);background:var(--fundo)}.print .seg [aria-pressed=true]{background:#fff;color:var(--tinta)}
 .print img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--linha);cursor:context-menu}.print img.pc{aspect-ratio:2/1}.print img.cel{width:min(100%,230px);aspect-ratio:1/2}.bloco .print{padding:14px 0 6px}
 @media(max-width:700px){.em-passos .print{padding-left:0}}
+/* Analise do site: problema em partes, "testar antes" separado, resultado esperando a escolha */
+.lista-prob p .parte{display:block;font-size:.84rem;font-weight:600;color:#7a4335}.prob>.recado,.prob .testar,.prob .analise{width:100%;box-sizing:border-box;margin:0}
+.testar,.analise{display:grid;gap:10px;justify-items:start}.testar h4,.analise h4{margin:0;font-size:1.05rem;font-weight:600}.testar p,.analise p{margin:0}.testar .lista-prob{background:#f6edcf;color:#4a3a08}.testar .lista-prob li+li{border-top-color:#e4d5a0}.testar .lista-prob p .parte,.testar .lista-prob p.sub{color:#6b5510}
+.analise{padding:18px;border-radius:var(--raio);background:var(--fundo)}
+.lista-prob summary{padding-block:10px;box-sizing:border-box}.lista-prob summary b{line-height:1.3}

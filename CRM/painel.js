@@ -36,7 +36,7 @@ async function rpc(nome,dados={}){
  const e=await r.json().catch(()=>({}));
  throw Error(e.message==='unauthorized'?'senha':e.code==='23505'?'repetido':ERROS[e.message]?e.message:r.status>=500?'fora':'dados');
 }
-const ERROS={foi_email:'Esse saiu por e-mail de verdade, então continua como abordado.',senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.',ja_saiu:'Esse texto já saiu ou mudou. Atualize a página.',saindo:'O e-mail está saindo agora. Espera um minuto.',falta_assunto:'Falta o assunto do e-mail.',hora_errada:'Essa hora já passou. Escolhe outra.',gmail_antigo:'Pra isso, atualiza o código do Gmail em "Ligações", no fim da página.',sem_correio:'Falta ligar o Gmail. Clica em "Ligações", no fim da página.',falta_preencher:'Falta preencher o que está entre colchetes.',chave_invalida:'Essa chave não parece do GitHub. Ela começa com github_pat_'};
+const ERROS={sem_site:'Esse contato não tem um site próprio para eu ler.',mudou:'A lista mudou depois da troca, então não voltei para não apagar o que você escreveu.',foi_email:'Esse saiu por e-mail de verdade, então continua como abordado.',senha:'Senha incorreta. Tente de novo.',fora:'O banco de dados não respondeu. Pode ser a internet, ou o projeto pausado no Supabase (PORTFOLIO 2026 LINKS).',repetido:'Já existe um contato com esse protótipo.',dados:'Não consegui salvar. Confira os campos.',ja_saiu:'Esse texto já saiu ou mudou. Atualize a página.',saindo:'O e-mail está saindo agora. Espera um minuto.',falta_assunto:'Falta o assunto do e-mail.',hora_errada:'Essa hora já passou. Escolhe outra.',gmail_antigo:'Pra isso, atualiza o código do Gmail em "Ligações", no fim da página.',sem_correio:'Falta ligar o Gmail. Clica em "Ligações", no fim da página.',falta_preencher:'Falta preencher o que está entre colchetes.',chave_invalida:'Essa chave não parece do GitHub. Ela começa com github_pat_'};
 const erro=e=>ERROS[e.message]||'Algo deu errado. Atualize a página.';
 let relogio;const avisa=t=>{const a=$('#aviso');a.textContent=t;try{if(a.matches(':popover-open'))a.hidePopover();a.showPopover()}catch{}a.classList.add('on');clearTimeout(relogio);relogio=setTimeout(()=>a.classList.remove('on'),3500)};
 
@@ -111,7 +111,8 @@ function resumoLeads(){
 const PROBLEMA={
  sem_titulo:['Sem título','titulo'],texto_pequeno:['Texto pequeno','titulo'],texto_demais:['Texto demais','lista'],sem_rosto:['Sem rosto','pessoa'],capas_iguais:['Capas parecidas','copias'],pouco_contraste:['Pouco contraste','contraste'],frame_solto:['Print do vídeo','imagem'],poluida:['Muita coisa junta','grade'],
  sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Não adaptado pro celular','celular'],vaza_tela:['Sai da tela no celular','celular'],codigo_visivel:['Texto de erro no site','lista'],links_quebrados:['Páginas que dão erro','elo'],imagens_quebradas:['Imagens quebradas','imagem'],sem_agendamento:['Sem agendamento online','agenda'],agendamento_fraco:['Agendamento fraco','agenda'],telefone_sem_toque:['Telefone não é botão','fone'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
- falta_precos:['Sem preços','preco'],falta_trabalhos:['Sem fotos dos trabalhos','imagem'],falta_equipe:['Não mostra a equipe','pessoa'],falta_servicos:['Sem lista de serviços','lista'],falta_primeiro_passo:['Não explica como começa','lista'],falta_online:['Não diz se atende online','globo'],falta_horarios:['Sem horários','relogio'],falta_teste:['Sem aula de teste','agenda'],falta_orcamento:['Sem pedido de orçamento','preco'],falta_cardapio:['Sem cardápio','lista'],falta_urgencia:['Sem aviso de urgência','relogio']};
+ falta_precos:['Sem preços','preco'],falta_trabalhos:['Sem fotos dos trabalhos','imagem'],falta_equipe:['Não mostra a equipe','pessoa'],falta_servicos:['Sem lista de serviços','lista'],falta_primeiro_passo:['Não explica como começa','lista'],falta_online:['Não diz se atende online','globo'],falta_horarios:['Sem horários','relogio'],falta_teste:['Sem aula de teste','agenda'],falta_orcamento:['Sem pedido de orçamento','preco'],falta_cardapio:['Sem cardápio','lista'],falta_urgencia:['Sem aviso de urgência','relogio'],
+ escondido:['O melhor está escondido','viu'],trava:['Trava quem quer marcar','cadeado'],publico:['Alguém não se reconhece ali','pessoa'],confianca:['Pode tirar a confiança','carta'],testar:['Testar antes','celular']};
 /* o que cada problema causa a quem visita: possibilidade, nunca certeza */
 const EFEITO={
  sem_site:'Quem procura no Google não acha uma página deles, só redes sociais ou diretórios.',site_fora:'Quem clica no endereço dá de cara com um erro.',site_vazio:'Quem entra não acha nenhuma informação.',
@@ -119,13 +120,40 @@ const EFEITO={
  codigo_visivel:'Passa a impressão de site abandonado.',links_quebrados:'A pessoa clica e cai numa página de erro.',imagens_quebradas:'A página parece quebrada para quem visita.',
  sem_agendamento:'Para marcar, a pessoa tem que ligar ou escrever e esperar resposta. Fora do horário, pode desistir.',agendamento_fraco:'A pessoa manda o pedido e fica sem saber se o horário existe.',lento:'Quem está no telefone pode sair antes de abrir.',antigo:'Quem visita pode achar que o lugar fechou ou que as informações são velhas.',sem_contato:'Quem quer escrever não sabe por onde.',telefone_sem_toque:'A pessoa precisa decorar ou copiar o número para ligar.',
  falta_precos:'Quem compara opções não tem ideia de quanto custa.',falta_trabalhos:'Quem não conhece não consegue ver a qualidade do trabalho.',falta_equipe:'A pessoa não sabe quem vai atender.',falta_servicos:'A pessoa não sabe se eles fazem o que ela precisa.',falta_primeiro_passo:'Quem nunca foi não sabe o que esperar.',falta_online:'Quem mora longe não sabe se pode ser atendido.',falta_horarios:'A pessoa pode chegar e encontrar fechado.',falta_teste:'Quem quer experimentar não sabe como.',falta_orcamento:'Quem tem uma ideia não tem por onde contar e pedir o preço.',falta_cardapio:'Quem quer escolher onde comer não vê os pratos.',falta_urgencia:'Numa urgência, a pessoa não sabe o que fazer.'};
-const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Problema',i:PROBLEMA[p.k]?.[1]||'imagem',d:p.d||'',e:EFEITO[p.k]||''}));
-const listaProblemas=x=>'<ul class="lista-prob">'+problemasDe(x).map(p=>'<li><details><summary>'+svg(p.i)+'<b>'+esc(p.t)+'</b></summary><p>'+esc(p.d)+'</p>'+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul><button class="botao" data-copiaprob="'+x.id+'">Copiar os problemas</button>';
+const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Problema',i:PROBLEMA[p.k]?.[1]||'imagem',d:p.d||'',k:p.k,e:/^HOJE:/.test(p.d||'')?'':EFEITO[p.k]||''}));
+/* "HOJE: ... POR QUE PODE PERDER CLIENTES: ..." vira um paragrafo por parte, com o nome em cima */
+const emPartes=d=>{const l=[];for(const m of String(d).matchAll(/(HOJE|POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):\s*([\s\S]*?)(?=\s*(?:POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):|$)/gu))l.push([m[1],m[2]]);return /^HOJE:/.test(d)&&l.length?l.map(([r,t])=>'<p'+(r==='ONDE VI'?' class="sub"':'')+'><b class="parte">'+esc(r[0]+r.slice(1).toLowerCase())+'</b>'+esc(t)+'</p>').join(''):'<p>'+esc(d)+'</p>'};
+const umaLista=ps=>'<ul class="lista-prob">'+ps.map(p=>'<li><details><summary>'+svg(p.i)+'<b>'+esc(p.t)+'</b></summary>'+emPartes(p.d)+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul>';
+const listasDe=x=>{const ps=problemasDe(x),t=ps.filter(p=>p.k==='testar'),r=ps.filter(p=>p.k!=='testar');return (r.length?umaLista(r):'')+(t.length?'<div class="testar"><h4>Testar antes de falar</h4><p class="sub">Isso eu não consegui confirmar.</p>'+umaLista(t)+'</div>':'')};
+const avisoAnalise=x=>x.analise?.aviso&&(x.analise.do_lead||x.inscritos!==undefined&&!('etapa' in x))?'<p class="recado">'+esc(x.analise.aviso)+'</p>':'';
+const listaProblemas=x=>avisoAnalise(x)+listasDe(x)+'<button class="botao" data-copiaprob="'+x.id+'">Copiar os problemas</button>';
 const semSite=x=>(x.problemas||[]).some(p=>/^(sem_site|site_)/.test(p.k));
-function problemas(c){return c.problemas?.length?'<section class="prob"><h3>'+(semSite(c)?'O que falta para eles':'Problemas do site')+'<small>'+c.problemas.length+'</small></h3>'+listaProblemas(c)+'</section>':''}
+const certos=c=>(c.problemas||[]).filter(p=>p.k!=='testar').length;
+function problemas(c){
+ const lista=c.problemas?.length?'<h3>'+(semSite(c)?'O que falta para eles':'Problemas do site')+'<small>'+certos(c)+'</small></h3>'+listaProblemas(c):'',a=analiseDe(c);
+ return lista||a?'<section class="prob">'+lista+a+'</section>':'';
+}
+/* Analise a fundo do site, pedida na ficha. O resultado espera aqui: a lista de antes so muda se ele quiser, e da pra voltar */
+const temSiteProprio=c=>c.tipo==='site'&&/^https?:/i.test(c.link||'')&&!/(facebook|fb|instagram|youtube)\.com/i.test(c.link);
+let analiseSim='';
+function analiseDe(c){
+ if(!temSiteProprio(c))return '';const a=c.analise,e=a&&!a.do_lead?a.estado:'',b=(x,n,k='')=>'<button class="botao '+k+'" data-analise="'+x+'">'+n+'</button>';
+ if(e==='pedida'||e==='lendo')return '<div class="analise"><h4>'+(e==='lendo'?'Lendo o site todo':'Análise na fila')+'</h4><p>Leva uns 5 minutos. Pode fechar, aparece aqui quando ficar pronta.</p></div>';
+ if(e==='pronta'||e==='vazia'){const n=certos(a),t=a.problemas.length;return '<div class="analise"><h4>'+(n?'A análise achou '+plural(n,'problema','problemas'):'Não achei um problema forte')+'</h4><p>Li '+plural(a.paginas,'página','páginas')+' no celular.'+(a.aviso?' '+esc(a.aviso):'')+(c.problemas?.length?' A sua lista de cima continua igual até você escolher.':'')+'</p>'+listasDe(a)+'<div class="acoes">'+(t?b('trocar',c.problemas?.length?'Trocar pela nova':'Usar esta lista','cheio')+(c.problemas?.length?b('juntar','Juntar as duas'):''):'')+b('dispensar',t?'Não usar':'Ok')+'</div></div>'}
+ if(analiseSim===c.id)return '<div class="analise"><h4>Analisar de novo?</h4><p>Esta lista já está detalhada. Nada é apagado: a nova aparece embaixo e você escolhe.</p><div class="acoes">'+b('pedir','Analisar de novo','cheio')+b('nao','Deixar como está')+'</div></div>';
+ return (e==='falhou'?'<p class="recado">'+esc(a.aviso)+'</p>':'')+'<div class="acoes">'+b('quero','Analisar site')+(a?.pode_voltar&&(e==='usada'||e==='juntada')?b('voltar','Voltar a lista de antes'):'')+'</div>';
+}
+const detalhada=c=>(c.problemas||[]).some(p=>/^HOJE:/.test(p.d||''));
+async function mexeAnalise(c,x,b){
+ if(x==='quero'&&detalhada(c)){analiseSim=c.id;return ficha()}
+ if(x==='nao'){analiseSim='';return ficha()}
+ b.disabled=true;
+ try{lista=x==='quero'||x==='pedir'?await rpc('crm3_analise_pedir',{p_cliente:c.id}):await rpc('crm3_analise_decidir',{p_id:c.analise.id,p_acao:x})}catch(e){b.disabled=false;throw e}
+ analiseSim='';desenha();ficha();avisa({trocar:'Lista trocada. A de antes ficou guardada',juntar:'As duas listas estão juntas',dispensar:'Tudo bem, nada mudou',voltar:'A lista de antes voltou'}[x]||'Pedido feito. Leva uns 5 minutos');
+}
 /* Texto para ele colar em qualquer IA e escrever a mensagem do jeito dele */
 function textoProblemas(x){
- return 'Negócio: '+[x.nome,x.descricao,x.cidade].filter(Boolean).join(', ')+'\n'+(x.link&&!ehFace(x.link)?'Site atual: '+x.link+'\n':'')+'\n'+(semSite(x)?'O que falta para eles hoje:':'Problemas do site atual:')+'\n'+problemasDe(x).map((p,i)=>(i+1)+'. '+p.t+'. '+p.d+(p.e?' Na prática: '+p.e:'')).join('\n')+'\n\nUse só estes problemas e não invente outros. Onde diz "não achei", pode existir em outro lugar: fale com cuidado.';
+ return 'Negócio: '+[x.nome,x.descricao,x.cidade].filter(Boolean).join(', ')+'\n'+(x.link&&!ehFace(x.link)?'Site atual: '+x.link+'\n':'')+'\n'+(semSite(x)?'O que falta para eles hoje:':'Problemas do site atual:')+'\n'+problemasDe(x).filter(p=>p.k!=='testar').map((p,i)=>(i+1)+'. '+p.t+'. '+p.d+(p.e?' Na prática: '+p.e:'')).join('\n')+(problemasDe(x).some(p=>p.k==='testar')?'\n\nAinda não confirmado (não usar na mensagem):\n'+problemasDe(x).filter(p=>p.k==='testar').map(p=>'- '+p.t+'. '+p.d).join('\n'):'')+'\n\nUse só estes problemas e não invente outros. Onde diz "não achei", pode existir em outro lugar: fale com cuidado.';
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-copiaprob]');if(!b)return;const x=lista.find(c=>c.id===b.dataset.copiaprob)||leads.find(l=>l.id===b.dataset.copiaprob);if(x)copia(textoProblemas(x),'Problemas copiados')});
 Object.assign(TRACO,{
@@ -191,7 +219,7 @@ function contatos(l){
 let modo=guarda.ler('ricky_crm_modo')==='lista'?'lista':'cartas',fila=[],cartaNaTela='',ultima=null,seguida=Promise.resolve();const saiu=new Set();
 const porOrdem=(a,b)=>ehNovo(b)-ehNovo(a)||nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em);
 function corpoLead(l){
- const tem=!!l.problemas?.length,pr=tem?problemasDe(l).map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
+ const tem=!!l.problemas?.length,pr=tem?problemasDe(l).filter(x=>x.k!=='testar').map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
  return '<div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
   (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+(hs?'<p class="horas">'+svg('relogio')+esc(emDias(hs).map(([d,h])=>d+' '+h).join(', '))+'</p>':'')+contatos(l)+
   '<details><summary>'+svg('ideia')+'Ver os detalhes</summary><div>'+(tem?listaProblemas(l):'')+p('A ideia:',l.ideia)+(pr.length&&!tem?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>';
@@ -588,7 +616,7 @@ function conversa(c){
   (c.etapa==='pronto'&&!c.enviado_em&&!c.de_novo_em?'':'<details class="zap"><summary>Respondeu no WhatsApp ou Instagram?</summary><div><textarea id="zap" maxlength="8000" aria-label="Mensagem que chegou" placeholder="Cola aqui o que a pessoa escreveu"></textarea><button class="botao" data-colazap>Marcar que respondeu</button><p class="sub">Com a mensagem colada, eu já preparo uma sugestão. Sem ela, só marco.</p></div></details>');
 }
 let depressa;
-function apressa(){clearTimeout(depressa);if(lista.some(c=>c.texto&&['pedido','escrevendo','aprovado','saindo'].includes(c.texto.estado)))depressa=setTimeout(()=>{if(senha&&document.visibilityState==='visible')atualiza().catch(()=>{})},20000)}
+function apressa(){clearTimeout(depressa);if(lista.some(c=>c.texto&&['pedido','escrevendo','aprovado','saindo'].includes(c.texto.estado)||!c.analise?.do_lead&&['pedida','lendo'].includes(c.analise?.estado)))depressa=setTimeout(()=>{if(senha&&document.visibilityState==='visible')atualiza().catch(()=>{})},20000)}
 
 /* Passo a passo para ligar o Gmail e o GitHub */
 async function painelLigacoes(){
@@ -788,6 +816,7 @@ $('#ficha').addEventListener('click',async e=>{
    try{await poeFase(c.id,f)}finally{ficha();$('#ficha .fases [aria-pressed=true]')?.focus()}
   }
   else if('copiaprint' in b.dataset)await copiaPrint(b);
+  else if(b.dataset.analise)await mexeAnalise(c,b.dataset.analise,b);
   else if(b.dataset.tela){
    guarda.por(TELA,b.dataset.tela);const p=b.closest('.print'),i=p.querySelector('img');i.className=b.dataset.tela;i.src=srcPrevia(p.dataset.print,b.dataset.tela);
    for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);
