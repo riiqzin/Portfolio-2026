@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Una prima idea per la nuova home della dott.ssa Frediana Tummino.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-ricky-mangini.vercel.app/frediana-tummino/">
+<meta property="og:title" content="Dott.ssa Frediana Tummino, un’idea di Ricky Mangini">
+<meta property="og:description" content="Una prima idea per la nuova home del suo sito.">
+<meta property="og:image" content="https://portfolio-ricky-mangini.vercel.app/frediana-tummino/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<title>Dott.ssa Frediana Tummino, prototipo di Ricky Mangini</title>
+<link rel="icon" href="/frediana-tummino/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--menta:#dcefd2;--menta2:#c6e3b8;--bosco:#143a2b;--rosso:#e5302d;--rosso2:#c92320;--rosa:#ffd8d4;--polpa:#fff7df;--bianco:#fff;--grigio:#486457;--strip:0px;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--strip) + 84px);-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--bosco);background:var(--bianco);overflow-x:clip;padding-top:var(--strip)}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,68px)}
+p{text-wrap:pretty}
+a{color:inherit}
+img,svg{display:block;max-width:100%}img{height:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+.sez{padding-block:clamp(84px,11vw,160px)}
+
+/* bottoni */
+.btn{--b:var(--rosso);--t:#fff;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;background:var(--b);color:var(--t);font-weight:600;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:50%;background:var(--h,var(--bosco));transform:translate(-50%,0);transition:transform .6s var(--ease)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .4s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn.chiaro{--b:#fff;--t:var(--bosco);--h:var(--menta2)}
+@media(hover:hover){.btn:hover::before{transform:translate(-50%,-62%)}.btn:hover svg{transform:rotate(-12deg) scale(1.12)}}
+.link{background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding:4px 0;font-weight:600;text-decoration:none;transition:background-size .4s var(--ease)}
+@media(hover:hover){.link:hover{background-size:0 2px;background-position:100% 100%}}
+
+/* testata */
+.testa{position:sticky;top:var(--strip);z-index:30;background:var(--menta);transition:background .4s,box-shadow .4s}
+.testa.giu{background:#fff;box-shadow:0 1px 0 #143a2b1a}
+.testa .wrap{display:flex;align-items:center;gap:28px;height:76px}
+.marchio{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 18px/1.1 Gabarito,sans-serif;margin-right:auto}
+.marchio small{display:block;font:500 13px/1.3 Figtree,sans-serif;color:var(--grigio)}
+.logo{position:relative;width:54px;height:54px;flex:none}
+.logo i{position:absolute;inset:0;background:#fff;border-radius:50%}
+.logo img{position:absolute;inset:0;width:100%;height:100%!important;clip-path:circle(36.5%)}
+.logo svg{position:absolute;inset:-2px;width:58px;height:58px;overflow:visible}
+.giro{fill:none;stroke:var(--rosso);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.js .logo .giro{animation:disegna 1.5s .2s var(--ease) both}
+.js .logo .giro+.giro{animation-delay:.5s}
+@media(hover:hover){.marchio:hover .giro{animation-name:disegna2}}
+@keyframes disegna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes disegna2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.menu{display:flex;gap:26px;font-weight:500;font-size:16px}
+.menu a,.menu button{text-decoration:none;padding:8px 0;position:relative;font-weight:500}
+.menu a::after,.menu button::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:2px;background:var(--rosso);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+@media(hover:hover){.menu a:hover::after,.menu button:hover::after{transform:scaleX(1);transform-origin:left}}
+.testa .btn{min-height:46px;padding:0 20px;font-size:16px}
+.apri{display:none;width:46px;height:46px;border-radius:50%;background:#fff;place-items:center}
+.apri span,.apri span::before{display:block;width:18px;height:2px;border-radius:2px;background:var(--bosco);transition:transform .35s var(--ease)}
+.apri span{transform:translateY(-3px)}
+.apri span::before{content:"";transform:translateY(6px)}
+.apri[aria-expanded=true] span{transform:rotate(45deg)}
+.apri[aria-expanded=true] span::before{transform:rotate(-90deg)}
+
+/* apertura */
+.hero{background:var(--menta);overflow:clip;position:relative}
+.hero .wrap{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,54%) minmax(0,1fr);column-gap:12px;height:calc(100svh - 76px);min-height:600px;max-height:940px;padding-block:14px 40px}
+.hero h1{grid-column:1/-1;text-align:center;font-size:clamp(50px,8.1vw,122px);line-height:.95;letter-spacing:-.035em}
+.hero h1 span{display:inline-block}
+.js .hero h1 span{animation:sale .9s calc(var(--i)*70ms) var(--ease) both}
+@keyframes sale{from{opacity:0;transform:translateY(.45em) rotate(2deg)}}
+.hero .intro{grid-area:2/1;align-self:end;max-width:300px;position:relative;z-index:1}
+.hero .azioni{margin-top:22px}.hero .btn{white-space:nowrap}
+.hero .voto{grid-area:2/3;justify-self:end;align-self:start;margin-top:12%;text-align:right;font-weight:500;line-height:1.3}
+.voto b{display:block;font:700 clamp(48px,5.4vw,80px)/.9 Gabarito,sans-serif;letter-spacing:-.04em}
+.voto .stelle{justify-content:flex-end;margin:10px 0 6px}
+.azioni{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:32px}
+.stelle{display:flex;gap:2px;color:var(--rosso)}.stelle svg{width:17px;height:17px}
+.mela{width:100%;overflow:visible;touch-action:pan-y}
+.hero .mela{grid-area:2/2;height:100%;width:100%;min-height:0}
+.mela text{font:600 33px Gabarito,sans-serif;fill:#fff;letter-spacing:-.01em;text-anchor:middle;dominant-baseline:central}
+.foglia{transform-box:fill-box;transform-origin:0 100%}
+.js .foglia{animation:vento 4.5s ease-in-out infinite}
+@keyframes vento{50%{transform:rotate(-7deg)}}
+
+/* chi sono */
+.chi .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.ritratto{position:relative;width:min(100%,430px);justify-self:center;aspect-ratio:1/1.06}
+.ritratto .disco{position:absolute;inset:9% 4% 0;border-radius:50%;background:var(--rosa)}
+.ritratto .taglio{position:absolute;inset:0 4% 0;border-radius:0 0 50% 50%/0 0 46% 46%;overflow:hidden}
+.ritratto img{position:absolute;left:50%;bottom:-5%;width:106%;max-width:none;transform:translateX(-50%)}
+.ritratto svg{position:absolute;inset:5% -2% -5%;width:104%;height:100%;overflow:visible;pointer-events:none}
+.js .ritratto .giro{stroke-dashoffset:1}
+.js .ritratto.vista .giro{animation:disegna 2.2s var(--ease) forwards}
+.js .ritratto.vista .giro+.giro{animation-delay:.35s}
+.chi p{margin-top:22px;max-width:36em}
+.chi .missione{font:500 clamp(20px,1.8vw,24px)/1.4 Gabarito,sans-serif;color:var(--rosso2)}
+.chi .btn,.chi .link{margin-top:30px;display:inline-block}
+
+/* percorso */
+.percorso{background:#f3f8ef}
+.percorso{padding:0!important;position:relative}
+.scena{position:sticky;top:calc(var(--strip) + 76px);height:calc(100svh - var(--strip) - 76px);min-height:480px;overflow:clip}
+.scena .wrap{height:100%;position:relative}
+.cima{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:space-between;align-items:center;padding-top:clamp(22px,4vh,44px)}
+.cima h2{font-size:clamp(31px,3.5vw,48px)}
+.scelta{display:flex;background:#fff;border-radius:32px;padding:5px}
+.scelta button{padding:9px 20px;border-radius:99px;font-weight:600;line-height:1.25;transition:color .3s,background .3s;font-size:16px}
+.scelta small{display:block;font-size:14px;font-weight:500;opacity:.8}
+.scelta button[aria-pressed=true]{background:var(--bosco);color:#fff}
+.ruota{position:absolute;z-index:1;--d:min(118vh,74vw);width:var(--d);height:var(--d);max-width:none;left:calc(var(--d)*-.3);top:calc(54% - var(--d)/2);overflow:visible}
+.ruota .spic{cursor:pointer}
+.ruota .polpa{fill:var(--polpa);stroke:var(--polpa);stroke-width:7;stroke-linejoin:round;transition:fill .4s,stroke .4s}
+.ruota .buccia{fill:none;stroke:var(--rosso);stroke-width:13;stroke-linecap:round}
+.ruota .tondo{fill:#fff;stroke:var(--menta2);stroke-width:2;transition:fill .35s,stroke .35s}
+.ruota .ic{fill:none;stroke:var(--bosco);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s}
+.ruota .su .tondo{fill:var(--rosso);stroke:var(--rosso)}.ruota .su .ic{stroke:#fff}
+.tappe{position:absolute;z-index:2;list-style:none;padding:0;left:62%;right:var(--pad);top:54%}
+.tappa{position:absolute;left:0;right:0;transform:translateY(-50%);font:600 clamp(28px,3.5vw,50px)/1.08 Gabarito,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.tappa small{display:block;font:600 17px/1.3 Figtree,sans-serif;letter-spacing:0;color:var(--rosso2);margin-bottom:12px}
+
+@media(min-width:821px){.cima{margin-left:61%;flex-direction:column;align-items:flex-start;gap:20px}.tappe{left:calc(var(--pad) + (100% - 2*var(--pad))*.61);top:66%}.ruota{top:calc(50% - var(--d)/2)}}
+/* consulenze */
+.cons{background:var(--bosco);color:#fff}
+.lista{margin-top:clamp(36px,5vw,64px);list-style:none;padding:0}
+.lista li{border-top:1px solid #ffffff2e}
+.lista li:last-child{border-bottom:1px solid #ffffff2e}
+.voce{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:clamp(14px,3vw,40px);align-items:center;width:100%;text-align:left;padding:22px 0}
+.voce .tit{font-family:Gabarito,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(22px,2.9vw,38px);line-height:1.12;transition:transform .5s var(--ease)}
+.frutto{width:72px;height:72px;overflow:visible;fill:none;stroke:var(--menta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--ease)}
+.frutto .p{fill:transparent;transition:fill .45s}
+.piu{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff4d;display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.piu svg{width:18px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.voce[aria-expanded=true] .piu{background:var(--rosso);border-color:var(--rosso);transform:rotate(45deg)}
+.voce[aria-expanded=true] .frutto,.voce:focus-visible .frutto{transform:rotate(-8deg) scale(1.08)}
+.voce[aria-expanded=true] .frutto .p{fill:var(--c)}
+@media(hover:hover){.voce:hover .frutto{transform:rotate(-8deg) scale(1.08)}.voce:hover .frutto .p{fill:var(--c)}.voce:hover .tit{transform:translateX(10px)}}
+.dett{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.dett>div{overflow:hidden;visibility:hidden;transition:visibility .5s}
+.dett.su{grid-template-rows:1fr}.dett.su>div{visibility:visible}
+.dett p{padding:0 0 28px calc(84px + clamp(14px,3vw,40px));max-width:46em;color:#dcebe0}
+
+/* programma */
+.prog{background:var(--rosso);color:#fff;overflow:clip}
+.prog .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,6vw,100px);align-items:start}
+.prog p{margin-top:22px;max-width:34em}
+.posti{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px;max-width:480px}
+.posti svg{overflow:visible}
+.js .posti svg{transform:scale(0) rotate(-30deg);transition:transform .7s calc(var(--i)*70ms) var(--ease)}
+.js .posti.vista svg{transform:none}
+.didasc{max-width:none!important;font:600 clamp(24px,2.4vw,32px)/1.2 Gabarito,sans-serif;margin-top:20px!important}
+.perchi{list-style:none;padding:0}
+.perchi li{padding:26px 0;border-top:2px solid #ffffff52}
+.perchi h3{font-size:clamp(24px,2.3vw,31px)}
+.perchi p{margin-top:10px}
+.prog .btn{margin-top:30px}.prog .wrap{align-items:center}
+
+/* recensioni */
+.rec{text-align:center}
+.rec blockquote{font:500 clamp(25px,3.5vw,46px)/1.22 Gabarito,sans-serif;letter-spacing:-.015em;max-width:23em;margin:34px auto 0;min-height:6.2em;display:grid;place-items:center;text-wrap:balance}
+.rec .stelle{justify-content:center}.rec .stelle svg{width:26px;height:26px}
+.rec blockquote.cambia{animation:cambia .6s var(--ease)}
+@keyframes cambia{from{opacity:0;transform:translateY(18px)}}
+.nomi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.nomi button{padding:12px 20px;border-radius:99px;background:#f0f6ec;font-weight:600;font-size:16px;transition:background .3s,color .3s}
+.nomi button[aria-pressed=true]{background:var(--rosso);color:#fff}
+
+/* prenota */
+.pren{background:var(--menta)}
+.pren .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.pren .lato p{margin-top:20px;max-width:28em}
+.pren .mela{max-width:380px;margin-top:26px}
+.scheda{background:#fff;border-radius:32px;padding:clamp(22px,3vw,40px)}
+.demo{display:inline-block;background:var(--rosa);color:#8a1614;font-weight:600;font-size:15px;padding:6px 14px;border-radius:99px;margin-bottom:22px}
+fieldset{border:0;padding:0;min-width:0;margin-top:26px}
+fieldset:first-of-type{margin-top:0}
+legend{font:600 21px/1.2 Gabarito,sans-serif;margin-bottom:12px;padding:0}
+.opz{display:flex;flex-wrap:wrap;gap:9px}
+.opz label{position:relative;cursor:pointer}
+.opz input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opz span{display:block;padding:11px 17px;border-radius:16px;background:#f0f6ec;font-weight:500;line-height:1.3;transition:background .25s,color .25s,transform .4s var(--ease)}
+.opz small{display:block;font-size:14px;color:var(--grigio);transition:color .25s}
+.opz input:checked+span{background:var(--bosco);color:#fff;transform:scale(1.03)}
+.opz input:checked+span small{color:#cfe4d4}
+.opz input:focus-visible+span{outline:3px solid var(--rosso);outline-offset:2px}
+.giorni{display:grid;grid-template-columns:repeat(5,1fr)}
+.giorni span{text-align:center;padding:10px 4px}
+.scheda .btn{width:100%;margin-top:30px}
+.scheda .btn[disabled]{--b:#e3ebe0;--t:#5b7266;cursor:not-allowed}
+.scheda .btn[disabled]::before{display:none}
+.esito{margin-top:18px;padding:18px 20px;border-radius:20px;background:#f0f6ec}
+.esito b{display:block;font:600 21px/1.25 Gabarito,sans-serif}
+
+/* contatti */
+.luoghi{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
+.luoghi h3{font-size:clamp(25px,2.4vw,34px);margin-bottom:14px}
+.luoghi p{margin-top:8px}
+.contatti{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:48px}
+
+/* autore */
+.autore{background:#f3f8ef}
+.autore .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:1080px}
+.autore img{width:clamp(120px,18vw,210px);border-radius:28px}
+.autore h2{font-size:clamp(32px,4vw,52px)}
+.autore p{margin-top:16px;max-width:38em}
+.piede{background:var(--bosco);color:#dcebe0;font-size:15px;padding-block:36px}
+.piede .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+.piede p{max-width:46em}
+
+/* cartellino */
+.ricky{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:12px;background:#fff;color:#1b1b1b;border-radius:20px;padding:10px 12px 10px 10px;box-shadow:0 8px 28px #143a2b2e;transition:transform .5s var(--ease),opacity .4s,visibility .4s}
+.ricky a{text-decoration:none}
+.ricky .chi-e{display:flex;align-items:center;gap:12px}
+.ricky img{width:50px;height:50px;border-radius:12px}
+.ricky b{display:block;font-size:15px;line-height:1.2}
+.ricky small{display:block;font-size:13px;line-height:1.35;color:#555}
+.barra{display:block;height:4px;border-radius:4px;background:#e4e8e2;margin-top:5px;overflow:hidden}.barra i{display:block;height:100%;width:10%;background:var(--rosso);border-radius:4px}
+.wa{width:44px;height:44px;border-radius:50%;background:#1faa53;color:#fff;display:grid;place-items:center;flex:none;transition:transform .35s var(--ease)}
+.wa svg{width:23px}
+@media(hover:hover){.wa:hover{transform:scale(1.1) rotate(-8deg)}}
+
+/* avviso */
+dialog{border:0;border-radius:32px;padding:36px 30px 30px;max-width:min(430px,calc(100vw - 32px));margin:auto;color:var(--bosco);text-align:center}
+dialog::backdrop{background:#143a2b99}
+dialog[open]{animation:cambia .45s var(--ease)}
+dialog .mela{max-width:210px;margin:0 auto 14px}
+dialog h2{font-size:32px}dialog p{margin:14px 0 24px}
+
+.js .sale{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .sale.vista{opacity:1;transform:none}
+
+@media(max-width:1060px){
+ .apri{display:grid}
+ .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;padding:10px var(--pad) 22px;font:600 25px/1.2 Gabarito,sans-serif;box-shadow:0 18px 30px #143a2b1f;visibility:hidden;opacity:0;transform:translateY(-10px);transition:.35s var(--ease)}
+ .menu.su{visibility:visible;opacity:1;transform:none}
+ .menu a,.menu button{padding:13px 0;text-align:left;font:inherit}
+ .menu a::after,.menu button::after{display:none}
+ .testa .wrap{gap:12px}
+}
+@media(max-width:820px){
+ :root{--strip:58px}
+ .hero .wrap,.chi .wrap,.prog .wrap,.pren .wrap,.luoghi{grid-template-columns:minmax(0,1fr)}
+ .testa .wrap{height:70px}
+ .marchio{font-size:18px}.marchio small{display:none}.marchio>span:last-child{max-width:6em}
+ .hero .wrap{display:flex;flex-direction:column;height:auto;max-height:none;min-height:0;padding-block:14px 48px;gap:16px}
+ .hero .wrap{align-items:center;text-align:center}
+ .hero h1{font-size:clamp(46px,14.2vw,92px);order:0}
+ .hero .mela{order:1;height:auto;width:112%;max-width:min(112%,600px);margin-inline:-6%}
+ .hero .intro{display:contents}.hero .intro .azioni{order:2;margin-top:6px}.hero .intro p{order:3;margin:8px 0 0}
+ .hero .voto{order:4;margin:6px 0 0;display:flex;align-items:center;gap:14px;align-self:center}.voto b{font-size:44px}.voto .stelle{margin:0}
+ .ritratto{width:min(84%,360px)}
+ .scena{top:calc(var(--strip) + 70px);height:calc(100svh - var(--strip) - 70px)}
+ .cima{gap:12px;padding-top:16px;flex-direction:column;text-align:center;flex-wrap:nowrap}.cima h2{font-size:clamp(25px,7.4vw,40px)}
+ .ruota{--d:min(128vw,620px);left:calc(50% - var(--d)/2);top:calc(308px + var(--d)*.085);bottom:auto}
+ .tappe{left:var(--pad);top:166px;height:134px;display:grid;align-items:center;text-align:center}
+ .tappa{position:relative;inset:auto;grid-area:1/1;transform:none;font-size:clamp(22px,6.5vw,34px);line-height:1.14}.tappa small{margin-bottom:5px;font-size:16px}
+ .scelta{width:100%}.scelta button{flex:1;padding:11px 8px}
+ .voce{grid-template-columns:54px minmax(0,1fr) 40px;padding:16px 0}
+ .frutto{width:52px;height:52px}.piu{width:40px;height:40px}
+ .dett p{padding-left:0}
+ .rec blockquote{min-height:6.4em;margin-top:22px}
+ .pren .mela{max-width:270px;margin-inline:auto}
+ .giorni{grid-template-columns:repeat(4,1fr)}.giorni label:nth-child(n+9){display:none}
+ .autore .wrap{grid-template-columns:minmax(0,1fr)}
+ .autore .azioni .btn{width:100%}
+ .ricky{inset:0 0 auto;border-radius:0;height:58px;padding:0 var(--pad);box-shadow:0 1px 0 #143a2b1f;justify-content:space-between}
+ .ricky img{width:42px;height:42px}.wa{width:42px;height:42px}
+}
+@media(max-width:420px){.testa .btn{padding:0 16px}.logo{width:46px;height:46px}.logo svg{width:50px;height:50px}.marchio{gap:9px;font-size:16px}}
+@media(min-width:821px){.ricky.via{opacity:0;visibility:hidden;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .sale,.js .posti svg{opacity:1;transform:none}.js .ritratto .giro{stroke-dashoffset:0}}
+</style>
+<script defer src="/analytics/visita.js" data-p="frediana-tummino"></script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.500 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.500-1.300-3.500-3-.3-.5.3-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.8.900-1 1.700-.9 2.500.1 1 .6 2 .7 2.100.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.8 3.100.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.4Z"/></symbol>
+<symbol id="i-st" viewBox="0 0 20 20"><path fill="currentColor" d="m10 1.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></symbol>
+<symbol id="i-mela" viewBox="0 0 60 64"><path fill="#fff" d="M30 18C24 12 11 13 7 24c-5 14 5 32 14 37 4 2 6 0 9 0s5 2 9 0c9-5 19-23 14-37-4-11-17-12-23-6Z"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M30 17c0-5 1-9 4-13"/><path fill="#143a2b" d="M35 11c3-6 9-8 15-7-1 6-7 10-15 7Z"/></symbol>
+</defs></svg>
+
+<header class="testa" id="inizio"><div class="wrap">
+ <a class="marchio" href="#inizio" aria-label="Dott.ssa Frediana Tummino, inizio pagina">
+  <span class="logo"><i></i><img src="/frediana-tummino/logo.png" alt=""><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse class="giro" pathLength="1" cx="50" cy="51" rx="47" ry="44" stroke-width="2.600" transform="rotate(-14 50 50)"/><ellipse class="giro" pathLength="1" cx="51" cy="49" rx="44" ry="47" stroke-width="1.800" transform="rotate(38 50 50)"/></svg></span>
+  <span>Frediana Tummino<small>Dietista e nutrizionista</small></span></a>
+ <nav class="menu" id="menu" aria-label="Principale">
+  <a href="#chi">Chi sono</a><a href="#consulenze">Consulenze</a><a href="#programma">Dimagrimento motivazionale</a><button data-presto="Formazione">Formazione</button><button data-presto="Blog">Blog</button><a href="#contatti">Contatti</a></nav>
+ <a class="btn" href="#prenota">Prenota</a>
+ <button class="apri" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <h1 id="motto" aria-label="Niente è davvero difficile se lo si divide in tanti piccoli pezzettini">Niente è davvero difficile</h1>
+ <svg class="mela" id="mela" viewBox="-50 36 500 372" aria-hidden="true"></svg>
+ <div class="intro"><p>Sono Frediana Tummino, dietista e nutrizionista. Ti accompagnerò passo dopo passo lungo il tuo percorso.</p>
+  <div class="azioni"><a class="btn" href="#prenota">Prenota una visita</a></div></div>
+ <div class="voto"><b>4,9</b><span class="stelle" aria-hidden="true"></span><span>su 15 recensioni</span></div>
+</div></section>
+
+<section class="sez chi" id="chi"><div class="wrap">
+ <div class="ritratto" data-vedi>
+  <div class="disco"></div><div class="taglio"><img src="/frediana-tummino/frediana.webp" alt="La dottoressa Frediana Tummino" width="427" height="450"></div>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse class="giro" pathLength="1" cx="50" cy="51" rx="49" ry="47" stroke-width=".9" transform="rotate(-9 50 50)"/><ellipse class="giro" pathLength="1" cx="50" cy="50" rx="47" ry="49" stroke-width=".5" transform="rotate(24 50 50)"/></svg>
+ </div>
+ <div class="sale" data-vedi>
+  <h2>Non basta solo sapere, ma bisogna saper capire e ascoltare.</h2>
+  <p>Lavoro a Verona sia presso l’ospedale Maggiore di Borgo Trento che nel mio studio privato. Sia durante gli studi che nella mia carriera professionale mi sono resa conto di quanto le dinamiche psicologiche e l’atteggiamento mentale facciano la differenza tra la riuscita e il fallimento del percorso.</p>
+  <p class="missione">Il mio obiettivo è quello di renderlo più semplice possibile, individuando insieme a te anche i possibili ostacoli: prevedendoli insieme saremo già un passo avanti.</p>
+  <button class="link" data-presto="Formazione">La mia formazione</button>
+ </div>
+</div></section>
+
+<section class="sez percorso" id="percorso"><div class="scena"><div class="wrap">
+ <div class="cima"><h2>La visita, un pezzettino alla volta</h2>
+  <div class="scelta" role="group" aria-label="Tipo di visita"><button aria-pressed="true" data-v="prima">Prima visita<small>50 minuti</small></button><button aria-pressed="false" data-v="dopo">Proseguimento<small>30 minuti</small></button></div></div>
+ <svg class="ruota" id="ruota" viewBox="-210 -210 420 420" aria-hidden="true"></svg>
+ <ol class="tappe" id="tappe"></ol>
+</div></div></section>
+
+<section class="sez cons" id="consulenze"><div class="wrap">
+ <h2>Consulenze</h2>
+ <ul class="lista" id="lista"></ul>
+</div></section>
+
+<section class="sez prog" id="programma"><div class="wrap">
+ <div>
+  <h2>Dimagrimento motivazionale</h2>
+  <p>Il cuore di questo programma è la consapevolezza e la motivazione. Rivolto a coloro che, nonostante abbiano inizialmente avuto successo nel perdere peso, hanno poi rinunciato a causa di una motivazione altalenante.</p>
+ <button class="btn chiaro" data-presto="Dimagrimento motivazionale">Scopri il programma</button>
+ </div>
+ <div><div class="posti" id="posti" data-vedi aria-hidden="true"></div>
+  <p class="didasc">Solo 10 persone al mese, per garantire la massima attenzione.</p></div>
+</div></section>
+
+<section class="sez rec"><div class="wrap">
+ <h2>Chi ha già iniziato</h2>
+ <blockquote id="frase" aria-live="polite"></blockquote>
+ <div class="nomi" id="nomi" role="group" aria-label="Scegli una recensione"></div>
+</div></section>
+
+<section class="sez pren" id="prenota"><div class="wrap">
+ <div class="lato"><h2>Prenota la tua visita</h2><p>Quattro piccole scelte e la mela torna intera.</p>
+  <svg class="mela" id="mela2" viewBox="-62 28 524 390" aria-hidden="true"></svg></div>
+ <form class="scheda" id="form">
+  <span class="demo">Dimostrazione: orari di esempio</span>
+  <fieldset><legend>Dove?</legend><div class="opz" id="o-dove"></div></fieldset>
+  <fieldset><legend>Che visita?</legend><div class="opz" id="o-visita"></div></fieldset>
+  <fieldset><legend>Quale giorno?</legend><div class="opz giorni" id="o-giorno"></div></fieldset>
+  <fieldset><legend>A che ora?</legend><div class="opz" id="o-ora"></div></fieldset>
+  <button class="btn" disabled>Ancora 4 scelte</button>
+  <div id="esito" aria-live="polite"></div>
+ </form>
+</div></section>
+
+<section class="sez" id="contatti"><div class="wrap">
+ <h2>Mi trovi qui</h2>
+ <div class="luoghi">
+  <div><h3>Verona</h3><p><b>Studio medico Santa Lucia</b><br>Via Filippo Brunelleschi 1, 37138, zona Stadio</p><p>C’è una fermata del bus ATV proprio a 200 m dallo studio.</p></div>
+  <div><h3>Pietraperzia</h3><p><b>Studio di Nutrizione clinica</b><br>Via Vincenzo Guarnaccia 53, 94016 (EN)</p></div>
+  <div><h3>Online</h3><p>Per le consulenze online puoi chiedere maggiori informazioni su WhatsApp.</p></div>
+ </div>
+ <div class="contatti">
+  <a class="btn" href="https://wa.me/393279522146" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Scrivimi su WhatsApp</a>
+  <a class="link" href="tel:+393279522146">327 952 2146</a>
+  <a class="link" href="mailto:fredianadietista@gmail.com">fredianadietista@gmail.com</a>
+  <a class="link" href="https://www.instagram.com/frediana_dietista.tummino/" target="_blank" rel="noopener">Instagram</a>
+ </div>
+ <p style="margin-top:22px">Ricevo solo su appuntamento.</p>
+</div></section>
+
+<section class="sez autore" id="autore"><div class="wrap">
+ <img src="/frediana-tummino/ricky.webp" alt="Ricky Mangini" width="210" height="210">
+ <div><h2>Questa è solo una prima idea</h2>
+  <p>Sono Ricky Mangini e ho creato questo prototipo partendo dalle sue foto e dalle sue parole. È circa il 10% di quello che ho in mente: anche la grafica è una prima bozza, tutta da rifinire.</p>
+  <p>Un sito, poi, non deve solo essere bello. Deve far capire subito come lavora e rendere semplice chiederle una visita. Per arrivarci vorrei prima ascoltare lei.</p>
+  <p>Se le va, facciamo due chiacchiere. Senza impegno.</p>
+  <div class="azioni"><a class="btn" href="https://wa.me/393793691944?text=Ciao%20Ricky!%20Ho%20visto%20il%20prototipo%20di%20Frediana%20Tummino." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Mi scriva su WhatsApp</a>
+  <a class="btn chiaro" href="mailto:rickymanginidev@gmail.com?subject=Prototipo%20Frediana%20Tummino">Mi mandi un’e-mail</a>
+  <a class="btn chiaro" href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Guardi i miei lavori</a></div></div>
+</div></section>
+</main>
+
+<footer class="piede"><div class="wrap">
+ <p>Prototipo non ufficiale. Logo, testi, foto e recensioni provengono dal sito dietistafredianatummino.it. Le illustrazioni sono state disegnate per questo prototipo.</p>
+ <p>Design e sviluppo di <a href="https://portfolio-ricky-mangini.vercel.app/" target="_blank" rel="noopener">Ricky Mangini</a></p>
+</div></footer>
+
+<aside class="ricky" aria-label="Autore del prototipo">
+ <a class="chi-e" href="#autore"><img src="/frediana-tummino/ricky.webp" alt="" width="50" height="50"><span><b>Ricky Mangini</b><small>Prototipo, pronto al 10%</small><span class="barra"><i></i></span></span></a>
+ <a class="wa" href="https://wa.me/393793691944?text=Ciao%20Ricky!%20Ho%20visto%20il%20prototipo%20di%20Frediana%20Tummino." target="_blank" rel="noopener" aria-label="Scrivi a Ricky su WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+</aside>
+
+<dialog id="presto" aria-labelledby="presto-t"><svg class="mela" id="mela3" viewBox="-62 28 524 390" aria-hidden="true"></svg>
+ <h2 id="presto-t"></h2><p>Questa parte non è ancora pronta: per ora è solo un prototipo iniziale della home.</p><button class="btn">Torna alla home</button></dialog>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stringi=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+/* La mela: fette calcolate sul profilo, così ogni taglio mostra la polpa. */
+const PROFILO='M200 112C170 78 88 76 58 142 24 214 66 340 132 384 160 402 180 390 200 390 220 390 240 402 268 384 334 340 376 214 342 142 312 76 230 78 200 112Z';
+let conta=0;
+function mela(svg,parole){
+ const id='m'+conta++,NS='http://www.w3.org/2000/svg',tagli=[116,172,228,284];
+ svg.innerHTML=`<defs><path id="${id}p" d="${PROFILO}"/><clipPath id="${id}c"><use href="#${id}p"/></clipPath>
+ <g id="${id}a"><use href="#${id}p" fill="#e5302d"/><g clip-path="url(#${id}c)"><path d="M300 60c60 90 40 250-70 340l190 10V60Z" fill="#c92320" opacity=".75"/>${parole?"":`<path d="M84 214c-6-42 8-78 40-92" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".55"/><circle cx="92" cy="246" r="6.500" fill="#fff" opacity=".55"/>`}</g></g></defs>`;
+ const p=document.createElementNS(NS,'path');p.setAttribute('d',PROFILO);
+ const L=p.getTotalLength(),pt=Array.from({length:900},(_,i)=>p.getPointAtLength(L*i/900));
+ const alt=tagli.map(x=>{const y=pt.filter(q=>Math.abs(q.x-x)<2.5).map(q=>q.y);return[Math.min(...y),Math.max(...y)]});
+ const fette=[0,1,2,3,4].map(i=>{const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<clipPath id="${id}f${i}"><path/></clipPath><g clip-path="url(#${id}f${i})"><use href="#${id}a"/></g>`+
+  (i===2?'<path d="M200 122c-1-26 3-44 15-62" fill="none" stroke="#143a2b" stroke-width="9" stroke-linecap="round"/><path class="foglia" d="M212 84c14-34 48-46 84-38-8 34-44 56-84 38Z" fill="#57a83f"/><path d="M218 81c20-8 38-16 58-26" fill="none" stroke="#143a2b" stroke-width="3" stroke-linecap="round" opacity=".55"/>':'')+
+  (i<4?'<ellipse class="b" fill="#c92320"/><ellipse class="d" fill="#fff7df"/><g class="s"></g>':'')+
+  (parole?`<text transform="translate(${[86,140,196,252,311][i]} ${[222,240,250,240,216][i]}) rotate(-90)">${parole[i]}</text>`:'');
+  svg.append(g);return g});
+ return(t,su=[])=>{
+  const r=(parole?13:20)*Math.min(t,1);
+  fette.forEach((g,i)=>{const k=i-2,sx=i?tagli[i-1]:0,dx=i<4?tagli[i]:420;
+   const a=i?alt[i-1]:[0,440];
+   $('clipPath path',g).setAttribute('d',i?`M${dx} 0H${sx}V${a[0]}A${r+.01} ${(a[1]-a[0])/2} 0 0 0 ${sx} ${a[1]}V440H${dx}Z`:`M0 0H${dx}V440H0Z`);
+   g.setAttribute('transform',`translate(${k*(parole?25:35)*t} ${Math.abs(k)*7*t-(su[i]||0)*22}) rotate(${k*2.600*t} 200 390)`);
+   if(i<4){const[h,b]=alt[i],cy=(h+b)/2,ry=(b-h)/2;
+    for(const[c,m]of[['.b',0],['.d',4]]){const e=$(c,g);e.setAttribute('cx',dx);e.setAttribute('cy',cy);e.setAttribute('rx',Math.max(0,r-m*.45*t));e.setAttribute('ry',ry-m)}
+    $('.s',g).innerHTML=!parole&&(i===1||i===2)&&t>.05?`<ellipse cx="${dx}" cy="${cy-16}" rx="${r*.2}" ry="11" fill="#6b3a1e"/><ellipse cx="${dx}" cy="${cy+20}" rx="${r*.2}" ry="11" fill="#6b3a1e"/>`:''}
+   if(parole)$('text',g).style.opacity=stringi((t-.12-i*.09)*4)
+  })}
+}
+function molla(disegna,da,k=.075,freno=.8){let x=da,v=0,m=da,on=false;disegna(x);
+ const passo=()=>{v=(v+(m-x)*k)*freno;x+=v;if(Math.abs(v)<.0006&&Math.abs(m-x)<.001){x=m;on=false;disegna(x);return}disegna(Math.max(0,x));requestAnimationFrame(passo)};
+ return n=>{m=n;if(calmo){x=m;disegna(x);return}if(!on){on=true;requestAnimationFrame(passo)}}}
+
+/* apertura: si apre da sola, si allarga con lo scroll, la fetta sotto il dito si alza */
+const M1=$('#mela'),dis1=mela(M1,['se lo si','divide in','tanti','piccoli','pezzettini']),alza=[0,0,0,0,0],alzaA=[0,0,0,0,0];let t1=0,pronta=false;
+const m1=molla(x=>{t1=x;dis1(x,alza)},0);
+const apriMela=()=>pronta&&m1(stringi(1+scrollY/480,1,2.1));
+setTimeout(()=>{pronta=true;apriMela()},calmo?0:650);
+let giraA=false;const passoA=()=>{let d=0;alza.forEach((v,i)=>{alza[i]+=(alzaA[i]-v)*.16;d+=Math.abs(alzaA[i]-alza[i])});dis1(t1,alza);if(d>.01)requestAnimationFrame(passoA);else giraA=false};
+const alzaTutte=n=>{alzaA.forEach((_,i)=>alzaA[i]=n<0?0:Math.max(0,1-Math.abs(i-n)*.62));if(!giraA&&!calmo){giraA=true;requestAnimationFrame(passoA)}};
+M1.addEventListener('pointermove',e=>{const r=M1.getBoundingClientRect();alzaTutte(stringi((e.clientX-r.left)/r.width)*4.6-.3)});
+M1.addEventListener('pointerleave',()=>alzaTutte(-1));
+const m2=molla(mela($('#mela2')),1),m3=molla(mela($('#mela3')),0);
+
+/* titolo e stelle */
+$('#motto').innerHTML=$('#motto').textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
+$$('.stelle').forEach(s=>s.innerHTML='<svg><use href="#i-st"/></svg>'.repeat(5));
+$('#posti').innerHTML=Array.from({length:10},(_,i)=>`<svg viewBox="0 0 60 64" style="--i:${i}"><use href="#i-mela"/></svg>`).join('');
+
+/* tappe */
+const IC={parla:'<path d="M4 5h16v11H11l-5 4v-4H4Z"/>',metro:'<path d="M3 16 16 3l5 5L8 21Zm5-5 2 2m1-5 2 2m1-5 2 2"/>',lista:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',onda:'<path d="M2 12h4l3-8 5 16 3-8h5"/>',fuoco:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3 2-4 1 2 2 2 2 2 1-3 0-6 2-9Z"/>',cuore:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11Z"/>',piatto:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/>'};
+const VIS={prima:[['parla','Colloquio conoscitivo con raccolta di dati personali e storia del paziente'],['metro','Rilevamento di dati antropometrici e calcolo del BMI'],['lista','Analisi delle abitudini alimentari tramite questionario'],['onda','Analisi impedenziometrica: contenuto idrico, massa magra e massa grassa'],['fuoco','Calcolo del metabolismo basale ed energetico'],['cuore','Supporto motivazionale al percorso'],['piatto','Elaborazione di schemi nutrizionali personalizzati']],
+dopo:[['parla','Colloquio di verifica all’aderenza allo schema'],['cuore','Supporto motivazionale nella prosecuzione del piano'],['metro','Rilevamento di dati antropometrici'],['onda','Analisi impedenziometrica'],['piatto','Eventuali modifiche allo schema in base alle necessità del paziente']]};
+/* la visita: una mela tagliata a spicchi che gira con lo scroll, uno spicchio per tappa */
+const tappe=$('#tappe'),ruota=$('#ruota'),perc=$('#percorso');let spic=[],testi=[],n=0,giro=0,extra=0;
+const largo=()=>innerWidth>820;
+const disR=p=>{const st=360/n,base=(largo()?0:-90)-p*st+extra;
+ spic.forEach((g,i)=>{const v=stringi(1-Math.abs(i-p)),a=i*st+base,sc=1+.1*v;
+  g.setAttribute('transform',`rotate(${a}) translate(${7+27*v} 0) scale(${sc})`);
+  g._ic.setAttribute('transform',`translate(${g._r} 0) rotate(${-a}) scale(${.92+.3*v})`);g.classList.toggle('su',v>.5)});
+ testi.forEach((e,i)=>{const k=i-p,v=stringi(1-Math.abs(k)*2.1);e.style.opacity=v;e.style.translate=`0 ${k*(largo()?90:16)}px`;e.style.visibility=v?'visible':'hidden'})};
+const mR=molla(x=>{giro=x;n&&disR(x)},0,.075,.6);
+function mostraTappe(k){const V=VIS[k];n=V.length;const h=Math.PI/n-.022,c=(r,a)=>`${r*Math.cos(a)} ${r*Math.sin(a)}`,r=n>5?128:120;
+ perc.style.height=`calc(100svh + ${n*52}vh)`;
+ ruota.innerHTML=V.map(([i])=>`<g class="spic"><path class="polpa" d="M${c(26,0)}L${c(176,-h)}A176 176 0 0 1 ${c(176,h)}Z"/><path class="buccia" d="M${c(181,-h)}A181 181 0 0 1 ${c(181,h)}"/><ellipse cx="66" rx="11" ry="5.500" fill="#6b3a1e"/><g class="icg"><circle class="tondo" r="23"/><g class="ic" transform="translate(-13.200 -13.200) scale(1.100)">${IC[i]}</g></g></g>`).join('');
+ tappe.innerHTML=V.map(([,x],i)=>`<li class="tappa"><small>${i+1} di ${n}</small>${x}</li>`).join('');
+ spic=$$('.spic',ruota);testi=$$('.tappa',tappe);
+ spic.forEach((g,i)=>{g._ic=$('.icg',g);g._r=r;g.onclick=()=>vai(i)});scorri();disR(giro)}
+const corsa=()=>perc.offsetHeight-$('.scena').offsetHeight;
+const vai=i=>scrollTo({top:perc.offsetTop-parseFloat(getComputedStyle($('.scena')).top)+corsa()*(i+.5)/n,behavior:calmo?'auto':'smooth'});
+function scorri(){
+ $('.testa').classList.toggle('giu',scrollY>30);
+ if(scrollY<1100)apriMela();
+ if(!n)return;const q=stringi((parseFloat(getComputedStyle($('.scena')).top)-perc.getBoundingClientRect().top)/corsa());
+ const x=stringi(q*n-.5,0,n-1),i=Math.round(x),f=x-i;mR(i+Math.sign(f)*Math.pow(Math.abs(f)*2,3)/2);
+}
+$$('.scelta button').forEach(b=>b.onclick=()=>{$$('.scelta button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(calmo){mostraTappe(b.dataset.v);return}
+ /* cambio di visita: la mela fa un giro e si ritaglia */
+ let s=performance.now(),fatto=false;const gira=a=>{const u=stringi((a-s)/900),e=u<.5?2*u*u:1-2*(1-u)*(1-u);extra=360*e;if(u>=.5&&!fatto){fatto=true;const i=perc.offsetTop-parseFloat(getComputedStyle($('.scena')).top);mostraTappe(b.dataset.v);if(scrollY>i)scrollTo({top:i+2,behavior:'instant'})}if(u<1)requestAnimationFrame(gira);else extra=0;disR(giro)};requestAnimationFrame(gira)});
+mostraTappe('prima');
+let att=false;addEventListener('scroll',()=>{if(!att){att=true;requestAnimationFrame(()=>{att=false;scorri()})}},{passive:true});
+addEventListener('resize',()=>{scorri();disR(giro)});
+
+/* consulenze */
+const FR={
+mela:'<path class="p" style="--c:#e5302d" d="M32 20c-6-6-19-5-23 6-5 13 5 29 13 33 4 2 7 0 10 0s6 2 10 0c8-4 18-20 13-33-4-11-17-12-23-6Z"/><path d="M32 19c0-5 1-9 5-13"/>',
+broccolo:'<path class="p" style="--c:#57a83f" d="M16 38a10 10 0 0 1-4-18 11 11 0 0 1 14-11 12 12 0 0 1 18 4 10 10 0 0 1 8 16 9 9 0 0 1-8 10Z"/><path d="m24 38 3 20h11l3-20M32 44v14"/>',
+banana:'<path class="p" style="--c:#f2b92c" d="M46 6c10 24-4 48-34 50-3 0-4-4-1-6C28 44 38 30 39 8Z"/><path d="M46 6l-7 2M42 20c0 14-8 24-18 30"/>',
+fragola:'<path class="p" style="--c:#ef4a46" d="M14 22c10-6 26-6 36 0 5 14-8 34-18 37-10-3-23-23-18-37Z"/><path d="M32 18c-5 0-9-3-10-7 4-1 8 0 10 3 2-3 6-4 10-3-1 4-5 7-10 7Zm0-4V6M24 32v.01M32 30v.01M40 32v.01M28 42v.01M36 42v.01"/>',
+pera:'<path class="p" style="--c:#b5cf4a" d="M32 14c8 0 8 9 10 16 3 7 10 11 10 18 0 8-9 11-20 11S12 56 12 48c0-7 7-11 10-18 2-7 2-16 10-16Z"/><path d="M32 14c0-4 1-6 4-9"/>'};
+const CO=[['mela','Condizioni fisiologiche o patologiche'],
+['broccolo','Vegetariani e vegani'],
+['banana','Attività sportive'],
+['fragola','Bambini e adolescenti'],
+['pera','Gravidanza, allattamento e svezzamento']];
+$('#lista').innerHTML=CO.map(([f,x])=>`<li><button class="voce" data-presto="${x}"><svg class="frutto" viewBox="0 0 64 64" aria-hidden="true">${FR[f]}</svg><span class="tit">${x}</span><span class="piu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke-linejoin="round"/></svg></span></button></li>`).join('');
+
+/* recensioni */
+const RE=[['Giusy Pagliaro','Disponibile ad accogliere ogni esigenza o sciogliere qualsiasi dubbio.'],['Silvia Romano','Mi ha accompagnata in un percorso con pazienza e soprattutto dandomi fiducia.'],['Martina Messina','Offre un grande aiuto sul piano della corretta alimentazione ma anche mediante la conversazione, durante la quale ci si sente ascoltati e compresi.'],['Jessica Giunta','Professionale, cortese, super disponibile, affabile e totalmente aperta all’ascolto e al dialogo.']];
+const frase=$('#frase');
+$('#nomi').innerHTML=RE.map(r=>`<button type="button">${r[0]}</button>`).join('');
+const dici=n=>{frase.innerHTML=`<span>“${RE[n][1]}”</span>`;frase.classList.remove('cambia');void frase.offsetWidth;frase.classList.add('cambia');$$('#nomi button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+$$('#nomi button').forEach((b,i)=>b.onclick=()=>dici(i));dici(1);
+
+/* prenotazione dimostrativa: niente viene inviato o salvato */
+const giorni=[];for(let d=new Date(Date.now()+9*864e5),i=0;giorni.length<10&&i<30;i++){d.setDate(d.getDate()+1);if(d.getDay()%6)giorni.push(new Date(d))}
+const fmt=(d,o)=>d.toLocaleDateString('it-IT',o);
+const metti=(n,v)=>$('#o-'+n).innerHTML=v.map(([a,b,c])=>`<label><input type="radio" name="${n}" value="${c||a}"><span>${a}${b?`<small>${b}</small>`:''}</span></label>`).join('');
+metti('dove',[['Verona','Zona Stadio'],['Pietraperzia','Enna'],['Online','Da casa tua']]);
+metti('visita',[['Prima visita','50 minuti'],['Proseguimento','30 minuti']]);
+metti('giorno',giorni.map(d=>[fmt(d,{day:'numeric'}),fmt(d,{weekday:'short'}),fmt(d,{weekday:'long',day:'numeric',month:'long'})]));
+metti('ora',[['9:30'],['11:00'],['15:00'],['16:30'],['18:00']]);
+const form=$('#form'),invia=$('.btn',form);
+form.onchange=()=>{const n=new Set(new FormData(form).keys()).size,r=4-n;m2(r/4);invia.disabled=r>0;invia.textContent=r>1?`Ancora ${r} scelte`:r?'Ancora 1 scelta':'Conferma la visita';$('#esito').innerHTML=''};
+form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);$('#esito').innerHTML=`<div class="esito"><b>${f.get('visita')}, ${f.get('dove')==='Online'?'online':'a '+f.get('dove')}</b>${f.get('giorno')}, ore ${f.get('ora')}.<br>Ecco come apparirebbe la conferma. È una dimostrazione: nessuna visita è stata prenotata.</div>`};
+
+/* menu, avviso, comparse */
+const apri=$('.apri'),menu=$('#menu'),chiudi=()=>{menu.classList.remove('su');apri.setAttribute('aria-expanded',false)};
+apri.onclick=()=>apri.setAttribute('aria-expanded',menu.classList.toggle('su'));
+$$('a,button',menu).forEach(a=>a.addEventListener('click',chiudi));
+addEventListener('keydown',e=>e.key==='Escape'&&chiudi());
+const presto=$('#presto');
+$$('[data-presto]').forEach(b=>b.addEventListener('click',()=>{$('#presto-t').textContent=b.dataset.presto;presto.showModal();m3(0);setTimeout(()=>m3(.8),250)}));
+$('.btn',presto).onclick=()=>presto.close();presto.onclick=e=>{if(e.target===presto)presto.close()};
+const io=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vista');io.unobserve(e.target)}}),{threshold:.2});
+$$('[data-vedi]').forEach(e=>io.observe(e));
+new IntersectionObserver(([e])=>$('.ricky').classList.toggle('via',e.isIntersecting),{threshold:.15}).observe($('#autore'));
+</script>
+</body>
+</html>
