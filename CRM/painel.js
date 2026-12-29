@@ -112,7 +112,8 @@ const PROBLEMA={
  sem_titulo:['Sem título','titulo'],texto_pequeno:['Texto pequeno','titulo'],texto_demais:['Texto demais','lista'],sem_rosto:['Sem rosto','pessoa'],capas_iguais:['Capas parecidas','copias'],pouco_contraste:['Pouco contraste','contraste'],frame_solto:['Print do vídeo','imagem'],poluida:['Muita coisa junta','grade'],
  sem_site:['Não tem site','globo'],site_fora:['Site fora do ar','globo'],site_vazio:['Site vazio','globo'],sem_https:['Aviso "não seguro"','cadeado'],sem_celular:['Não adaptado pro celular','celular'],vaza_tela:['Sai da tela no celular','celular'],codigo_visivel:['Texto de erro no site','lista'],links_quebrados:['Páginas que dão erro','elo'],imagens_quebradas:['Imagens quebradas','imagem'],sem_agendamento:['Sem agendamento online','agenda'],agendamento_fraco:['Agendamento fraco','agenda'],telefone_sem_toque:['Telefone não é botão','fone'],lento:['Site lento','relogio'],antigo:['Site parado no tempo','relogio'],sem_contato:['Sem contato no site','carta'],
  falta_precos:['Sem preços','preco'],falta_trabalhos:['Sem fotos dos trabalhos','imagem'],falta_equipe:['Não mostra a equipe','pessoa'],falta_servicos:['Sem lista de serviços','lista'],falta_primeiro_passo:['Não explica como começa','lista'],falta_online:['Não diz se atende online','globo'],falta_horarios:['Sem horários','relogio'],falta_teste:['Sem aula de teste','agenda'],falta_orcamento:['Sem pedido de orçamento','preco'],falta_cardapio:['Sem cardápio','lista'],falta_urgencia:['Sem aviso de urgência','relogio'],
- escondido:['O melhor está escondido','viu'],trava:['Trava quem quer marcar','cadeado'],publico:['Alguém não se reconhece ali','pessoa'],confianca:['Pode tirar a confiança','carta'],testar:['Testar antes','celular']};
+ pequeno:['Pequeno demais no celular','celular'],tabela:['Difícil de ler','relogio'],contato:['Contato difícil de tocar','carta'],posicao:['No lugar errado','viu'],entrada:['Primeira tela','imagem'],bonus:['Bônus: agendamento online','agenda'],observacao:['Observação','lista'],
+ testar:['Testar antes','celular']};
 /* o que cada problema causa a quem visita: possibilidade, nunca certeza */
 const EFEITO={
  sem_site:'Quem procura no Google não acha uma página deles, só redes sociais ou diretórios.',site_fora:'Quem clica no endereço dá de cara com um erro.',site_vazio:'Quem entra não acha nenhuma informação.',
@@ -124,11 +125,13 @@ const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Prob
 /* "HOJE: ... POR QUE PODE PERDER CLIENTES: ..." vira um paragrafo por parte, com o nome em cima */
 const emPartes=d=>{const l=[];for(const m of String(d).matchAll(/(HOJE|POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):\s*([\s\S]*?)(?=\s*(?:POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):|$)/gu))l.push([m[1],m[2]]);return /^HOJE:/.test(d)&&l.length?l.map(([r,t])=>'<p'+(r==='ONDE VI'?' class="sub"':'')+'><b class="parte">'+esc(r[0]+r.slice(1).toLowerCase())+'</b>'+esc(t)+'</p>').join(''):'<p>'+esc(d)+'</p>'};
 const umaLista=ps=>'<ul class="lista-prob">'+ps.map(p=>'<li><details><summary>'+svg(p.i)+'<b>'+esc(p.t)+'</b></summary>'+emPartes(p.d)+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul>';
-const listasDe=x=>{const ps=problemasDe(x),t=ps.filter(p=>p.k==='testar'),r=ps.filter(p=>p.k!=='testar');return (r.length?umaLista(r):'')+(t.length?'<div class="testar"><h4>Testar antes de falar</h4><p class="sub">Isso eu não consegui confirmar.</p>'+umaLista(t)+'</div>':'')};
+/* o que nao e problema de design fica separado da lista */
+const APARTE={bonus:['Bônus','O site novo pode oferecer isso.'],observacao:['Observação','Não é design, mas vale avisar.'],testar:['Testar antes de falar','Isso eu não consegui confirmar.']};
+const listasDe=x=>{const ps=problemasDe(x),r=ps.filter(p=>!APARTE[p.k]);return (r.length?umaLista(r):'')+Object.entries(APARTE).map(([k,[h,sub]])=>{const t=ps.filter(p=>p.k===k);return t.length?'<div class="testar"><h4>'+h+'</h4><p class="sub">'+sub+'</p>'+umaLista(t)+'</div>':''}).join('')};
 const avisoAnalise=x=>x.analise?.aviso&&(x.analise.do_lead||x.inscritos!==undefined&&!('etapa' in x))?'<p class="recado">'+esc(x.analise.aviso)+'</p>':'';
 const listaProblemas=x=>avisoAnalise(x)+listasDe(x)+'<button class="botao" data-copiaprob="'+x.id+'">Copiar os problemas</button>';
 const semSite=x=>(x.problemas||[]).some(p=>/^(sem_site|site_)/.test(p.k));
-const certos=c=>(c.problemas||[]).filter(p=>p.k!=='testar').length;
+const certos=c=>(c.problemas||[]).filter(p=>!APARTE[p.k]).length;
 function problemas(c){
  const lista=c.problemas?.length?'<h3>'+(semSite(c)?'O que falta para eles':'Problemas do site')+'<small>'+certos(c)+'</small></h3>'+listaProblemas(c):'',a=analiseDe(c);
  return lista||a?'<section class="prob">'+lista+a+'</section>':'';
@@ -153,7 +156,7 @@ async function mexeAnalise(c,x,b){
 }
 /* Texto para ele colar em qualquer IA e escrever a mensagem do jeito dele */
 function textoProblemas(x){
- return 'Negócio: '+[x.nome,x.descricao,x.cidade].filter(Boolean).join(', ')+'\n'+(x.link&&!ehFace(x.link)?'Site atual: '+x.link+'\n':'')+'\n'+(semSite(x)?'O que falta para eles hoje:':'Problemas do site atual:')+'\n'+problemasDe(x).filter(p=>p.k!=='testar').map((p,i)=>(i+1)+'. '+p.t+'. '+p.d+(p.e?' Na prática: '+p.e:'')).join('\n')+(problemasDe(x).some(p=>p.k==='testar')?'\n\nAinda não confirmado (não usar na mensagem):\n'+problemasDe(x).filter(p=>p.k==='testar').map(p=>'- '+p.t+'. '+p.d).join('\n'):'')+'\n\nUse só estes problemas e não invente outros. Onde diz "não achei", pode existir em outro lugar: fale com cuidado.';
+ return 'Negócio: '+[x.nome,x.descricao,x.cidade].filter(Boolean).join(', ')+'\n'+(x.link&&!ehFace(x.link)?'Site atual: '+x.link+'\n':'')+'\n'+(semSite(x)?'O que falta para eles hoje:':'Problemas do site atual:')+'\n'+problemasDe(x).filter(p=>!APARTE[p.k]).map((p,i)=>(i+1)+'. '+p.t+'. '+p.d+(p.e?' Na prática: '+p.e:'')).join('\n')+[['bonus','Bônus, algo a mais que o site novo pode ter'],['observacao','Observação, não é problema de design'],['testar','Ainda não confirmado (não usar na mensagem)']].map(([k,h])=>{const t=problemasDe(x).filter(p=>p.k===k);return t.length?'\n\n'+h+':\n'+t.map(p=>'- '+p.t+'. '+p.d).join('\n'):''}).join('')+'\n\nUse só estes problemas e não invente outros. Onde diz "não achei", pode existir em outro lugar: fale com cuidado.';
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-copiaprob]');if(!b)return;const x=lista.find(c=>c.id===b.dataset.copiaprob)||leads.find(l=>l.id===b.dataset.copiaprob);if(x)copia(textoProblemas(x),'Problemas copiados')});
 Object.assign(TRACO,{
@@ -219,7 +222,7 @@ function contatos(l){
 let modo=guarda.ler('ricky_crm_modo')==='lista'?'lista':'cartas',fila=[],cartaNaTela='',ultima=null,seguida=Promise.resolve();const saiu=new Set();
 const porOrdem=(a,b)=>ehNovo(b)-ehNovo(a)||nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em);
 function corpoLead(l){
- const tem=!!l.problemas?.length,pr=tem?problemasDe(l).filter(x=>x.k!=='testar').map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
+ const tem=!!l.problemas?.length,pr=tem?problemasDe(l).filter(x=>!APARTE[x.k]).map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
  return '<div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
   (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+(hs?'<p class="horas">'+svg('relogio')+esc(emDias(hs).map(([d,h])=>d+' '+h).join(', '))+'</p>':'')+contatos(l)+
   '<details><summary>'+svg('ideia')+'Ver os detalhes</summary><div>'+(tem?listaProblemas(l):'')+p('A ideia:',l.ideia)+(pr.length&&!tem?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>';
