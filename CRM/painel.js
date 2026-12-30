@@ -124,10 +124,10 @@ const EFEITO={
 const problemasDe=x=>(x.problemas||[]).map(p=>({t:p.t||PROBLEMA[p.k]?.[0]||'Problema',i:PROBLEMA[p.k]?.[1]||'imagem',d:p.d||'',k:p.k,e:/^(HOJE|O QUE É):/.test(p.d||'')?'':EFEITO[p.k]||''}));
 /* "HOJE: ... POR QUE PODE PERDER CLIENTES: ..." vira um paragrafo por parte, com o nome em cima */
 const emPartes=d=>{const l=[];for(const m of String(d).matchAll(/(HOJE|O QUE É|O QUE MELHORA|POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):\s*([\s\S]*?)(?=\s*(?:O QUE MELHORA|POR QUE PODE PERDER [\p{Lu}]+|ONDE VI|COMO TESTAR|JÁ RESOLVIDO [\p{Lu} ]+|RESOLVIDO [\p{Lu} ]+):|$)/gu))l.push([m[1],m[2]]);return /^(HOJE|O QUE É):/.test(d)&&l.length?l.map(([r,t])=>'<p'+(r==='ONDE VI'?' class="sub"':'')+'><b class="parte">'+esc(r[0]+r.slice(1).toLowerCase())+'</b>'+esc(t)+'</p>').join(''):'<p>'+esc(d)+'</p>'};
-const umaLista=ps=>'<ul class="lista-prob">'+ps.map(p=>'<li><details'+(p.k==='bonus'?' open':'')+'><summary>'+svg(p.i)+'<b>'+(/^bonus(_extra)?$/.test(p.k)?'<small>'+(p.k==='bonus'?'Principal':'Extra')+'</small>':'')+esc(p.t)+'</b></summary>'+emPartes(p.d)+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul>';
+const umaLista=(ps,tudo)=>'<ul class="lista-prob">'+ps.map(p=>'<li><details'+(tudo||p.k==='bonus'?' open':'')+'><summary>'+svg(p.i)+'<b>'+(/^bonus(_extra)?$/.test(p.k)?'<small>'+(p.k==='bonus'?'Principal':'Extra')+'</small>':'')+esc(p.t)+'</b></summary>'+emPartes(p.d)+(p.e?'<p class="sub">'+esc(p.e)+'</p>':'')+'</details></li>').join('')+'</ul>';
 /* o que nao e problema de design fica separado da lista */
 const APARTE={bonus:['Bônus','Funções que o site de hoje não tem.'],bonus_extra:0,bonus_nada:0,observacao:['Observação','Não é design, mas vale avisar.'],testar:['Testar antes de falar','Isso eu não consegui confirmar.']};
-const listasDe=x=>{const ps=problemasDe(x),r=ps.filter(p=>!(p.k in APARTE));return (r.length?umaLista(r):'')+Object.entries(APARTE).filter(x=>x[1]).map(([k,[h,sub]])=>{const t=ps.filter(p=>p.k===k||k==='bonus'&&/^bonus_/.test(p.k)),nada=t.some(p=>p.k==='bonus_nada');return t.length?'<div class="testar'+(k==='bonus'?' bonus':'')+'"><h4>'+(nada?'Sem bônus forte':h)+'</h4><p class="sub">'+(nada?esc(t[0].d):sub)+'</p>'+(nada?'':umaLista(t))+'</div>':''}).join('')};
+const listasDe=(x,tudo)=>{const ps=problemasDe(x),r=ps.filter(p=>!(p.k in APARTE));return (r.length?umaLista(r,tudo):'')+Object.entries(APARTE).filter(x=>x[1]).map(([k,[h,sub]])=>{const t=ps.filter(p=>p.k===k||k==='bonus'&&/^bonus_/.test(p.k)),nada=t.some(p=>p.k==='bonus_nada');return t.length?'<div class="testar'+(k==='bonus'?' bonus':'')+'"><h4>'+(nada?'Sem bônus forte':h)+'</h4><p class="sub">'+(nada?esc(t[0].d):sub)+'</p>'+(nada?'':umaLista(t,tudo))+'</div>':''}).join('')};
 const avisoAnalise=x=>x.analise?.aviso&&(x.analise.do_lead||x.inscritos!==undefined&&!('etapa' in x))?'<p class="recado">'+esc(x.analise.aviso)+'</p>':'';
 const listaProblemas=x=>avisoAnalise(x)+listasDe(x)+'<button class="botao" data-copiaprob="'+x.id+'">Copiar os problemas</button>';
 const semSite=x=>(x.problemas||[]).some(p=>/^(sem_site|site_)/.test(p.k));
@@ -166,11 +166,12 @@ Object.assign(TRACO,{
  fone:'<path d="M5 4h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.500 1.500A15 15 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4Z"/>',insta:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01"/>',face:'<path d="M14 21v-8h3l.500-3.500H14V7.500c0-1.200.500-2 2-2h1.500v-3H15c-3 0-4.500 1.700-4.500 4.500v2.500h-3V13h3v8"/>',elo:'<path d="M10 14a4 4 0 0 0 5.700 0l3.300-3.300a4 4 0 0 0-5.700-5.700L12 6.300M14 10a4 4 0 0 0-5.700 0L5 13.300A4 4 0 0 0 10.700 19l1.300-1.300"/>',ideia:'<path d="M9 17.500h6M10 21h4M12 3a6.500 6.500 0 0 0-3.500 12v2.500h7V15A6.500 6.500 0 0 0 12 3Z"/>'});
 const nivel=l=>{const n=parseInt(l.nota);return isNaN(n)?({alto:3,'médio':2,baixo:1}[l.nota]||0):n>=80?3:n>=60?2:1};
 const gente=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n);
-function vitrine(l){
+function vitrine(l,abre){
  const im=(l.imagens||[]).filter(foto),n=nivel(l),lk=url(l.link),
   selo=n?'<span class="potencial p'+n+'"><i aria-hidden="true"><b></b><b></b><b></b></i>'+['','Potencial baixo','Potencial médio','Potencial alto'][n]+'</span>':'',
   img=u=>'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">',
   dentro=!im.length?'<span class="sem-imagem">'+svg(l.tipo==='thumb'?'thumb':(l.sinais||[]).some(x=>/^(sem_site|site_)/.test(x))?'globo':'site')+'</span>':l.tipo==='thumb'?'<span class="mosaico m'+im.length+'">'+im.map(u=>'<span>'+img(u)+'</span>').join('')+'</span>':'<span class="aparelho">'+img(im[0])+'</span>';
+ if(abre)return '<button class="vitrine '+l.tipo+'" data-verlead="'+l.id+'" aria-label="Ver tudo de '+esc(l.nome)+'">'+dentro+selo+(ehNovo(l)?'<span class="e-novo">Novo</span>':'')+'</button>';
  return (lk?'<a class="vitrine '+l.tipo+'" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir '+(l.tipo==='thumb'?'o canal ':'o site ')+esc(l.nome)+'">':'<div class="vitrine '+l.tipo+'">')+dentro+selo+(ehNovo(l)?'<span class="e-novo">Novo</span>':'')+(lk?'</a>':'</div>');
 }
 /* WhatsApp: numero achado no site = certo. Celular italiano (comeca com 3) ou portugues (+351 9) = provavel; so abrindo a conversa da pra saber. Fixo e EUA: nao da pra supor. */
@@ -204,7 +205,7 @@ document.addEventListener('keydown',e=>{const i=e.target.closest?.('.achado');if
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-guardaachado]');if(b)return guardaAchado(b.previousElementSibling);
  /* foi procurar: deixa o campo aberto e pronto pra quando voltar */
- const q=e.target.closest?.('a[href^="https://www.google.com/search"]');if(!q)return;const d=q.closest('#ficha,.lead-corpo')?.querySelector('details.colar');if(d){d.open=true;d.querySelector('.achado')?.focus({preventScroll:true})}
+ const q=e.target.closest?.('a[href^="https://www.google.com/search"]');if(!q)return;const d=q.closest('#ficha,#fichaLead,.lead-corpo')?.querySelector('details.colar');if(d){d.open=true;d.querySelector('.achado')?.focus({preventScroll:true})}
 });
 const buscaInsta=x=>'https://www.google.com/search?q='+encodeURIComponent(x.nome+' '+x.cidade.replace(', EUA','')+' instagram');
 /* WhatsApp primeiro (e por onde ele prefere falar), depois Instagram: e onde o Ricky ve se o lugar esta ativo. Sem perfil achado, abre uma busca pronta. */
@@ -221,9 +222,60 @@ function contatos(l){
 /* ---- Um por um: uma carta de cada vez, para escolher rapido ---- */
 let modo=guarda.ler('ricky_crm_modo')==='lista'?'lista':'cartas',fila=[],cartaNaTela='',ultima=null,seguida=Promise.resolve();const saiu=new Set();
 const porOrdem=(a,b)=>ehNovo(b)-ehNovo(a)||nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em);
+/* o rosto do lead, igual no cartao e na ficha */
+const tipoLead=l=>[l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', ');
+const fotoLead=l=>foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'';
+const curtos=l=>l.problemas?.length?problemasDe(l).filter(x=>!(x.k in APARTE)).map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean);
+/* Na lista: so o que ajuda a escolher qual abrir. O resto fica na ficha */
+function resumoLead(l){
+ const pr=curtos(l),mais=pr.length-3;
+ return '<div class="quem-e">'+fotoLead(l)+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc(tipoLead(l))+'</p></div></div>'+
+  (pr.length?'<ul class="resumo-prob" aria-label="Problemas">'+pr.slice(0,3).map(x=>'<li>'+svg(x[1])+'<span>'+esc(x[0])+'</span></li>').join('')+'</ul>':l.problema?'<p class="corta">'+esc(l.problema)+'</p>':'')+
+  '<button class="ver-tudo" data-verlead="'+l.id+'">Ver tudo'+(mais>0?', com mais '+plural(mais,'problema','problemas'):'')+svg('frente')+'</button>';
+}
+/* ---- Ficha do lead: abre por cima da lista, com tudo aberto para ler ---- */
+let leadAberto=null,leadNaFicha='';
+const dlgLead=document.createElement('dialog');dlgLead.id='fichaLead';dlgLead.setAttribute('aria-labelledby','nomeLead');$('#app').append(dlgLead);
+const ordemLeads=()=>{const g=novosLeads().sort((a,b)=>nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em));return [...g.filter(ehNovo),...g.filter(l=>!ehNovo(l))]};
+function fichaLead(){
+ if(!leadAberto)return;const l=leads.find(x=>x.id===leadAberto);
+ if(!l||l.estado!=='novo')return dlgLead.close();
+ const g=ordemLeads(),i=g.findIndex(x=>x.id===l.id),chave=JSON.stringify({...l,visto_em:0})+i+'/'+g.length;
+ if(chave===leadNaFicha||dlgLead.querySelector('.achado')?.value)return;
+ const mesma=dlgLead.dataset.id===l.id,alto=mesma?dlgLead.querySelector('.fl-rola')?.scrollTop||0:0;leadNaFicha=chave;dlgLead.dataset.id=l.id;
+ const im=(l.imagens||[]).filter(foto),lk=url(l.link),n=nivel(l),hs=l.tipo==='site'&&horario(l.abre),q=certos(l),pr=curtos(l),
+  img=u=>'<img src="'+esc(u)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">',
+  onde=l.tipo==='thumb'?'Abrir o canal':/instagram\.com/i.test(lk||'')?'Abrir o Instagram':/(facebook|fb)\.com/i.test(lk||'')?'Abrir o Facebook':'Abrir o site',
+  p=(r,t)=>t?'<div><dt>'+r+'</dt><dd>'+esc(t)+'</dd></div>':'',nada=!l.problemas?.length;
+ dlgLead.innerHTML='<header class="fl-topo"><div class="quem-e">'+fotoLead(l)+'<div><h2 id="nomeLead" tabindex="-1">'+esc(l.nome)+'</h2><p class="tipo">'+svg(l.tipo)+esc(tipoLead(l))+'</p></div></div>'+
+  '<div class="fl-anda"><button data-vizinho="-1" aria-label="Lead anterior"'+(i<1?' disabled':'')+'>'+svg('frente')+'</button><span>'+(i+1)+' de '+g.length+'</span><button data-vizinho="1" aria-label="Próximo lead"'+(i>g.length-2?' disabled':'')+'>'+svg('frente')+'</button></div><button class="fechar" data-fechalead aria-label="Fechar">'+X+'</button></header>'+
+  '<div class="fl-rola"><aside class="fl-lado">'+
+   (im.length?l.tipo==='thumb'?'<div class="fl-capas">'+im.map(u=>'<span>'+img(u)+'</span>').join('')+'</div>':'<div class="fl-foto"><span class="aparelho">'+img(im[0])+'</span></div>':'')+
+   (lk?'<a class="botao fl-abre" href="'+esc(lk)+'" target="_blank" rel="noopener noreferrer">'+svg(l.tipo==='thumb'?'thumb':'globo')+onde+'</a>':'')+
+   '<section><h3>Contato</h3>'+contatos(l)+'</section>'+
+   (hs?'<section><h3>Horário</h3><dl class="fl-horas">'+emDias(hs).map(([d,h])=>'<div><dt>'+esc(d)+'</dt><dd>'+esc(h)+'</dd></div>').join('')+'</dl>'+(l.abre_fonte?'<p class="sub">'+esc(l.abre_fonte)+'</p>':'')+'</section>':'')+
+   '<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></aside>'+
+  '<div class="fl-corpo">'+(n?'<span class="potencial p'+n+'"><i aria-hidden="true"><b></b><b></b><b></b></i>'+['','Potencial baixo','Potencial médio','Potencial alto'][n]+'</span>':'')+
+   '<section class="prob"><h3>'+(l.tipo==='thumb'?'Problemas das capas':semSite(l)?'O que falta para eles':'Problemas do site')+(q||pr.length?'<small>'+(q||pr.length)+'</small>':'')+'</h3>'+
+    (nada?(pr.length?'<ul class="problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':'')+(l.problema?'<p>'+esc(l.problema)+'</p>':''):avisoAnalise(l)+listasDe(l,true)+'<button class="botao" data-copiaprob="'+l.id+'">Copiar os problemas</button>')+'</section>'+
+   (l.motivo||l.ideia?'<section><h3>O que o caçador achou</h3><dl class="fl-notas">'+p('Por que é bom',l.motivo)+p('A ideia',l.ideia)+'</dl></section>':'')+
+   (l.mensagem?'<details class="bloco"><summary>Rascunho de mensagem</summary><div>'+(l.assunto?'<p class="sub">Assunto: '+esc(l.assunto)+'</p>':'')+'<p class="notas">'+esc(l.mensagem)+'</p></div></details>':'')+'</div></div>'+
+  '<footer class="fl-pe"><button class="botao" data-lead="'+l.id+'" data-estado="nao">'+svg('nao')+'Não quero</button><button class="botao cheio" data-lead="'+l.id+'" data-estado="quero">'+svg('fechado')+'Quero esse</button></footer>';
+ dlgLead.querySelector('.fl-rola').scrollTop=alto;
+}
+function verLead(id){
+ if(!leads.some(l=>l.id===id&&l.estado==='novo'))return;
+ leadAberto=id;leadNaFicha='';fichaLead();if(!dlgLead.open)dlgLead.showModal();dlgLead.querySelector('#nomeLead').focus({preventScroll:true});viu(id);
+}
+function vizinho(d){const g=ordemLeads(),l=g[g.findIndex(x=>x.id===leadAberto)+d];if(l)verLead(l.id)}
+dlgLead.addEventListener('close',()=>{if(dlgLead.open)return;const id=leadAberto;leadAberto=null;leadNaFicha='';dlgLead.replaceChildren();document.querySelector('.lead [data-verlead="'+id+'"]')?.focus({preventScroll:true})});
+dlgLead.addEventListener('click',e=>{if(e.target===dlgLead)return dlgLead.close();const b=e.target.closest('button');if(!b)return;if('fechalead' in b.dataset)dlgLead.close();else if(b.dataset.vizinho)vizinho(+b.dataset.vizinho)});
+dlgLead.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();vizinho(e.key==='ArrowRight'?1:-1)}});
+/* o cartao inteiro abre a ficha, menos os botoes dele e quando ele esta selecionando texto */
+$('#leads').addEventListener('click',e=>{const c=e.target.closest('.lead');if(!c||e.target.closest('button[data-lead],a,input')||String(getSelection()))return;verLead(c.dataset.cartao)});
 function corpoLead(l){
- const tem=!!l.problemas?.length,pr=tem?problemasDe(l).filter(x=>!(x.k in APARTE)).map(x=>[x.t,x.i]):(l.sinais||[]).map(k=>PROBLEMA[k]).filter(Boolean),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
- return '<div class="quem-e">'+(foto(l.foto)?'<img src="'+esc(foto(l.foto))+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-letra="'+esc(l.nome[0])+'">':'')+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc([l.inscritos?gente(l.inscritos)+' inscritos':l.descricao,l.cidade].filter(Boolean).join(', '))+'</p></div></div>'+
+ const tem=!!l.problemas?.length,pr=curtos(l),hs=l.tipo==='site'&&horario(l.abre),p=(r,t)=>t?'<p><b>'+r+'</b> '+esc(t)+'</p>':'';
+ return '<div class="quem-e">'+fotoLead(l)+'<div><h3>'+esc(l.nome)+'</h3><p class="tipo">'+svg(l.tipo)+esc(tipoLead(l))+'</p></div></div>'+
   (pr.length?'<ul class="problemas" aria-label="Problemas">'+pr.map(x=>'<li>'+svg(x[1])+esc(x[0])+'</li>').join('')+'</ul>':p('O problema:',l.problema))+(hs?'<p class="horas">'+svg('relogio')+esc(emDias(hs).map(([d,h])=>d+' '+h).join(', '))+'</p>':'')+contatos(l)+
   '<details><summary>'+svg('ideia')+'Ver os detalhes</summary><div>'+(tem?listaProblemas(l):'')+p('A ideia:',l.ideia)+(pr.length&&!tem?p('O problema:',l.problema):'')+p('Por que é bom:',l.motivo)+p('Assunto:',l.assunto)+(l.mensagem?'<p class="notas rascunho">'+esc(l.mensagem)+'</p>':'')+'<p class="sub">Chegou '+esc(quando(l.criado_em))+'</p></div></details>';
 }
@@ -298,13 +350,13 @@ function selosAbas(){
 addEventListener('hashchange',()=>{if(!$('#app').hidden)abreAba(location.hash.slice(1))});
 function desenhaLeads(){
  for(const l of ineditos())recentes.add(l.id);
- desenhaCartas();
+ desenhaCartas();fichaLead();
  const chave=modo+JSON.stringify(leads.map(l=>({...l,visto_em:0})))+[...recentes]+iso(new Date());if(chave===leadsNaTela)return;leadsNaTela=chave;
  const nao=leads.filter(l=>l.estado==='nao');
  const cartao=l=>{
-  return '<article class="lead'+(ehNovo(l)?' inedito':'')+'" data-cartao="'+l.id+'">'+vitrine(l)+'<div class="lead-corpo">'+corpoLead(l)+
+  return '<article class="lead'+(ehNovo(l)?' inedito':'')+'" data-cartao="'+l.id+'">'+vitrine(l,true)+'<div class="lead-corpo">'+resumoLead(l)+
   '<div class="acoes escolha"><button class="botao cheio" data-lead="'+l.id+'" data-estado="quero">'+svg('fechado')+'Quero esse</button><button class="botao" data-lead="'+l.id+'" data-estado="nao">'+svg('nao')+'Não quero</button></div></div></article>'};
- const ord=novosLeads().sort((a,b)=>nivel(b)-nivel(a)||Date.parse(b.criado_em)-Date.parse(a.criado_em)),nv=ord.filter(ehNovo),ja=ord.filter(l=>!ehNovo(l));
+ const ord=ordemLeads(),nv=ord.filter(ehNovo),ja=ord.filter(l=>!ehNovo(l));
  const bloco=(t,g,x)=>g.length?'<h3 class="faixa '+x+'">'+t+'<span>'+g.length+'</span></h3><div class="grade-leads">'+g.map(cartao).join('')+'</div>':'';
  $('#leads').innerHTML=bloco('Chegaram agora',nv,'nova')+bloco('Você já viu',ja,'');
  olho.disconnect();if(modo==='lista')for(const e of document.querySelectorAll('.lead.inedito'))olho.observe(e);
@@ -758,7 +810,7 @@ $('#entrada').addEventListener('submit',async e=>{
  try{await entra();guarda.tirar(SENHA);guarda.por(SENHA,senha,!$('#lembrar').checked);$('#senha').value=''}
  catch(x){senha='';$('#erroEntrada').textContent=erro(x)}finally{b.disabled=false}
 });
-$('#sair').onclick=()=>{guarda.tirar(SENHA);senha='';lista=[];guardados=[];leads=[];agenda=[];leadsNaTela='';recentes.clear();vistosAgora.clear();saiu.clear();fila=[];ultima=null;cartaNaTela='';$('#proxima').textContent='';$('#proxima').dataset.t='';$('#pausa').hidden=true;$('#recusados').hidden=true;$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos','leads','cartas','listaRecusados','placar','dias'])$('#'+i).replaceChildren();mostraEntrada()};
+$('#sair').onclick=()=>{if(dlgLead.open)dlgLead.close();guarda.tirar(SENHA);senha='';lista=[];guardados=[];leads=[];agenda=[];leadsNaTela='';recentes.clear();vistosAgora.clear();saiu.clear();fila=[];ultima=null;cartaNaTela='';$('#proxima').textContent='';$('#proxima').dataset.t='';$('#pausa').hidden=true;$('#recusados').hidden=true;$('#grupos').replaceChildren();for(const i of ['resumo','agora','feed','depois','acessos','leads','cartas','listaRecusados','placar','dias'])$('#'+i).replaceChildren();mostraEntrada()};
 $('#busca').addEventListener('input',desenha);
 $('#quais').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quais=b.dataset.quais;for(const x of $('#quais').children)x.setAttribute('aria-pressed',x===b);desenhaAbordados()});
 $('#quem').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;quem=b.dataset.quem;quantos=6;for(const x of $('#quem').children)x.setAttribute('aria-pressed',x===b);acessos()});
